@@ -1,6 +1,6 @@
 ---
 title: "Open peer review for Quarto papers"
-subtitle: "A demonstration paper for quarto-opr. Please review it."
+subtitle: "A demo paper for quarto-opr. Please review it."
 author: "Mitchell O'Hara-Wild"
 date: 2026-12-11
 version: "1.0"
@@ -13,7 +13,7 @@ abstract: |
   scales. Each review is posted as a GitHub Discussion in the paper's
   repository. A banner reports, for the version on screen, who has reviewed
   it and how they assessed it, without averaging or issuing a verdict. This
-  paper describes the extension's design and is itself configured for
+  demo paper describes the extension's design and is itself configured for
   review: we ask you to test every feature described here by reviewing it.
 format:
   html:
@@ -33,7 +33,7 @@ others) via the banner above. @sec-try explains how, and what we would like
 you to try.
 :::
 
-# Reviewing this paper {#sec-try}
+# Reviewing this demo paper {#sec-try}
 
 This demo paper exists to be reviewed, so please have a go. A review can be
 as short or as casual as you like: a quick test of the buttons, a comment on
@@ -45,8 +45,8 @@ whether the extension works.
 
 1. Press **Write the first review** or **Review** in the banner at the top.
 2. Sign in with GitHub when asked. The token you grant is limited to this
-   paper's repository.
-3. Click any passage in the paper to attach a comment to it.
+   demo paper's repository.
+3. Click any passage in the demo paper to attach a comment to it.
 4. Write an overall summary in the **Summary** tab, choose a term on any of
    the three scales you can judge, give a recommendation, and declare any
    competing interests. **Preview** shows the review as it will be posted.
@@ -67,9 +67,9 @@ If something breaks, mention it in your review or open an issue on
 
 Quick and informal reviews are welcome, but we will periodically hide them so
 that the banner stays useful to future readers. Thoughtful reviews of the
-paper or the software will be kept and displayed. Hiding uses the extension's
+demo paper or the software will be kept and displayed. Hiding uses the extension's
 own moderation (@sec-identity) tools: hidden reviews can still be read in the 
-repository's discussions for transparency, but are hidden from the paper and 
+repository's discussions for transparency, but are hidden from the demo paper and 
 banner.
 
 When we publish version 1.1, kept reviews will stay on the banner as reviews
@@ -87,40 +87,52 @@ describes.
 
 # Motivation {#sec-motivation}
 
-A growing share of research is published by its authors before, or instead
-of, being published by a journal. Preprints, technical reports, package
-vignettes and research blogs are open research artifacts that are widely
-read and often cited. What they usually lack is any visible record of
-scrutiny. A reader landing on one cannot tell whether anyone else has checked
-it, which version they checked, or what they concluded.
+A growing share of research reaches readers without passing through a
+journal. There are many plausible reasons for this shift that we will not
+speculate on here. Preprints, technical reports, package vignettes and
+research blogs are widely read and often cited. Publishing this way bypasses
+peer review, the process through which journals establish trust in research.
+As a result, these works lack any visible record of review. A reader who
+finds one cannot tell whether anyone has reviewed it, which version they
+reviewed, or what they concluded.
 
-Journal peer review also faces pressure of its own. The number of papers
-continues to grow, editors report difficulty finding reviewers, and AI tools
-are increasingly used both to write and to review papers.
+This gap matters more now that journal peer review is itself under strain.
+Submissions continue to grow, and editors report increasing difficulty in
+finding reviewers [<!-- TODO cite DOI 10.1162/qss_a_00327 -->]. AI tools are
+also now used both to write papers and to review them
+[<!-- TODO cite DOI 10.48550/arXiv.2403.07183 -->]. Under these conditions, a
+reader is better served by the record of review than by a journal's decision
+alone: who reviewed the paper, what they wrote, and which version they read.
 
-Calls for open peer review are not new. The BMJ began identifying reviewers
-to authors in 1999 [<!-- TODO cite DOI 10.1136/bmj.318.7175.4 -->], and later proposals extended
-this to transparent review after publication
-[<!-- TODO cite DOI 10.3389/fncom.2012.00079 -->]. In his keynote at WOMBAT 2017, Yihui
-Xie described how R Markdown and GitHub could support an open, decentralised
-and reproducible journal [@xieOpenaccessFastReproducible2017]. R Markdown and
-Quarto have since made such papers straightforward to write and publish on
-the web, but their review has not followed: a paper published on its author's
-website still carries no record of review.
+Opening peer review to readers is not a new idea. The BMJ began disclosing
+reviewers' identities to authors in 1999
+[<!-- TODO cite DOI 10.1136/bmj.318.7175.4 -->], and later proposals extended
+open review to work after its publication
+[<!-- TODO cite DOI 10.3389/fncom.2012.00079 -->]. Post-publication review now
+takes several forms: annotation and commenting services such as Hypothesis
+and PubPeer, community review platforms such as PREreview and Peer Community
+In, and journals such as eLife that publish reviews of preprints. However,
+each of these stores reviews on its own platform or requires the work to be
+formally submitted, so the reviews are held apart from the paper they assess.
 
-The quarto-opr extension developed from the author's work on publishing tools
-and journal editing in the years after that keynote. It became a
-[project at the 2026 NUMBAT Hackathon](https://github.com/numbats/numbathackathon/issues/70),
-proposed by Mitchell O'Hara-Wild
-([\@mitchelloharawild](https://github.com/mitchelloharawild)) and developed
-together with Floyd Everest ([\@fleverest](https://github.com/fleverest)) and
-Bohan Zhang ([\@AngelPone](https://github.com/AngelPone)). Its aim is to give papers
-published this way an open, versioned record of review that sits alongside
-the paper itself.
+The core inspiration for this extension was Yihui Xie's keynote at WOMBAT
+2017 [@xieOpenaccessFastReproducible2017]. It proposed a technical design for
+open, decentralised and reproducible publishing, in which papers are written
+in R Markdown and hosted on GitHub. Since then, R Markdown and Quarto have
+made such papers easy to write and publish, but reviewing them still depends
+on the platforms above.
+
+This demo paper presents quarto-opr, an extension that adds the missing review
+mechanism to HTML papers made with Quarto. Readers review a paper on the page where it is published. Each review
+is stored as a GitHub Discussion in the paper's repository and linked to the
+version of the paper it assesses, and a banner summarises the reviews of the
+version being read. @sec-opr places the design within open peer review,
+Sections [-@sec-how] to [-@sec-identity] describe how it works, and
+@sec-limits sets out what it does not yet solve.
 
 # Open peer review {#sec-opr}
 
-Peer review establishes trust in research, but that trust is hard to judge
+Peer review is the foundation of trust in research, but that trust is hard to judge
 when review happens out of sight. If readers cannot see who reviewed a paper
 or what they said, they cannot tell how much weight the review should carry.
 Open peer review addresses this by making some or all of the review process
@@ -287,9 +299,9 @@ paper is right and whether it matters. This pattern follows eLife's
 assessments and the scoring in the NIH's simplified review framework, both of
 which settled on a similar pair.
 
-This paper asks three questions (@tbl-scales). It describes a design rather
+This demo paper asks three questions (@tbl-scales). It describes a design rather
 than an analysis, so it swaps *soundness* for the built-in *clarity* scale.
-The third, *ease of trying it*, is a custom scale defined in this paper's
+The third, *ease of trying it*, is a custom scale defined in this demo paper's
 `_quarto.yml`, to show how authors can ask about what matters for their own
 work. Fewer scales mean less work for reviewers and less noise for readers.
 
@@ -299,7 +311,7 @@ work. Fewer scales mean less work for reviewers and less noise for readers.
 | Clarity | Can a reader in the field follow it and apply it? | Exemplary, Clear, Adequate, Hard to follow, Unclear |
 | Ease of trying it (custom) | How easily could you sign in, write and submit a review on this page? | Effortless, Smooth, Bumpy, Blocked |
 
-: The assessment scales on this paper. {#tbl-scales}
+: The assessment scales on this demo paper. {#tbl-scales}
 
 A custom scale needs an `id`, a single question, and three to six terms with
 a real negative end, each with a one-line definition shown on the review form.
@@ -322,7 +334,7 @@ GitHub, each account still gets one review per paper, and accounts must be
 old enough to make throwaway reviewers costly. Pseudonyms differ between
 repositories, so reviews cannot be linked across projects. It is pseudonymous,
 not anonymous: whoever runs the service could find out who wrote a review.
-This paper allows protected identity, so you can try it.
+This demo paper allows protected identity, so you can try it.
 
 Reviewers confirm a code of conduct before posting, when the authors
 link one. Authors can hide a review that breaks it by labelling its
@@ -349,6 +361,16 @@ We would like reviewers to probe these in particular.
 - The service is a dependency. Sign-in and the banner's index rely on a
   hosted service. It is small, stateless and open source, and authors can run
   their own, but most will use the shared one.
+
+# Acknowledgements {.unnumbered}
+
+This extension grew out of the author's work on publishing tools and journal
+editing, and became a
+[project at the 2026 NUMBAT Hackathon](https://github.com/numbats/numbathackathon/issues/70).
+It was proposed by Mitchell O'Hara-Wild
+([\@mitchelloharawild](https://github.com/mitchelloharawild)) and developed
+together with Floyd Everest ([\@fleverest](https://github.com/fleverest)) and
+Bohan Zhang ([\@AngelPone](https://github.com/AngelPone)).
 
 # References {.unnumbered}
 
