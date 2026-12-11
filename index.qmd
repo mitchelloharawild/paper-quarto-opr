@@ -98,12 +98,15 @@ Journal peer review also faces pressure of its own. The number of papers
 continues to grow, editors report difficulty finding reviewers, and AI tools
 are increasingly used both to write and to review papers.
 
-The idea of open, decentralised and reproducible publication is not new. In
-his keynote at WOMBAT 2017, Yihui Xie described a journal built on these
-principles [@xieOpenaccessFastReproducible2017]. R Markdown and Quarto have
-since made such papers straightforward to write and publish on the web, but
-the review of these papers has not followed: a paper published on its
-author's website carries no record of review.
+Calls for open peer review are not new. The BMJ began identifying reviewers
+to authors in 1999 [<!-- TODO cite DOI 10.1136/bmj.318.7175.4 -->], and later proposals extended
+this to transparent review after publication
+[<!-- TODO cite DOI 10.3389/fncom.2012.00079 -->]. In his keynote at WOMBAT 2017, Yihui
+Xie described how R Markdown and GitHub could support an open, decentralised
+and reproducible journal [@xieOpenaccessFastReproducible2017]. R Markdown and
+Quarto have since made such papers straightforward to write and publish on
+the web, but their review has not followed: a paper published on its author's
+website still carries no record of review.
 
 The quarto-opr extension developed from the author's work on publishing tools
 and journal editing in the years after that keynote. It became a
