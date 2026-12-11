@@ -22,7 +22,6 @@ format:
     toc-location: left
     number-sections: true
     code-copy: true
-    smooth-scroll: true
 ---
 
 ::: {.callout-tip}
@@ -45,9 +44,9 @@ us something about whether the extension works.
    demo paper's repository.
 3. Click any passage to attach a comment to it. Tables, the figure and the
    equation take comments too.
-4. Write an overall summary in the **Summary** tab. Choose a term on
-   whichever of the three scales you have an opinion about, low ones
-   included. Then give a recommendation and declare any competing interests.
+4. Write an overall summary in the **Summary** tab. On whichever of
+   the three scales you have an opinion about, choose the term that fits,
+   even a low one. Then give a recommendation and declare any competing interests.
    **Preview** shows the review as it will be posted.
 5. Confirm the code of conduct and submit. Your review appears as a
    discussion in
@@ -129,7 +128,7 @@ Quarto. It was proposed by Mitchell O'Hara-Wild
 where its development began together with Floyd Everest
 ([\@fleverest](https://github.com/fleverest)) and Bohan Zhang
 ([\@AngelPone](https://github.com/AngelPone)). The extension allows readers
-to sign in with GitHub and review the paper on its own page. They can comment on individual passages
+to sign in with GitHub and review a paper on its own page. They can comment on individual passages
 and assess the paper on a few independent scales. Each review is posted as a
 GitHub Discussion in the paper's repository. A banner reports who has
 reviewed the current and previous versions of the paper and how they assessed
@@ -160,7 +159,7 @@ relates to each.
 
 | Trait | In quarto-opr |
 |---|---|
-| Open identities | Reviews are signed with the reviewer's GitHub account. Authors can also allow pseudonymous reviews. |
+| Open identities | Reviews are signed by default, which means they are posted from the reviewer's own GitHub account. Authors can also allow pseudonymous reviews (@sec-identity). |
 | Open reports | Every review is a public GitHub Discussion that is shown beside the paper. |
 | Open participation | Anyone with a GitHub account can review the paper without an invitation. |
 | Open interaction | Authors, reviewers, and readers can reply in each review's discussion thread. |
@@ -186,7 +185,8 @@ falls short (@sec-limits).
   own web page without an invitation or a journal account.
 - **Responsibility, respect and accountability**: reviews are signed by
   default and reviewers confirm a code of conduct. Authors who hide a review
-  must post the reason, and the review stays readable (@sec-moderation).
+  must post the reason, and the review stays readable unless it is spam
+  (@sec-moderation).
 - **Collaboration, participation and inclusion**: authors, reviewers, and readers can
   reply in each review's discussion thread. Reviewers who would rather not be
   identified can post a pseudonymous review.
@@ -249,7 +249,8 @@ the reviews for themselves (@sec-banner).
 
 # Using the extension {#sec-system}
 
-The extension serves three groups of people:
+Open review of a paper involves three groups of people, and the extension
+gives each group its own tools:
 
 - **Authors** add review to their paper and moderate the reviews it receives.
 - **Reviewers** write their reviews on the paper's own page while they read
@@ -257,7 +258,10 @@ The extension serves three groups of people:
 - **Readers** see a summary of the reviews in a banner at the top of the
   paper and can read each review in full alongside the paper.
 
-The subsections below follow a paper through each of these steps.
+The subsections below follow a paper from setting up review to reading the
+reviews. The last two subsections
+cover how reviewers can protect their identity and how authors moderate the
+reviews.
 
 ## Setting up review {#sec-setup}
 
@@ -292,7 +296,7 @@ same file decides whether pseudonymous reviews are allowed (@sec-identity).
 
 ## Writing a review {#sec-writing}
 
-A reviewer starts by pressing **Review** in the banner and signing in with
+A reviewer starts by pressing **Write a review** in the banner and signing in with
 GitHub. The page then switches to review mode, with the review form in a
 sidebar beside the text. A review has five parts:
 
@@ -304,14 +308,14 @@ sidebar beside the text. A review has five parts:
 - a statement of **competing interests**.
 
 Clicking any passage of the paper in review mode opens a comment card for it
-in the sidebar. Tables, figures, equations and code blocks take comments as
-well as paragraphs and headings. This replaces the "page 7, line 23" convention of journal
+in the sidebar. Headings, lists, tables, figures, equations, code blocks and
+callouts all take comments as well as paragraphs. This replaces the "page 7, line 23" convention of journal
 reviewing with a link to the text itself.
 
 Each reviewer has one review per paper, which they can revise at any time.
 A revision updates the review in place and records what changed, so the
-review's history is never lost. Drafts are kept in the reader's browser until
-they submit, so a review can be written over several sittings. The paper's
+review's history is never lost. Drafts are kept in the reviewer's browser
+until they submit, so a review can be written over several sittings. The paper's
 authors cannot review their own paper.
 
 ## Assessing without a score {#sec-scales}
@@ -345,8 +349,8 @@ Every review stores its term's label and rank, so changing the scales later
 never rewrites old reviews.
 
 Reviewers also give a recommendation to the authors (*accept*, *minor
-revision*, *major revision* or *reject*). It is shown under **Details** as advice, not as
-the paper's status.
+revision*, *major revision* or *reject*). It is shown under **Details** in the banner
+(@sec-banner) as advice, not as the paper's status.
 
 ## Reviewing a living document {#sec-versions}
 
@@ -358,9 +362,9 @@ the page that the reviewer read. When the paper changes, its reviews stay
 attached to the version they assessed, and the banner reports them as reviews
 of an earlier version (@sec-banner).
 
-This demo paper is version 1.0. When we publish version 1.1, every review
-written today will move to the "reviews apply to v1.0" state, shown in grey,
-until someone reviews the new text. Reviewers who revise their review after
+This demo paper is version 1.0. When we publish version 1.1, the banner will
+switch to the "Reviews apply to v1.0" state, shown in amber, until someone
+reviews the new text. Reviewers who revise their review after
 that point will be assessing version 1.1.
 
 A paper can also be published by a journal while its living version continues
@@ -399,17 +403,25 @@ can answer one another.
 
 ## Signed and pseudonymous reviews {#sec-identity}
 
+A review is either signed or pseudonymous. A signed review is posted from the
+reviewer's own GitHub account, so the discussion and the banner show the
+reviewer's username and avatar and link to their GitHub profile. Anyone can
+see who wrote it. A pseudonymous review is posted by the Open Peer Review app
+instead, under a name such as "Pseudonymous reviewer · a3f9c2". It shows
+nothing that identifies the reviewer.
+
 Reviews are signed by default. A signed review carries the reviewer's
-reputation, which is the strongest signal a reader has. But signing deters
+reputation, which is the strongest signal a reader has. Signing also deters
 reviewers: in one five-journal pilot, only 8.1% of reviewers agreed to reveal
-their identity [@bravoEffectPublishingPeer2019]. So authors can let reviewers
-post pseudonymous reviews instead. A pseudonymous review is posted by the
-Open Peer Review app under a name such as "Pseudonymous reviewer · a3f9c2". The reviewer still signs in with
+their identity [@bravoEffectPublishingPeer2019]. Authors can therefore
+allow pseudonymous reviews, which reviewers post by choosing **Protect my
+identity** on the review form. The reviewer still signs in with
 GitHub, each account still gets one review per paper, and accounts must be
 old enough to make throwaway reviewers costly. Pseudonyms differ between
-repositories, so reviews cannot be linked across projects. It is pseudonymous,
-not anonymous: whoever runs the service could find out who wrote a review.
-This demo paper allows pseudonymous reviews, so you can try it.
+repositories, so reviews cannot be linked across projects. Such a review is
+pseudonymous rather than anonymous, because whoever runs the service could
+find out who wrote it. This demo paper allows pseudonymous reviews, so you
+can post one.
 
 ## Conduct and moderation {#sec-moderation}
 
@@ -420,9 +432,9 @@ discussion and posting the reason, which is one of *conduct*, *spam* or
 authors: code of conduct", and readers can still open the review unless it
 was hidden as spam. Disagreeing with a review is not a reason to hide it.
 
-Authors can also stop a reviewer from posting again. A named reviewer is
-blocked through GitHub's own blocking, and a pseudonymous reviewer by adding
-their reviewer id to `.github/peer-review.json`. The authors can still edit
+Authors can also stop a reviewer from posting again. The author of a signed
+review is blocked through GitHub's own blocking, and a pseudonymous reviewer
+by adding their reviewer id to `.github/peer-review.json`. Authors can edit
 any discussion in their repository, so a review edited by anyone other than
 its reviewer is marked as such wherever it is shown. Deleting a review leaves
 no trace, which the design does not yet address (@sec-limits).
@@ -477,8 +489,8 @@ The filter also writes a neutral banner into the page. It makes no claim
 about the reviews until the browser script has loaded them, and its links
 still work without JavaScript.
 
-Every referenceable block (paragraph, list, table, figure, equation, code
-block or callout) is given an identifier derived from its text. The
+Every referenceable block (paragraph, heading, list, table, figure,
+equation, code block or callout) is given an identifier derived from its text. The
 identifier is the start of a SHA-1 hash of the block's content, so editing
 one paragraph does not change the identifiers of the others, and the
 comments attached to them stay in place. Each block also gets a label such
@@ -506,7 +518,11 @@ $$
 \end{cases}
 $$ {#eq-state}
 
-Versions are compared without a leading `v`, so `v1.0` and `1.0` match.
+The cases are checked in order, so a paper that is closed to new reviews
+shows the closed state whatever its reviews. Each case matches a row of
+@tbl-states. The unreviewed case reads "No open reviews yet" when a journal
+has published a version of the paper. Versions are compared without a
+leading `v`, so `v1.0` and `1.0` match.
 
 Signing in uses GitHub's OAuth flow with PKCE, which the service completes
 (@sec-service). The resulting token can reach only the paper's repository and
@@ -572,7 +588,8 @@ section sets out those limitations and the work planned to address them.
 
 ## Limitations {#sec-limits}
 
-Some of these are deliberate trade-offs, and we explain why we accept them.
+Some of the limitations below are deliberate trade-offs, and we explain why
+we accept them.
 We would like reviewers to probe all of them.
 
 - **Self-published papers leave moderation to their authors.** Reviews are
@@ -598,8 +615,8 @@ We would like reviewers to probe all of them.
   both. The PDF itself carries no banner, so its readers see the reviews only
   if it links to the HTML version. Slides and dashboards have not been
   tested.
-- **The service is a dependency.** Sign-in and the banner's index rely on a
-  hosted service. It is small, stateless and open source, and authors can run
+- **The service is a dependency.** Sign-in, the review index and
+  pseudonymous reviews rely on a hosted service. It is small, stateless and open source, and authors can run
   their own, but most will use the shared one.
 
 ## Future work {#sec-future}
