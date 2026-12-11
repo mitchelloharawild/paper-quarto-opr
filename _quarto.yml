@@ -1,0 +1,30 @@
+project:
+  type: default
+  output-dir: _site
+  render:
+    - index.qmd
+
+filters:
+  - opr
+
+opr:
+  repo: mitchelloharawild/quarto-opr-demo
+  scales:
+    - soundness
+    - contribution
+    - openness
+    - clarity
+    - id: try-it
+      label: Ease of trying it
+      question: How easily could you sign in, write and submit a review on this page?
+      terms:
+        - term: Effortless
+          means: Every step worked first time, without reading any instructions.
+        - term: Smooth
+          means: Worked, with a moment of hesitation or a glance at the guidance.
+        - term: Bumpy
+          means: Worked in the end, but something was confusing or broke along the way.
+        - term: Blocked
+          means: I could not post a review; I've described what stopped me.
+  conduct: https://github.com/mitchelloharawild/quarto-opr-demo/blob/main/CODE_OF_CONDUCT.md
+  guide: https://mitchelloharawild.github.io/quarto-opr-demo/#sec-try

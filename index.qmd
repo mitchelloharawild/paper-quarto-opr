@@ -1,0 +1,353 @@
+---
+title: "Open peer review for Quarto papers"
+subtitle: "A demonstration paper for quarto-opr. Please review it."
+author: "Mitchell O'Hara-Wild"
+date: 2026-12-11
+version: "1.0"
+bibliography: references.bib
+abstract: |
+  Self-published research has no editor, so the usual vocabulary of peer
+  review (accept, reject, revise) has nothing to decide. quarto-opr is a
+  Quarto extension that adds open, post-publication peer review to any HTML
+  paper. Readers sign in with GitHub and review the paper on its own page,
+  commenting on individual passages and assessing it on a few independent
+  scales. Each review is posted as a GitHub Discussion in the paper's
+  repository. A banner reports, for the version on screen, who has reviewed
+  it and how they assessed it, without averaging or issuing a verdict. This
+  paper describes the extension's design and is itself configured for
+  review: we ask you to test every feature described here by reviewing it.
+format:
+  html:
+    toc: true
+    toc-location: left
+    number-sections: true
+    code-copy: true
+    smooth-scroll: true
+---
+
+::: {.callout-tip}
+## This paper wants your review
+
+Everything described below is running on this page. The quickest way to
+understand quarto-opr is to use it: press **Write the first review** (or
+**Review**) in the banner above, sign in with GitHub, click a paragraph to
+comment on it, and submit. @sec-try lists things worth trying. Honest,
+critical reviews are the most useful, of the paper's argument and of the
+software.
+:::
+
+# Introduction {#sec-intro}
+
+A growing share of research is published by its authors before, or instead
+of, being published by a journal. Preprints, technical reports, package
+vignettes and blog-length papers written in Quarto are public, citable and
+widely read. What they usually lack is any visible record of scrutiny. A reader
+landing on one cannot tell whether anyone else has checked it, which version
+they checked, or what they concluded.
+
+Journals solve this with gatekeeping: an editor decides, on reviewers'
+advice, whether the paper appears at all. Once an author has published their
+own paper, there is no gate left to keep. The author is effectively their own
+editor. They have already published, and they alone decide whether to revise.
+quarto-opr starts from that observation and asks what peer review is still for.
+
+Our answer is **assessment**: an independent, attributable judgement of
+whether the work is sound and worthwhile, tied to the exact text that was
+judged. quarto-opr makes that judgement easy to give, using tools most
+researchers already have (a GitHub account and a Quarto project), and easy to
+read, in a banner at the top of the paper.
+
+# Post-publication review {#sec-ppr}
+
+quarto-opr is not a journal without an editor. It implements
+**post-publication peer review**: the paper is public first, and reviews are
+added to its record afterwards, by named people, against a stated version.
+
+The clearest precedent is Perelman's proof of the Poincaré conjecture. He
+posted it as three arXiv preprints in 2002–03 and never submitted it to a
+journal. Instead, other mathematicians checked it in public and in detail,
+and the Clay Mathematics Institute accepted that record when it awarded the
+Millennium Prize in 2010. Trust came from named, independent, detailed checks
+of a specific text, not from a venue. The banner's job is to surface exactly
+those checks.
+
+Ross-Hellauer's survey of 122 definitions of "open peer review" reduced them
+to seven traits [@ross-hellauer2017]. quarto-opr has all seven to some
+degree, as @tbl-traits shows.
+
+| Trait | How quarto-opr provides it |
+|---|---|
+| Open identities | Reviews are posted under the reviewer's GitHub account, unless they choose a pseudonym. |
+| Open reports | Every review is a public GitHub Discussion, shown beside the paper. |
+| Open participation | Anyone with a GitHub account can review. |
+| Open interaction | Authors and readers reply in the discussion thread. |
+| Open pre-review manuscripts | The paper is public before anyone reviews it. |
+| Open final-version commenting | Every version can be reviewed; the version on screen is the reference point. |
+| Open platforms | Partly: review is decoupled from any journal, but stored in the authors' repository. |
+
+: Ross-Hellauer's seven traits of open peer review, and how quarto-opr meets each. {#tbl-traits}
+
+# Design principles {#sec-principles}
+
+Removing the gate changes what a review should say. "Reject", on a paper that
+stays online, reads as a public insult rather than a decision. "Major
+revision" describes how much work is left, not how good the paper is, and it
+goes stale as soon as the authors revise. The extension is built on a small
+set of principles instead.
+
+1. **State the version.** Every claim about review refers to the version on
+   screen. A version bump can neither inherit nor shed reviews.
+2. **Silence never implies review.** An unreviewed paper says so explicitly,
+   as arXiv and bioRxiv do.
+3. **Describe, don't decide.** Reviewers describe the paper on defined scales.
+   Advice to the authors is kept separate.
+4. **Show people, not scores.** Reviewers agree with each other surprisingly
+   little: a meta-analysis of 48 studies found a mean Cohen's $\kappa$ of
+   about 0.17 [@bornmann2010]. So every reviewer's answer is shown, and
+   nothing is averaged, combined or thresholded.
+5. **Computed, never typed.** Status, names and assessments come from the
+   review index when the page is read, not from the author's YAML. The only
+   thing an author can do to the banner is close reviews.
+6. **Nothing disappears silently.** Authors can hide abusive reviews, but the
+   banner counts them, gives the reason, and lets readers open them.
+
+# How it works {#sec-how}
+
+quarto-opr has three parts (@fig-architecture). A Lua filter, run by Quarto
+when the paper is rendered, writes the configuration into the page, adds the
+banner, and gives every referenceable block (paragraph, list, table, figure,
+equation, code block or callout) a stable identifier derived from its text.
+A script in the reader's browser draws the banner and the review sidebar, and
+talks to the GitHub API with the reader's own token. A small stateless
+service does what a static site cannot: it completes sign-in, serves the
+public review index that the banner reads, and posts pseudonymous reviews.
+
+```{mermaid}
+%%| label: fig-architecture
+%%| fig-cap: "The parts of quarto-opr. Only sign-in, the review index and pseudonymous posting go through the service; everything else runs in the reader's browser against GitHub."
+flowchart LR
+  A["Quarto render<br/>(opr.lua filter)"] -->|"HTML with banner,<br/>config and block ids"| B["Paper page<br/>(review.js)"]
+  B -->|"sign in"| S["OPR service<br/>(stateless)"]
+  S -->|"token scoped<br/>to one repo"| B
+  B -->|"post or update review"| G[("GitHub Discussions<br/>in the paper's repo")]
+  S -->|"review index"| B
+  G --> S
+```
+
+Adding review to a paper takes one command and a few lines of YAML:
+
+```{.yaml filename="_quarto.yml"}
+filters:
+  - opr
+
+opr:
+  repo: owner/name           # where reviews are posted
+  scales: [soundness, contribution, openness]
+  conduct: https://…/CODE_OF_CONDUCT.md
+```
+
+The repository must be public, have Discussions enabled, have the Open Peer
+Review GitHub App installed, and list the site's address in
+`.github/peer-review.json`. That file is the only server-side configuration,
+and it lives in the authors' own repository.
+
+## One review per person, tied to a version
+
+Each reviewer gets one GitHub Discussion per paper. Revising a review updates
+that discussion in place and adds a comment recording the change, so the
+history is never lost. When a review is submitted, the paper's version,
+commit and render date are recorded with it. Drafts are kept in the reader's
+browser until they submit, so a review can be written over several sittings.
+
+Let $R$ be the set of visible reviews of a paper, and $v(r)$ the version
+review $r$ was written against. For a page showing version $v^\ast$, the
+banner's state is
+
+$$
+\text{state}(v^\ast) =
+\begin{cases}
+\text{closed} & \text{if reviews are closed,} \\
+\text{reviewed} & \text{if } \exists\, r \in R : v(r) = v^\ast, \\
+\text{stale} & \text{if } R \neq \varnothing \text{ and } \forall\, r \in R : v(r) \neq v^\ast, \\
+\text{unreviewed} & \text{if } R = \varnothing.
+\end{cases}
+$$ {#eq-state}
+
+Versions are compared without a leading `v`, so `v1.0` and `1.0` match. This
+paper is version 1.0. When we publish version 1.1, every review written
+today will move to the "reviews apply to v1.0" state, shown in grey, until
+someone reviews the new text.
+
+## The banner
+
+The banner is the extension's whole public face, and @tbl-states lists what it
+can say. Below the state, it names the reviewers and whether they reviewed
+this version, then shows each assessment scale with a dot for every
+reviewer's answer. Reviewers of an earlier version appear desaturated.
+**Details** lists each reviewer's version, competing interests and
+recommendation.
+
+| State | When it is shown |
+|---|---|
+| Not yet peer reviewed | No reviews, other than hidden ones. |
+| Peer reviewed · v1.0 | At least one review of this version. |
+| Reviews apply to v0.9 | Reviews exist, but none of this version. |
+| No open reviews yet | No reviews, but a journal has published a version of the paper. |
+| Not taking new reviews | The authors set `open: false`. Earlier reviews are still shown. |
+
+: The banner's states. Amber always means the text on screen has not been reviewed. {#tbl-states}
+
+## Passage comments
+
+In review mode, clicking any paragraph, heading, table, figure, equation or
+code block in the paper opens a comment card for it in the sidebar. Comments
+are stored with the review and shown, once submitted, beside the passage they
+refer to: a pin marks every commented block, and the sidebar's **By passage**
+view follows the section you are reading. This replaces the "page 7, line 23"
+convention of journal reviewing with a link to the text itself.
+
+::: {.callout-note}
+## Block identifiers survive small edits elsewhere
+
+Each block's identifier is a hash of its own text, so editing one paragraph
+does not move the comments attached to any other. A comment on a paragraph
+that is later rewritten is still kept with its quoted text, so readers can
+see what the reviewer was responding to.
+:::
+
+# Assessment without a score {#sec-scales}
+
+Reviewers assess the paper on a few independent **scales**. Each scale asks
+one question, answered with one of a few defined terms, best first, or "Not
+assessed". The defaults, *soundness* and *contribution*, cover whether the
+paper is right and whether it matters. This pattern follows eLife's
+assessments and the scoring in the NIH's simplified review framework, both of
+which settled on a similar pair.
+
+This paper asks five questions (@tbl-scales). Four are built in. The fifth,
+*ease of trying it*, is a custom scale defined in this paper's `_quarto.yml`,
+to show how authors can ask about what matters for their own work.
+
+| Scale | Question | Terms, best first |
+|---|---|---|
+| Soundness | Do the data and analysis support the main claims, stated with appropriate certainty? | Compelling, Convincing, Solid, Incomplete, Inadequate |
+| Contribution | What does it add, relative to existing work and to its own stated aims? | Substantial, Clear, Useful, Marginal, Not evident |
+| Openness | Can others check and reuse the work? | Reproduced, Reproducible, Available, Partial, Closed |
+| Clarity | Can a reader in the field follow it and apply it? | Exemplary, Clear, Adequate, Hard to follow, Unclear |
+| Ease of trying it (custom) | How easily could you sign in, write and submit a review on this page? | Effortless, Smooth, Bumpy, Blocked |
+
+: The assessment scales on this paper. {#tbl-scales}
+
+A custom scale needs an `id`, a single question, and three to six terms with
+a real negative end, each with a one-line definition shown on the review form.
+Every review stores its term's label and rank, so changing the scales later
+never rewrites old reviews.
+
+Reviewers also give a recommendation to the authors (accept, minor revision,
+major revision or reject). It is shown under **Details** as advice, not as
+the paper's status.
+
+# Identity, conduct and moderation {#sec-identity}
+
+**Reviews are named by default.** A named review carries the reviewer's
+reputation, which is the strongest signal a reader has. But naming deters
+reviewers: in one five-journal pilot, only 8.1% of referees agreed to be
+named [@bravo2019]. So authors can let reviewers **protect their identity**.
+A protected review is posted by the Open Peer Review app under a pseudonym
+such as "Pseudonymous reviewer · a3f9c2". The reviewer still signs in with
+GitHub, each account still gets one review per paper, and accounts must be
+old enough to make throwaway reviewers costly. Pseudonyms differ between
+repositories, so reviews cannot be linked across projects. It is pseudonymous,
+not anonymous: whoever runs the service could find out who wrote a review.
+This paper allows protected identity, so you can try it.
+
+**Reviewers confirm a code of conduct** before posting, when the authors
+link one. Authors can **hide** a review that breaks it by labelling its
+discussion and posting the reason. The banner then reports, for example, "1
+review hidden by the authors: code of conduct", and readers can still open
+it. Disagreeing with a review is not a reason to hide it.
+
+# Limitations {#sec-limits}
+
+We would like reviewers to probe these in particular.
+
+- **The authors manage everything.** Reviews live in the authors' own
+  repository. Nothing technical stops an author deleting a discussion; the
+  design relies on that being visible and embarrassing. Archiving reviews
+  independently, for example to Zenodo with a DOI each, would close this gap.
+- **Open participation needs participants.** PubMed Commons closed in 2018 for
+  lack of comments. A review button on a page nobody reviews is no better
+  than none. An invitation flow and listing on discovery services are
+  planned, not built.
+- **GitHub is a barrier.** Reviewers need a GitHub account. That suits
+  computational fields well and many others poorly.
+- **HTML only.** PDF and Word output get no banner. Slides and dashboards
+  have not been tested.
+- **The service is a dependency.** Sign-in and the banner's index rely on a
+  hosted service. It is small, stateless and open source, and authors can run
+  their own, but most will use the shared one.
+
+# Try it: review this paper {#sec-try}
+
+This paper exists to be reviewed. Every review you post tests the extension
+and gives us evidence about whether its design works. Please review it as
+you would any paper: assess the argument in Sections [-@sec-ppr] to
+[-@sec-limits], and tell us how the software behaved while you did.
+
+## How to review
+
+1. Press **Write the first review** or **Review** in the banner at the top.
+2. Sign in with GitHub when asked. The token you grant is limited to this
+   paper's repository.
+3. Click any passage in the paper to attach a comment to it.
+4. Write an overall summary in the **Summary** tab, choose a term on any of
+   the five scales you can judge, give a recommendation, and declare any
+   competing interests. **Preview** shows the review as it will be posted.
+5. Confirm the code of conduct and submit. Your review appears as a
+   discussion in
+   [mitchelloharawild/quarto-opr-demo](https://github.com/mitchelloharawild/quarto-opr-demo/discussions),
+   and on the banner within a few minutes.
+
+## Things worth trying
+
+- [ ] Comment on at least one of each kind of block: a paragraph, a heading,
+      @tbl-traits, @fig-architecture, @eq-state, the YAML code block, and a
+      callout.
+- [ ] Leave the page half way through a review, come back, and check that
+      your draft is still there.
+- [ ] Submit, then revise your review and submit again. The discussion should
+      update in place, with a comment noting the change.
+- [ ] Post with **Protect my identity** turned on, and see how you are shown.
+      (Each GitHub account gets one review, so this replaces a named one.)
+- [ ] Open **Read the reviews** and switch between **All reviews** and **By
+      passage** while scrolling.
+- [ ] Try it on a phone. Below 992px wide the sidebar becomes a bottom sheet.
+- [ ] Reply to someone else's review on GitHub.
+- [ ] Assess the paper honestly on every scale, including a low one if it is
+      deserved. Every answer is shown, so disagreement is the point.
+
+## What happens next
+
+We will act on the reviews, then publish version 1.1. Your review will stay
+on the banner, desaturated, as a review of version 1.0, which demonstrates
+the "reviews apply to an earlier version" state. Please come back and review
+the new version too.
+
+If something breaks, describe it in your review (the *ease of trying it*
+scale has a "Blocked" term for exactly this) or open an issue on
+[quarto-opr](https://github.com/mitchelloharawild/quarto-opr/issues).
+
+::: {.callout-important}
+## Reviews here are public
+
+Your review, passage comments and competing-interests statement are posted
+publicly on GitHub, under your account unless you protect your identity.
+Please review the paper and the software, not people, as the
+[code of conduct](https://github.com/mitchelloharawild/quarto-opr-demo/blob/main/CODE_OF_CONDUCT.md)
+asks.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,8 @@
+{
+  "origins": [
+    "https://mitchelloharawild.github.io",
+    "http://localhost:4200"
+  ],
+  "protected": { "allow": true, "minAccountAgeDays": 90 },
+  "blocked": []
+}
