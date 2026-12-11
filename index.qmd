@@ -145,15 +145,18 @@ The demo paper closes with the problems the extension does not yet solve
 
 # Open peer review {#sec-opr}
 
-Peer review is the foundation of trust in research, but that trust is hard to judge
-when review is hidden from readers. If readers cannot see who reviewed a paper
-or what they said, they cannot tell how much weight the review should carry.
-Open peer review addresses this by making some or all of the review process
-public [@ross-hellauerWhatOpenPeer2017].
+Peer review gives readers a reason to trust research they cannot check
+themselves. When review is closed, that reason rests on the journal alone.
+Readers cannot see whether the reviewers had relevant expertise or competing
+interests, or what they checked. Open peer review makes some or all of the
+review process public [@ross-hellauerWhatOpenPeer2017]. The reviews then
+become part of the paper's record, so readers can examine the reviewers'
+reasoning and judge it for themselves. Reviewers are also accountable for what
+they write and can receive credit for it.
 
 ## Principles {#sec-principles}
 
-The design borrows its principles from open-source software and open science.
+The design follows principles from open science and open-source software.
 
 - Free: reviewing a paper, and having one reviewed, costs nothing. The
   extension and its service are open source, and anyone can run their own.
@@ -161,9 +164,11 @@ The design borrows its principles from open-source software and open science.
   web page, without an invitation or a journal account.
 - Open: reviews are public discussions, signed by the reviewer (or a
   pseudonym), with their competing interests, and open for replies.
-- Reproducible: each review records the version and commit of the paper it
+- Traceable: each review records the version and commit of the paper it
   refers to, so readers can see exactly what was reviewed and what has
   changed since.
+- Reproducible: the paper is rendered from source in a public repository, so
+  reviewers can rerun its code and check that the results follow from it.
 - Decentralised: reviews are stored with the paper, in its own repository,
   rather than on a central platform.
 
@@ -174,7 +179,7 @@ reviews are added to its record afterwards. This is already familiar in
 fields where preprints are common. A well-known example is Perelman's proof of
 the Poincaré conjecture, which was posted to arXiv and never submitted to a
 journal. Other mathematicians checked it in public, and that record was
-accepted when the proof was recognised with the Millennium Prize in 2010.
+accepted when the proof was awarded the Millennium Prize in 2010.
 
 Without an editor, there is no decision for reviewers to advise on. So rather
 than a verdict, the banner shows who reviewed the paper, which version they
