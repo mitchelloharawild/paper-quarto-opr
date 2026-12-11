@@ -37,7 +37,7 @@ start a review or read reviews from others. @sec-try explains how.
 
 A review can be as short or as casual as you like. It might be a quick test
 of the buttons, a comment on one paragraph or a full assessment of the
-argument in Sections [-@sec-intro] to [-@sec-limits]. Every review tells
+argument in Sections [-@sec-intro] to [-@sec-discussion]. Every review tells
 us something about whether the extension works.
 
 1. Press **Write the first review** or **Review** in the banner at the top.
@@ -63,7 +63,7 @@ that the banner stays useful to future readers. Thoughtful reviews of the
 demo paper or the software will stay on the banner, and will remain there as
 reviews of version 1.0 once we publish version 1.1. You are welcome to come
 back and review the new version too. Hiding uses the extension's own
-moderation tools (@sec-identity), so hidden reviews can still be read in the
+moderation tools (@sec-moderation), so hidden reviews can still be read in the
 repository's discussions.
 
 ::: {.callout-important}
@@ -138,8 +138,9 @@ them, without averaging the assessments or issuing a verdict.
 The rest of this demo paper first places the design within open peer review
 and sets out its principles (@sec-opr). It then describes how authors,
 reviewers and readers use the extension (@sec-system), and explains the
-technical design that supports it (@sec-design). The demo paper closes with
-the problems the extension does not yet solve (@sec-limits).
+technical design that supports it (@sec-design). The demo paper closes by
+discussing the problems the extension does not yet solve and the work
+planned to address them (@sec-discussion).
 
 # Open peer review {#sec-opr}
 
@@ -185,7 +186,7 @@ falls short (@sec-limits).
   own web page without an invitation or a journal account.
 - **Responsibility, respect and accountability**: reviews are signed by
   default and reviewers confirm a code of conduct. Authors who hide a review
-  must post the reason, and the review stays readable (@sec-identity).
+  must post the reason, and the review stays readable (@sec-moderation).
 - **Collaboration, participation and inclusion**: authors, reviewers, and readers can
   reply in each review's discussion thread. Reviewers who would rather not be
   identified can post a pseudonymous review.
@@ -275,7 +276,7 @@ Only `repo` is required. It names the repository that will hold the paper's
 reviews, which is usually the repository that already holds its source. The
 `scales` key chooses the questions that reviewers answer (@sec-scales), and
 `conduct` links the code of conduct that reviewers confirm before posting
-(@sec-identity). Setting `open: false` stops new reviews while keeping the
+(@sec-moderation). Setting `open: false` stops new reviews while keeping the
 earlier ones on the banner.
 
 The repository must be public and have Discussions enabled. Authors also
@@ -298,9 +299,7 @@ sidebar beside the text. A review has five parts:
 
 Clicking any passage of the paper in review mode opens a comment card for it
 in the sidebar. Tables, figures, equations and code blocks take comments as
-well as paragraphs and headings. Once the review is submitted, a pin marks
-each passage it comments on, and its comments are shown beside the passages
-they refer to. This replaces the "page 7, line 23" convention of journal
+well as paragraphs and headings. This replaces the "page 7, line 23" convention of journal
 reviewing with a link to the text itself.
 
 Each reviewer has one review per paper, which they can revise at any time.
@@ -383,7 +382,16 @@ banner.
 
 : The banner's states. Amber always means the current version has not been reviewed. {#tbl-states}
 
-## Signing and moderating reviews {#sec-identity}
+Readers who want more than the summary can open the review sidebar from the
+banner. Its first view lists every review in full, with the reviewer's terms
+and competing interests and the number of replies in its discussion. Its
+second view groups the passage comments by the passage they discuss and
+follows the section being read. A pin marks each passage that has comments,
+so readers can open them without leaving the text. Replies to a review are
+written in its GitHub Discussion, where authors, reviewers and other readers
+can answer one another.
+
+## Signed and pseudonymous reviews {#sec-identity}
 
 Reviews are signed by default. A signed review carries the reviewer's
 reputation, which is the strongest signal a reader has. But signing deters
@@ -397,11 +405,26 @@ repositories, so reviews cannot be linked across projects. It is pseudonymous,
 not anonymous: whoever runs the service could find out who wrote a review.
 This demo paper allows pseudonymous reviews, so you can try it.
 
+## Conduct and moderation {#sec-moderation}
+
 Reviewers confirm a code of conduct before posting, when the authors
 link one. Authors can hide a review that breaks it by labelling its
-discussion and posting the reason. The banner then reports, for example, "1
-review hidden by the authors: code of conduct", and readers can still open
-it. Disagreeing with a review is not a reason to hide it.
+discussion and posting the reason, which is one of conduct, spam or
+off-topic. The banner then reports, for example, "1 review hidden by the
+authors: code of conduct", and readers can still open the review unless it
+was hidden as spam. Disagreeing with a review is not a reason to hide it.
+
+Authors can also stop a reviewer from posting again. A named reviewer is
+blocked through GitHub's own blocking, and a pseudonymous reviewer by adding
+their reviewer id to `.github/peer-review.json`. The authors can still edit
+any discussion in their repository, so a review edited by anyone other than
+its reviewer is marked as such wherever it is shown. Deleting a review leaves
+no trace, which the design does not yet address (@sec-limits).
+
+Moderation falls to whoever maintains the repository that holds the reviews.
+For a self-published paper these are the authors. A journal can keep the
+reviews in a repository of its own, so that its editors moderate them and
+the authors cannot delete them.
 
 # Technical design {#sec-design}
 
@@ -519,28 +542,101 @@ authors.
 
 The service stores nothing. Its only configuration for each paper is
 `.github/peer-review.json`, which lives in the authors' own repository. The
-service is open source, and authors can run their own instead of the shared
-one.
+service is open source, and authors or journals can run their own instead of
+the shared one. It is published as a Docker image,
+`ghcr.io/mitchelloharawild/opr-service`, which needs only its public address
+and the credentials of its own GitHub App to run. The
+[service's documentation](https://github.com/mitchelloharawild/quarto-opr/blob/main/server/README.md)
+explains how to create the App and configure the service.
 
-# Limitations {#sec-limits}
+# Discussion {#sec-discussion}
 
-We would like reviewers to probe these in particular.
+This demo paper has shown that open, post-publication review can be added
+to a paper made with Quarto without a journal and without a database or
+server run by its authors. The reviews are kept as GitHub Discussions in the
+paper's own repository, and the banner reports them for the version on
+screen without reducing them to a verdict. The design still makes choices
+that limit who can take part and how far readers can trust the record. This
+section sets out those limitations and the work planned to address them.
 
-- The authors manage everything. Reviews live in the authors' own
-  repository. Nothing technical stops an author deleting a discussion; the
-  design relies on that being visible and embarrassing. Archiving reviews
-  independently, for example to Zenodo with a DOI each, would close this gap.
+## Limitations {#sec-limits}
+
+Some of these are deliberate trade-offs, and we explain why we accept them.
+We would like reviewers to probe all of them.
+
+- Self-published papers leave moderation to their authors. Reviews are
+  stored in whichever repository the paper's configuration names. For a
+  self-published paper this is the authors' own repository, where nothing
+  technical stops them deleting a discussion and a deleted review leaves no
+  trace. The design trusts authors not to do so until reviews are recorded
+  outside their repository (@sec-future). A journal or other venue can
+  instead keep the reviews in a repository that it controls. The venue then
+  moderates the reviews, and the authors cannot delete them.
 - Open participation needs participants. PubMed Commons closed in 2018 for
   lack of comments. A review button on a page nobody reviews is no better
-  than none. An invitation flow and listing on discovery services are
-  planned, not built.
-- GitHub is a barrier. Reviewers need a GitHub account. That suits
-  computational fields well and many others poorly.
-- HTML only. PDF and Word output get no banner. Slides and dashboards
-  have not been tested.
+  than none. Invitations and listing on discovery services are planned but
+  not built (@sec-future).
+- Reviewers need a GitHub account. Authors of papers made with Quarto
+  typically keep their source under version control with git, and many
+  already host it on GitHub. Their readers in computational fields are likely
+  to have an account too. Readers in other fields may not, and creating one
+  is a step that some will not take. Reading the reviews needs no account.
+- Reviews are written on the HTML version of a paper. A paper made with
+  Quarto can be rendered from one source to several formats, so a PDF of the
+  paper has the same content as its HTML version and the reviews apply to
+  both. The PDF itself carries no banner, so its readers see the reviews only
+  if it links to the HTML version. Slides and dashboards have not been
+  tested.
 - The service is a dependency. Sign-in and the banner's index rely on a
   hosted service. It is small, stateless and open source, and authors can run
   their own, but most will use the shared one.
+
+## Future work {#sec-future}
+
+The extension's design notes describe several features that are planned
+but not yet built. We would welcome reviewers' views on which of them matter
+most.
+
+- **Responses to reviews**: authors would answer each review comment point
+  by point and say whether and how they revised the paper. Only the reviewer
+  would mark a point as resolved. The banner would report a new version as
+  "revised after review" only when it comes with such a response.
+- **A record outside the authors' repository**: archiving each review to
+  Zenodo would give it a DOI and a peer-review record that the authors cannot
+  delete. The service could also be notified when a review is deleted, so
+  that the banner counts deleted reviews alongside hidden ones.
+- **Federation and a shared index**: each service would publish a signed
+  feed of the reviews it handles, and a separate index would collect these
+  feeds. Readers could then find every review of a paper, or every review by
+  one reviewer, across all papers that use the extension. The index would
+  check each review's signature, so it would not need to trust the authors'
+  repositories or any single service. Existing protocols such as COAR
+  Notify, DocMaps or ActivityPub could carry the feeds, so that reviews also
+  appear in aggregators such as Sciety.
+- **Persistent pseudonyms**: a pseudonymous reviewer could choose to keep one
+  pseudonym across papers, and the shared index would list all of its
+  reviews. Reviewers
+  could then build a reputation without revealing who they are, as they can
+  on PREreview. Linked reviews make a reviewer easier to identify from their
+  writing, so linking would always be optional.
+- **Reproducing results in the browser**: review mode could run the paper's
+  code in the reader's browser with
+  [webR](https://docs.r-wasm.org/webr/latest/) or
+  [Pyodide](https://pyodide.org/), in a reproducible environment that the
+  authors configure. Reviewers could then check that the results follow from
+  the code without installing anything. Code that is hidden in the paper
+  could be shown in review mode as collapsed blocks, so reviewers can read
+  it beside the results it produces.
+- **Finding reviewers**: an invitation flow would let authors ask specific
+  people to review, and the banner would show which reviewers were invited.
+  Listing papers that need review on discovery services would help reviewers
+  find them.
+- **Use outside Quarto**: only the render filter is specific to Quarto, and
+  the browser script and the service are not. Packaging the browser script
+  as a standard web component would let any HTML page accept reviews,
+  including papers made with other tools or written by hand. The component
+  would compute the block identifiers in the browser, and the service could
+  supply the details that the filter now looks up at render time.
 
 # Acknowledgements {.unnumbered}
 
