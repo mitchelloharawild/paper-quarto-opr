@@ -16,6 +16,8 @@ local S = {
   stateChecking = "Checking reviews…",
   historyLink = "Review history",
   writeReview = "Write a review",
+  -- In place of the write button when `open: false`.
+  writeClosed = "Not taking new reviews",
   -- The published version (`published:`), from its Crossref record.
   publishedIn = "Published in {journal} ({year})",
   publishedAccepted = "Accepted v{version}",
@@ -28,6 +30,7 @@ local ICON_REVIEW = '<svg class="rv-banner-icon" width="18" height="18" viewBox=
   .. '<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="m9 15 2 2 4-4"/></svg>'
 local ICON_JOURNAL = '<svg class="rv-pub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
   .. '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/><path d="M8 7h7"/><path d="M8 11h5"/></svg>'
+local ICON_LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
 local ICON_GITHUB = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
 
 local str = pandoc.utils.stringify
@@ -467,10 +470,14 @@ local function banner(c)
     pub = '<div class="rv-banner-pub" data-status="' .. esc(p.status) .. '">' .. ICON_JOURNAL
       .. "<p>" .. line .. "</p></div>"
   end
-  local write = ""
+  local write
   if c.open then
     write = '<a class="rv-review-toggle rv-banner-button" href="?review=1">' .. ICON_GITHUB
       .. '<span class="rv-toggle-text">' .. esc(s("writeReview")) .. "</span></a>"
+  else
+    -- Closed: the button stays, inactive, and says so; the state pill is unchanged.
+    write = '<span class="rv-banner-button rv-banner-closed">' .. ICON_LOCK
+      .. "<span>" .. esc(s("writeClosed")) .. "</span></span>"
   end
   local actions = '<div class="rv-banner-actions">'
     .. '<a class="rv-banner-history" href="' .. esc(link) .. '">' .. esc(s("historyLink")) .. "</a>"
@@ -480,10 +487,14 @@ local function banner(c)
 end
 
 -- Referenceable blocks: `rv-block`, an id from a hash of the block's text, and
--- a label "<Section> · para <n>" for references inserted into reviews.
+-- a label "<Section> · para <n>" for references inserted into reviews. Figures
+-- and tables are "<Section> · figure <n>" / "· table <n>", numbered apart from
+-- the paragraphs; review.js puts Quarto's own number ("Figure 1") in its place.
+-- Code is "· code <n>" (a cell's printed output "· output <n>"); it and
+-- listings are marked `rv-code` so review.js quotes them as code.
 local WRAP = {
   Para = true, Plain = true, BulletList = true, OrderedList = true, DefinitionList = true,
-  BlockQuote = true, CodeBlock = true, LineBlock = true, Table = true, Figure = true,
+  BlockQuote = true, LineBlock = true, Table = true, Figure = true,
 }
 -- Cross-referenced divs (figures, tables, theorems...) are referenced whole.
 local function is_xref(id)
@@ -491,7 +502,7 @@ local function is_xref(id)
 end
 
 local function tag_blocks(blocks)
-  local seen, section, n = {}, "Introduction", 0
+  local seen, section, n, floats = {}, "Introduction", 0, {}
   local function id_for(text)
     local base = "rv-" .. pandoc.utils.sha1(text):sub(1, 6)
     local id, k = base, 1
@@ -502,33 +513,68 @@ local function tag_blocks(blocks)
     seen[id] = true
     return id
   end
-  local function label()
+  local function label(kind)
+    if kind then
+      floats[kind] = (floats[kind] or 0) + 1
+      return section .. " · " .. kind .. " " .. floats[kind]
+    end
     n = n + 1
     return section .. " · para " .. n
   end
-  local function walk(list)
+  local function float_kind(b)
+    local id = b.identifier or ""
+    if (b.attributes or {})["__quarto_custom_type"] == "FloatRefTarget" then
+      -- Quarto's float: its type (Figure, Table, ...) is in its custom data,
+      -- read with an internal API, so failing that it is taken as a figure.
+      local ok, f = pcall(function() return quarto._quarto.ast.resolve_custom_data(b) end)
+      local t = ok and f and f.type
+      if t == "Table" then return "table" end
+      if t == "Listing" then return "listing" end
+      id = ok and f and f.identifier or id
+      if t or not (id:match("^tbl%-") or id:match("^lst%-")) then return "figure" end
+    end
+    if id:match("^lst%-") then return "listing" end
+    if b.t == "Table" or id:match("^tbl%-") then return "table" end
+    if b.t == "Figure" or id:match("^fig%-") then return "figure" end
+    return nil
+  end
+  local function walk(list, output)
     local out = pandoc.Blocks({})
     for _, b in ipairs(list) do
       if b.t == "Header" then
-        section, n = str(b.content), 0
+        section, n, floats = str(b.content), 0, {}
         local attr = pandoc.Attr(id_for("h:" .. section), { "rv-block", "rv-heading" }, { ["data-rv-label"] = section })
         b.content = pandoc.Inlines({ pandoc.Span(b.content, attr) })
         out:insert(b)
       elseif b.t == "Div" and b.attributes["__quarto_custom"] then
         -- Quarto's own nodes (floats, callouts, ...): referenced whole, inside a
         -- wrapper, so their internal structure is left as Quarto expects it.
-        local attr = pandoc.Attr(id_for(str(b)), { "rv-block" }, { ["data-rv-label"] = label() })
+        local kind = float_kind(b)
+        local attr = pandoc.Attr(id_for(str(b)), { "rv-block", kind == "listing" and "rv-code" or nil },
+          { ["data-rv-label"] = label(kind) })
         out:insert(pandoc.Div({ b }, attr))
       elseif b.t == "Div" and not is_xref(b.identifier) then
-        b.content = walk(b.content)
+        -- A computational cell's printed output is in a `cell-output` div.
+        local out_div = output
+        for _, cl in ipairs(b.classes) do
+          if cl:match("^cell%-output") then out_div = true end
+        end
+        b.content = walk(b.content, out_div)
         out:insert(b)
       elseif b.t == "Div" or ((b.t == "Table" or b.t == "Figure") and b.identifier ~= "") then
         -- Keep the element's own id so cross-references still resolve.
+        local kind = float_kind(b)
         b.classes:insert("rv-block")
-        b.attributes["data-rv-label"] = label()
+        if kind == "listing" then b.classes:insert("rv-code") end
+        b.attributes["data-rv-label"] = label(kind)
         out:insert(b)
-      elseif WRAP[b.t] and str(b) ~= "" then
-        local attr = pandoc.Attr(id_for(str(b)), { "rv-block" }, { ["data-rv-label"] = label() })
+      elseif b.t == "CodeBlock" and b.text:match("%S") then
+        -- (stringify gives a code block no text, so it is matched before WRAP)
+        local attr = pandoc.Attr(id_for("code:" .. b.text), { "rv-block", "rv-code" },
+          { ["data-rv-label"] = label(output and "output" or "code") })
+        out:insert(pandoc.Div({ b }, attr))
+      elseif WRAP[b.t] and (str(b) ~= "" or b.t == "Figure") then
+        local attr = pandoc.Attr(id_for(str(b)), { "rv-block" }, { ["data-rv-label"] = label(float_kind(b)) })
         out:insert(pandoc.Div({ b }, attr))
       else
         out:insert(b)
@@ -570,6 +616,17 @@ return {
       -- "</" is escaped so the JSON cannot close its script element.
       local json = quarto.json.encode(c):gsub("</", "<\\/")
       quarto.doc.include_text("in-header", '<script type="application/json" id="opr-config">' .. json .. "</script>")
+      -- The links are written again as <a> elements, which review.js prefers.
+      -- In a website or book, Quarto rewrites the path of every <a> (as it
+      -- does in a navbar: conduct.qmd becomes conduct.html), but not a path
+      -- inside the JSON above.
+      local links = {}
+      for _, k in ipairs({ "conduct", "guide" }) do
+        if c[k] then links[#links + 1] = '<a data-opr-link="' .. k .. '" href="' .. esc(c[k]) .. '"></a>' end
+      end
+      if #links > 0 then
+        quarto.doc.include_text("after-body", '<div id="opr-links" hidden>' .. table.concat(links) .. "</div>")
+      end
       doc.blocks = tag_blocks(doc.blocks)
       place(doc.blocks, banner(c))
       return doc

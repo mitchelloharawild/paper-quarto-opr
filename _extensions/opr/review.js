@@ -12,10 +12,11 @@
     // The banner, once the index answers.
     stateReviewed: "Peer reviewed · v{version}",
     stateReviewedNoVersion: "Peer reviewed",
+    // Reviews of this version, and at least one asks for changes.
+    stateRevisions: "Revisions requested · v{version}",
+    stateRevisionsNoVersion: "Revisions requested",
     stateUnreviewed: "Not yet peer reviewed",
-    stateStale: "Reviews apply to v{version}",
-    stateStaleNoVersion: "Reviews apply to an earlier version",
-    stateClosed: "Not taking new reviews",
+    stateStale: "Previous version reviewed||Previous versions reviewed",
     stateUnavailable: "Review status unavailable",
     // With a published version (`published:`): the journal's review isn't open review.
     statePublished: "No open reviews yet",
@@ -30,6 +31,12 @@
     // "||": one earlier version, or several.
     ledeMixed: "This version has been reviewed by {current}, and a previous version by {earlier}.||This version has been reviewed by {current}, and previous versions by {earlier}.",
     ledeStale: "A previous version was reviewed by {names}.||Previous versions were reviewed by {names}.",
+    // What reviewers of this version recommended, most severe first.
+    ledeTally: "Recommendations: {tally}.",
+    tally_reject: "{n} reject",
+    tally_major: "{n} major revision||{n} major revisions",
+    tally_minor: "{n} minor revision||{n} minor revisions",
+    tally_accept: "{n} accept",
     versionEarlier: "an earlier version",
     protectedInText: "a pseudonymous reviewer",
     and: "and",
@@ -767,12 +774,16 @@
     var st = { list: list, current: current, earlier: earlier, count: reviews.count };
     // "Revised after review" (blue) would go here: it needs an author response
     // linked to a version, which reviews cannot record yet.
-    // The journal accepted the text on screen: not open review, but not
-    // unreviewed either, so it is neutral rather than amber.
+    // The journal accepted the text on screen: reviewed, though not openly,
+    // so it takes the journal's indigo rather than red.
     if (!reviews.count) st.key = published() && published().status === "current" ? "published" : "unreviewed";
-    else if (current.length || !list.length) st.key = "reviewed";
-    else st.key = "stale";
-    st.pillKey = canWrite() ? st.key : "closed";
+    else if (current.length || !list.length) {
+      // Any review of this version asking for changes: revisions requested.
+      st.key = current.some(function (r) { return r.recommendation && r.recommendation !== "accept"; }) ? "revisions" : "reviewed";
+    } else st.key = "stale";
+    // The journal accepted another version: amber, as for reviews of an earlier one.
+    // Closing reviews (`open: false`) leaves the pill alone: only the write button says so.
+    st.pillKey = st.key === "unreviewed" && published() ? "stale" : st.key;
     return st;
   }
 
@@ -780,12 +791,11 @@
     var pv = paperVersion();
     if (st.key === "loading") return S.stateChecking || "";
     if (st.key === "error") return S.stateUnavailable;
-    if (st.pillKey === "closed") return S.stateClosed;
     if (st.key === "published" || (st.key === "unreviewed" && published())) return S.statePublished;
     if (st.key === "unreviewed") return S.stateUnreviewed;
     if (st.key === "reviewed") return pv ? fill(S.stateReviewed, { version: pv }) : S.stateReviewedNoVersion;
-    var old = commonVersion(st.earlier);
-    return old ? fill(S.stateStale, { version: old }) : S.stateStaleNoVersion;
+    if (st.key === "revisions") return pv ? fill(S.stateRevisions, { version: pv }) : S.stateRevisionsNoVersion;
+    return fill(S.stateStale, { n: versionCount(st.earlier) });
   }
 
   // A template filled with text or nodes: "{names}" may be a list of links.
@@ -816,7 +826,6 @@
 
   function ledeNodes(st) {
     var out;
-    // The pill already says when reviews are closed, so the sentence doesn't.
     var pub = published();
     if (st.key === "published") out = [];
     else if (st.key === "unreviewed" && pub) {
@@ -833,7 +842,20 @@
     } else {
       out = fillNodes(S.reviewedBy, { names: nameList(st.list, st.count) });
     }
+    // Reviews of this version: what they recommended. Earlier versions' don't count.
+    if (st.key === "reviewed" || st.key === "revisions") {
+      var tally = recTally(st.current);
+      if (tally) out.push(" " + fill(S.ledeTally, { tally: tally }));
+    }
     return out;
+  }
+
+  // "1 major revision, 2 accept": counts of each recommendation, most severe first.
+  function recTally(list) {
+    var n = {};
+    list.forEach(function (r) { if (r.recommendation) n[r.recommendation] = (n[r.recommendation] || 0) + 1; });
+    return RECS.slice().reverse().filter(function (k) { return n[k]; })
+      .map(function (k) { return fill(S["tally_" + k], { n: n[k] }); }).join(", ");
   }
 
   // A reviewer's picture: their avatar, initials if it fails, or the silhouette.
@@ -1979,15 +2001,148 @@
     ]);
   }
 
-  // The passage's text, clamped until clicked; null without one.
-  function quoteBlock(text) {
-    if (!text) return null;
+  // The passage's text, clamped until clicked, beside a thumbnail of the
+  // figure when the passage is one; null with neither.
+  function quoteBlock(text, blockId) {
+    var code = parseCodeQuote(text);
+    if (code) {
+      // Code: as it is set in the paper, line breaks and all.
+      var cq = el("blockquote", {
+        class: "rv-card-quote rv-card-quote-code",
+        title: code.code,
+        onclick: function () { cq.classList.toggle("rv-card-quote-open"); },
+      }, [el("pre", {}, [el("code", {}, [code.code])])]);
+      return cq;
+    }
+    var media = figureMedia(blockId && document.getElementById(blockId));
+    if (!text && !media) return null;
     var q = el("blockquote", {
-      class: "rv-card-quote",
-      title: text,
+      class: "rv-card-quote" + (media ? " rv-card-quote-figure" : ""),
+      title: text || null,
       onclick: function () { q.classList.toggle("rv-card-quote-open"); },
-    }, [el("span", { class: "rv-card-quote-text" }, [text])]);
+    }, [
+      media && el("span", { class: "rv-card-quote-media", "aria-hidden": "true" }, [media]),
+      text && el("span", { class: "rv-card-quote-text" }, mathNodes(text)),
+    ]);
+    typesetLater(q);
     return q;
+  }
+
+  // ---- Figures and tables -----------------------------------------------------
+  // A float's caption: the figure's own <figcaption>, or a table's <caption>.
+  function floatCaption(b) {
+    if (!b) return null;
+    var fig = b.matches("figure") ? b : b.querySelector("figure");
+    var cap = fig && fig.querySelector(":scope > figcaption");
+    if (!cap && fig) cap = fig.querySelector("figcaption");
+    if (!cap) {
+      var t = b.querySelector("table");
+      cap = t && t.querySelector(":scope > caption");
+    }
+    return cap;
+  }
+
+  // Quarto's number at the start of a caption, as it writes it ("Figure 1",
+  // "Table 2.3", in the paper's language): a word and a number joined by a
+  // non-breaking space.
+  var FLOAT_NUMBER_RE = /^\s*([^\u00a0\n:]{1,40}\u00a0[^\s:]*[^\s:.])\s*[:.\u2014\u2013-]?\s*/;
+
+  // Numbered figures and tables are labelled as the paper numbers them.
+  function labelFloats() {
+    paperBlocks().forEach(function (b) {
+      var cap = floatCaption(b);
+      var m = cap && FLOAT_NUMBER_RE.exec(cap.textContent);
+      if (m) b.setAttribute("data-rv-label", m[1].replace(/\u00a0/g, " "));
+    });
+  }
+
+  // A small copy of a figure's image or drawing, for its quote; null if the
+  // block is not a figure or shows something that cannot be copied.
+  function figureMedia(b) {
+    if (!b || !b.querySelector("figure")) return null;
+    var found = Array.prototype.filter.call(b.querySelectorAll("figure img, figure svg"), function (n) {
+      return !n.closest("figcaption, mjx-container, .html-widget, .js-plotly-plot") && !n.parentNode.closest("svg");
+    })[0];
+    if (!found) return null;
+    var copy = found.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.removeAttribute("style");
+    copy.removeAttribute("width");
+    copy.removeAttribute("height");
+    copy.removeAttribute("loading");
+    copy.setAttribute("alt", "");
+    return copy;
+  }
+
+  // ---- Math in quotes ---------------------------------------------------------
+  // Quotes keep the paper's math as $tex$ / $$tex$$ (as GitHub writes it), and
+  // the widget shows it typeset with whatever the page renders math with.
+  var MATH_RE = /\$\$([\s\S]+?)\$\$|\$(?=\S)([^$\n]*?\S)\$(?!\d)/g;
+
+  function mathSpan(tex, display) {
+    var mj = !window.katex;
+    return el("span", { class: "math " + (display ? "display" : "inline") }, [
+      mj ? (display ? "\\[" + tex + "\\]" : "\\(" + tex + "\\)") : tex,
+    ]);
+  }
+
+  // Text with its $…$ math as Quarto-style math spans, ready to typeset.
+  function mathNodes(text) {
+    var out = [], last = 0, m;
+    text = String(text || "");
+    MATH_RE.lastIndex = 0;
+    while ((m = MATH_RE.exec(text)) !== null) {
+      if (m.index > last) out.push(text.slice(last, m.index));
+      out.push(mathSpan(m[1] != null ? m[1] : m[2], m[1] != null));
+      last = MATH_RE.lastIndex;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+  }
+
+  // Typesets the math spans in node, once the page's MathJax or KaTeX is ready.
+  function typesetLater(node) {
+    setTimeout(function () {
+      if (!node.querySelector("span.math")) return;
+      var MJ = window.MathJax;
+      if (MJ && MJ.startup && MJ.startup.promise) {
+        MJ.startup.promise.then(function () {
+          if (MJ.typesetPromise) return MJ.typesetPromise([node]);
+        }).catch(function () {});
+      } else if (window.katex) {
+        node.querySelectorAll("span.math").forEach(function (s) {
+          if (s.querySelector(".katex")) return;
+          try {
+            window.katex.render(s.textContent, s, { displayMode: s.classList.contains("display"), throwOnError: false });
+          } catch (e) {}
+        });
+      } else if (document.readyState !== "complete") {
+        // The math library (a deferred script) has not loaded yet.
+        window.addEventListener("load", function () { typesetLater(node); }, { once: true });
+      }
+    }, 0);
+  }
+
+  // The TeX behind a rendered (or not yet rendered) math span of the paper.
+  function mathTex(span, mjItems) {
+    for (var i = 0; i < mjItems.length; i++) {
+      var root = mjItems[i].typesetRoot;
+      if (root && span.contains(root)) return String(mjItems[i].math);
+    }
+    var ann = span.querySelector('annotation[encoding="application/x-tex"]');
+    if (ann) return ann.textContent;
+    if (span.querySelector("mjx-container, .katex")) return null;
+    return span.textContent.trim().replace(/^\\[(\[]([\s\S]*)\\[)\]]$/, "$1");
+  }
+
+  function mathItemsWithin(b) {
+    var MJ = window.MathJax;
+    try {
+      if (MJ && MJ.startup && MJ.startup.document && b.querySelector("mjx-container")) {
+        return MJ.startup.document.getMathItemsWithin(b) || [];
+      }
+    } catch (e) {}
+    return [];
   }
 
   function recPill(rec, small) {
@@ -2226,7 +2381,7 @@
         r.comments.forEach(function (c) {
           var noteBody = el("div", { class: "rv-note-body markdown-body" });
           renderMarkdown(noteBody, c.body);
-          var note = el("div", { class: "rv-review-note", "data-rv-block-id": c.blockId }, [passageJump(c), quoteBlock(c.quote), noteBody]);
+          var note = el("div", { class: "rv-review-note", "data-rv-block-id": c.blockId }, [passageJump(c), quoteBlock(c.quote, c.blockId), noteBody]);
           highlightOnHover(note, c.blockId);
           notesList.appendChild(note);
         });
@@ -2310,7 +2465,7 @@
 
     var card = el("article", { class: "rv-card rv-thread-card", "data-rv-block-id": g.blockId }, [
       el("div", { class: "rv-card-head" }, [passageJump(g), countLabel]),
-      quoteBlock(g.quote),
+      quoteBlock(g.quote, g.blockId),
       itemsList,
     ]);
     highlightOnHover(card, g.blockId);
@@ -2933,7 +3088,7 @@
       "data-rv-block-id": c.blockId,
     }, [
       el("div", { class: "rv-card-head" }, [passageJump(c), removeBtn]),
-      quoteBlock(c.quote),
+      quoteBlock(c.quote, c.blockId),
       ta,
     ]);
 
@@ -3109,7 +3264,10 @@
         var link = "[¶ " + labelEsc + "](" + paperUrl() + "#" + c.blockId + ")";
         lines.push("<!-- quarto-opr:comment " + meta + " -->");
         lines.push("> " + link);
-        if (c.quote) {
+        if (parseCodeQuote(c.quote)) {
+          // Code keeps its indentation and blank lines.
+          c.quote.split(/\r?\n/).forEach(function (ql) { lines.push(ql ? "> " + ql : ">"); });
+        } else if (c.quote) {
           c.quote.split(/\r?\n/).forEach(function (ql) {
             if (ql.trim()) lines.push("> " + ql.trim());
           });
@@ -3132,12 +3290,14 @@
   }
 
   function appendInline(parent, text) {
-    var re = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g;
+    var re = /(\$\$[\s\S]+?\$\$|\$(?=\S)[^$\n]*?\S\$(?!\d)|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g;
     var last = 0, m;
     while ((m = re.exec(text)) !== null) {
       if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
       var tok = m[0];
-      if (tok[0] === "`") {
+      if (tok[0] === "$") {
+        mathNodes(tok).forEach(function (n) { parent.appendChild(typeof n === "string" ? document.createTextNode(n) : n); });
+      } else if (tok[0] === "`") {
         parent.appendChild(el("code", {}, [tok.slice(1, -1)]));
       } else if (tok[0] === "[") {
         var lm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
@@ -3195,11 +3355,21 @@
           qLines.push(lines[i].replace(/^>\s?/, ""));
           i++;
         }
-        qLines.forEach(function (ql) {
-          var p = document.createElement("p");
-          appendInline(p, ql);
-          bq.appendChild(p);
-        });
+        // Each line a paragraph (GitHub breaks lines in comments), but a fenced
+        // block (quoted code) as code.
+        for (var q = 0; q < qLines.length; q++) {
+          var fm = /^(`{3,})/.exec(qLines[q].trim());
+          if (fm) {
+            var qCode = [];
+            for (q++; q < qLines.length && qLines[q].trim() !== fm[1]; q++) qCode.push(qLines[q]);
+            bq.appendChild(el("pre", {}, [el("code", {}, [qCode.join("\n")])]));
+            continue;
+          }
+          if (!qLines[q].trim()) continue;
+          var qp = document.createElement("p");
+          appendInline(qp, qLines[q]);
+          bq.appendChild(qp);
+        }
         box.appendChild(bq);
         continue;
       }
@@ -3237,6 +3407,7 @@
       appendInline(p, pLines.join(" "));
       box.appendChild(p);
     }
+    typesetLater(box);
   }
 
   // ---- Write Preview ----------------------------------------------------------
@@ -3390,14 +3561,82 @@
     if (hoveredCard) hoveredCard.classList.add("rv-card-hover");
   });
 
+  // What a comment quotes: a figure's or table's caption (its number is the
+  // label), else the passage's text.
   function blockText(b) {
+    if (b.classList.contains("rv-code")) return codeQuote(b);
+    var cap = floatCaption(b);
+    if (cap) {
+      var m = FLOAT_NUMBER_RE.exec(cap.textContent);
+      var capText = nodeText(cap);
+      if (m) {
+        // The caption without its number: "Figure 1: Growth" quotes "Growth".
+        var n = m[1].replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+        if (capText.indexOf(n) === 0) capText = capText.slice(n.length).replace(/^\s*[:.\u2014\u2013-]?\s*/, "");
+      }
+      return shorten(capText);
+    }
+    return shorten(nodeText(b));
+  }
+
+  // A node's text, with its maths as $tex$.
+  function nodeText(b) {
     var c = b.cloneNode(true);
+    var mathOrig = b.querySelectorAll("span.math"), mathCopy = c.querySelectorAll("span.math");
+    if (mathOrig.length === mathCopy.length) {
+      var items = mathItemsWithin(b);
+      mathOrig.forEach(function (span, k) {
+        var tex = mathTex(span, items);
+        if (tex == null) return;
+        var d = span.classList.contains("display") ? "$$" : "$";
+        mathCopy[k].replaceWith(d + tex.replace(/\s+/g, " ").trim() + d);
+      });
+    }
     c.querySelectorAll("script, style, button, .anchorjs-link, .rv-badge, .rv-block-pin, .visually-hidden, .sr-only").forEach(function (x) { x.remove(); });
-    var s = c.textContent.replace(/\s+/g, " ").trim();
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  // Text cut to QUOTE_LENGTH at a word, never through a formula.
+  function shorten(s) {
     if (s.length <= QUOTE_LENGTH) return s;
-    var cut = s.slice(0, QUOTE_LENGTH);
+    var limit = QUOTE_LENGTH, m;
+    MATH_RE.lastIndex = 0;
+    while ((m = MATH_RE.exec(s)) !== null && m.index < limit) {
+      // Never cut through a formula: stop before it instead.
+      if (MATH_RE.lastIndex > limit) { limit = m.index; break; }
+    }
+    if (limit < 1) return s.slice(0, MATH_RE.lastIndex) + "…";
+    var cut = s.slice(0, limit);
     var space = cut.lastIndexOf(" ");
-    return (space > QUOTE_LENGTH / 2 ? cut.slice(0, space) : cut).replace(/[\s,.;:]+$/, "") + "…";
+    return (space > limit / 2 ? cut.slice(0, space) : cut).replace(/[\s,.;:]+$/, "") + "…";
+  }
+
+  // ---- Code in quotes ---------------------------------------------------------
+  // A code block is quoted as a fenced block (```r ... ```), its first
+  // CODE_LINES lines, so the review on GitHub shows it as code too.
+  var CODE_LINES = 12;
+
+  function codeQuote(b) {
+    var pre = b.querySelector("pre");
+    if (!pre) return shorten(nodeText(b));
+    var code = (pre.querySelector("code") || pre).textContent.replace(/\s+$/, "");
+    var lines = code.split(/\r?\n/);
+    if (lines.length > CODE_LINES) lines = lines.slice(0, CODE_LINES).concat(["…"]);
+    lines = lines.map(function (l) { return l.length > QUOTE_LENGTH ? l.slice(0, QUOTE_LENGTH) + "…" : l; });
+    code = lines.join("\n");
+    // Pandoc puts the language as a class beside sourceCode.
+    var lang = Array.prototype.filter.call(pre.classList, function (c) {
+      return !/^(sourceCode|code-with-copy|cell-code|number-lines|code-overflow-\w+)$/.test(c);
+    })[0] || "";
+    var longest = Math.max.apply(null, (code.match(/`+/g) || [""]).map(function (t) { return t.length; }));
+    var fence = new Array(Math.max(3, longest + 1) + 1).join("`");
+    return fence + lang + "\n" + code + "\n" + fence;
+  }
+
+  // { lang, code } of a quote that is a fenced code block, else null.
+  function parseCodeQuote(text) {
+    var m = /^(`{3,})([\w.+#-]*)\n([\s\S]*)\n\1$/.exec(String(text || ""));
+    return m ? { lang: m[2], code: m[3] } : null;
   }
 
   // ---- Existing Review Parsing & Adoption -------------------------------------
@@ -3435,7 +3674,8 @@
         qLines.push(chunkLines[lineIdx].replace(/^>\s?/, ""));
         lineIdx++;
       }
-      var quote = qLines.slice(1).join(" ").trim();
+      var asCode = qLines.slice(1).join("\n").replace(/\s+$/, "");
+      var quote = parseCodeQuote(asCode) ? asCode : qLines.slice(1).join(" ").trim();
       if (!quote) {
         var domBlock = document.getElementById(info.blockId);
         if (domBlock) quote = blockText(domBlock);
@@ -3818,6 +4058,14 @@
       return;
     }
     if (!config || !config.repo) return;
+    // opr.lua also writes these links as <a> elements, whose paths Quarto has
+    // rewritten in a project (conduct.qmd -> conduct.html). The JSON has the
+    // path as written, so the element wins.
+    var links = document.querySelectorAll("#opr-links a[data-opr-link]");
+    for (var i = 0; i < links.length; i++) {
+      config[links[i].getAttribute("data-opr-link")] = links[i].getAttribute("href");
+    }
+    labelFloats();
     S = {};
     for (var k in STRINGS) S[k] = STRINGS[k];
     for (k in config.strings || {}) S[k] = config.strings[k];
