@@ -154,6 +154,23 @@ become part of the paper's record, so readers can examine the reviewers'
 reasoning and judge it for themselves. A signed review is publicly attributed
 to its reviewer, who is then accountable for what it says.
 
+The term covers several distinct practices. Ross-Hellauer's survey of 122
+definitions of open peer review found seven recurring traits
+[@ross-hellauerWhatOpenPeer2017], and @tbl-traits shows how quarto-opr
+relates to each.
+
+| Trait | In quarto-opr |
+|---|---|
+| Open identities | Reviews are signed with the reviewer's GitHub account. Authors can also allow pseudonymous reviews. |
+| Open reports | Every review is a public GitHub Discussion that is shown beside the paper. |
+| Open participation | Anyone with a GitHub account can review the paper without an invitation. |
+| Open interaction | Authors, reviewers, and readers can reply in each review's discussion thread. |
+| Open pre-review manuscripts | The paper is published before anyone reviews it. |
+| Open final-version commenting | A paper has no final version. Every version can be reviewed, and the banner separates reviews of the current version from reviews of earlier ones. |
+| Open platforms | Partly. Review does not depend on any journal, but it takes place on the paper's own page rather than on a separate review platform. |
+
+: Ross-Hellauer's seven traits of open peer review, and how quarto-opr relates to each. {#tbl-traits}
+
 ## Principles {#sec-principles}
 
 The design follows the six guiding principles of the UNESCO Recommendation on
@@ -194,37 +211,44 @@ papers (@sec-intro), applied here to their review.
 
 ## Post-publication peer review {#sec-ppr}
 
-The extension follows post-publication peer review: the paper is public first, and
-reviews are added to its record afterwards. This is already familiar in
-fields where preprints are common. A well-known example is Perelman's proof of
-the Poincaré conjecture, which was posted to arXiv and never submitted to a
-journal [<!-- TODO cite DOI 10.48550/arXiv.math/0211159 -->; <!-- TODO cite DOI 10.48550/arXiv.math/0303109 -->; <!-- TODO cite DOI 10.48550/arXiv.math/0307245 -->].
-Other mathematicians checked it in public
-[<!-- TODO cite DOI 10.2140/gt.2008.12.2587 -->], and that record was
-accepted when the proof was awarded the Millennium Prize in 2010.
+Peer review has traditionally taken place before a paper is published.
+Reviewers advise the journal's editor, whose decision controls whether the
+paper is published at all. In post-publication peer review the paper is made
+public first and is reviewed afterwards. Review then no longer decides
+whether the work is published. It becomes an ongoing public assessment that
+helps readers decide how far to trust the work.
 
-Without an editor, there is no decision for reviewers to advise on. So rather
-than a verdict, the banner shows who reviewed the paper, which version they
-reviewed, and how they assessed it. Each reviewer's answers are shown
-separately rather than averaged, since reviewers of the same paper often
-disagree [@bornmannReliabilityGeneralizationStudyJournal2010].
+This suits the works described in the introduction (@sec-intro). Preprints,
+technical reports and research blogs are already public when readers find
+them, so any review they receive must come after publication. Posting a
+paper to arXiv or a similar preprint server is now common in many fields,
+often before it is submitted to a journal. In our experience readers keep
+using the preprint even after a refined version appears in a journal, because
+the preprint is free and easy to find. The journal's reviews rarely reach
+these readers. We think review is most useful when it accompanies the version
+that people actually read.
 
-"Open peer review" means different things to different people.
-Ross-Hellauer's survey of 122 definitions reduced them to seven traits
-[@ross-hellauerWhatOpenPeer2017], and @tbl-traits describes how quarto-opr
-relates to each.
+Papers maintained as living documents continue to be refined and improved
+after they are published. Version control records each of these changes, so
+every version of the paper can be reviewed in turn.
 
-| Trait | How quarto-opr provides it |
-|---|---|
-| Open identities | Reviews are posted under the reviewer's GitHub account, unless they choose a pseudonym. |
-| Open reports | Every review is a public GitHub Discussion, shown beside the paper. |
-| Open participation | Anyone with a GitHub account can review. |
-| Open interaction | Authors, reviewers, and readers reply in the discussion thread. |
-| Open pre-review manuscripts | The paper is public before anyone reviews it. |
-| Open final-version commenting | Every version can be reviewed. The banner separates reviews of the current version from reviews of previous ones. |
-| Open platforms | Partly: review tool is decoupled from journal platforms, but journals are welcome to use the tool. |
+Public scrutiny after publication can establish trust in a result without
+any journal. A well-known example is Perelman's proof of the Poincaré
+conjecture. The proof was posted to arXiv as three preprints and was never
+submitted to a journal
+[<!-- TODO cite DOI 10.48550/arXiv.math/0211159 -->; <!-- TODO cite DOI 10.48550/arXiv.math/0303109 -->; <!-- TODO cite DOI 10.48550/arXiv.math/0307245 -->].
+Several groups of mathematicians checked it in detail, and Kleiner and Lott
+posted their notes publicly as their work progressed
+[<!-- TODO cite DOI 10.2140/gt.2008.12.2587 -->]. The proof gained its
+standing from this open checking. In 2010 the Clay Mathematics Institute
+awarded it a Millennium Prize even though it had never appeared in a journal.
 
-: Ross-Hellauer's seven traits of open peer review, and how quarto-opr relates to each. {#tbl-traits}
+Without a publication decision to make, there is no need to combine the
+reviews into a single verdict. The banner shows each reviewer's
+recommendation and assessment separately rather than averaging them, because
+reviewers of the same paper often disagree
+[@bornmannReliabilityGeneralizationStudyJournal2010]. Readers can then weigh
+the reviews for themselves (@sec-how).
 
 # How it works {#sec-how}
 
