@@ -1,0 +1,25 @@
+<script>
+/* The figures' Details buttons, and initials for an avatar that fails to load,
+   as review.js does for the real banner. */
+(function () {
+  document.querySelectorAll(".opr-mock-more").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      var d = document.getElementById(b.getAttribute("aria-controls"));
+      if (d) d.hidden = !open;
+    });
+  });
+  function initials(img) {
+    var s = document.createElement("span");
+    s.className = img.className.replace("opr-avatar", "rv-face-initials");
+    s.style.width = s.style.height = img.width + "px";
+    s.textContent = (img.dataset.login || "?").slice(0, 2).toUpperCase();
+    img.replaceWith(s);
+  }
+  document.querySelectorAll("img.opr-avatar").forEach(function (img) {
+    if (img.complete && !img.naturalWidth) initials(img);
+    else img.addEventListener("error", function () { initials(img); });
+  });
+})();
+</script>
