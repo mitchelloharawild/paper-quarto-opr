@@ -15,6 +15,10 @@ Main sources:
   <https://www.niso.org/publications/z39106-2023-peerreview>
 - **NASEM (2019)**, *Reproducibility and Replicability in Science*
   (National Academies). <https://doi.org/10.17226/25303>
+- **UNESCO (2021)**, *Recommendation on Open Science*, Section III:
+  four core values (paragraph 13) and six guiding principles (paragraph 14).
+  The demo paper's principles (@sec-principles) are these six.
+  <https://doi.org/10.54677/MNMH8546>
 - **eLife's Publish, Review, Curate model** (2023): reviewed preprints,
   public reviews and eLife assessments.
   <https://elifesciences.org/inside-elife/e793d834/what-is-a-reviewed-preprint>
@@ -245,8 +249,8 @@ with society.
 **Open access (OA)**
 : Research outputs that are free to read and reuse online. *Diamond open
 access* is free to read and free to publish, with no fees for authors.
-quarto-opr's *Free* principle applies the diamond idea to review: free to
-review and free to be reviewed.
+quarto-opr applies the diamond idea to review (free to review and free to
+be reviewed) under *equality of opportunities*.
 
 **Open source**
 : Software whose source code is published under a licence that allows anyone
@@ -274,6 +278,44 @@ version, commit and render date it refers to.
 : A long-lasting reference to a digital object or person (e.g. a DOI for a
 work or a review, an ORCID iD for a reviewer). quarto-opr does not yet
 assign them (see the Limitations).
+
+### Guiding principles of open science (UNESCO)
+
+The six guiding principles of the UNESCO Recommendation on Open Science
+(2021, paragraph 14), paraphrased. Headings are verbatim and are used as the
+bold bullet labels in @sec-principles. Xie's (2017) goals of open,
+decentralised and reproducible publishing follow as a separate list in the
+same format.
+
+**Transparency, scrutiny, critique and reproducibility**
+: Openness at every stage of research, to strengthen its rigour and the
+trust placed in it. In quarto-opr: open reports, version-linked reviews, and
+papers rendered from public source.
+
+**Equality of opportunities**
+: Everyone, whatever their background, has an equal chance to access,
+contribute to and benefit from open science. In quarto-opr: no cost and no
+invitation. Limited by the need for a GitHub account.
+
+**Responsibility, respect and accountability**
+: Greater openness brings greater responsibility for everyone involved. In
+quarto-opr: signed reviews by default, a code of conduct, and moderation
+whose reasons are public.
+
+**Collaboration, participation and inclusion**
+: Collaboration across disciplines, places and groups, including people
+outside the research community. In quarto-opr: open participation and open
+interaction, with pseudonymous reviews for those deterred by signing.
+
+**Flexibility**
+: No single way of practising open science suits everyone. In quarto-opr:
+authors choose the scales and whether pseudonymous reviews are allowed.
+
+**Sustainability**
+: Long-term practices, services and infrastructure, preferably not for
+profit. In quarto-opr: open source software and a self-hostable service, with
+reviews kept as GitHub Discussions that outlast the extension. Limited by the
+authors' control of the repository and the lack of an independent archive.
 
 ### quarto-opr terms
 
@@ -337,14 +379,17 @@ Fixed on 2026-12-11 (commits `4d886fa`..`94b813e`):
 
 **"Decentralised" is close to, but not the same as, "open platforms"**
 Ross-Hellauer's *open platforms* (or *decoupled review*) means review run by
-someone other than the publisher. "Decentralised" in the demo paper means
-storage in the paper's own repository rather than a central platform. Both
-apply, so keep "Decentralised" for storage and leave "decoupled" for
+someone other than the publisher. "Decentralised" (Xie's term) means storage
+in the paper's own repository rather than a central platform. The demo paper
+lists it among Xie's goals and leaves "decoupled" for
 @tbl-traits.
 
-**Traceable has no standard term**
-The literature speaks of *versioning* and *version-linked* reviews. "Traceable"
-is fine as a principle name but should not be presented as a standard term.
+**Ad hoc principle names replaced by UNESCO's** (2026-12-11)
+The earlier list (Free, Open participation, Open reports, Traceable,
+Reproducible, Decentralised) mixed Ross-Hellauer traits with names that had no
+source. It now uses UNESCO's six guiding principles, with Xie's three goals
+listed separately. "Traceable" is no longer a principle; reviews linked to
+versions are described as *versioning*.
 
 **Reproducible matches NASEM**
 Consistent with NASEM 2019. Never use "replicable" for the same idea.

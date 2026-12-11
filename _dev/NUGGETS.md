@@ -30,7 +30,7 @@ meaningful for the version it read. Each review records version, commit and
 render date; the banner separates reviews of the current version from older
 ones.
 
-🟩 📍 @sec-principles (Traceable), @eq-state, @tbl-states
+🟩 📍 @sec-principles (Transparency), @eq-state, @tbl-states
 
 ## Reviewers can rerun the paper
 
@@ -46,7 +46,7 @@ Reviews live in the authors' own repository (**decentralised**), unlike
 **preprint review** platforms that keep reviews apart from the paper. The
 cost is that authors can delete them.
 
-🟩 📍 @sec-principles, @sec-limits
+🟩 📍 @sec-principles (Decentralised), @sec-limits
 
 ## Comments on the text itself
 

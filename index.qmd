@@ -151,27 +151,46 @@ Readers cannot see whether the reviewers had relevant expertise or competing
 interests, or what they checked. Open peer review makes some or all of the
 review process public [@ross-hellauerWhatOpenPeer2017]. The reviews then
 become part of the paper's record, so readers can examine the reviewers'
-reasoning and judge it for themselves. Reviewers are also accountable for what
-they write and can receive credit for it.
+reasoning and judge it for themselves. A signed review is publicly attributed
+to its reviewer, who is then accountable for what it says.
 
 ## Principles {#sec-principles}
 
-The design follows principles from open science and open-source software.
+The design follows the six guiding principles of the UNESCO Recommendation on
+Open Science [<!-- TODO cite DOI 10.54677/MNMH8546 -->]. The list below says
+how the extension applies each one, and the limitations note where it still
+falls short (@sec-limits).
 
-- Free: reviewing a paper, and having one reviewed, costs nothing. The
-  extension and its service are open source, and anyone can run their own.
-- Open participation: anyone with a GitHub account can review a paper from its own
-  web page, without an invitation or a journal account.
-- Open reports: reviews are public discussions that state the reviewer's
-  competing interests. They are signed (open identities) or pseudonymous,
-  and authors and readers can reply in them (open interaction).
-- Traceable: each review records the version and commit of the paper it
-  refers to, so readers can see exactly what was reviewed and what has
-  changed since.
-- Reproducible: the paper is rendered from source in a public repository, so
-  reviewers can rerun its code and check that the results follow from it.
-- Decentralised: reviews are stored with the paper, in its own repository,
-  rather than on a central platform.
+- **Transparency, scrutiny, critique and reproducibility**: reviews are public
+  discussions that state the reviewer's competing interests. Each review
+  records the version and commit of the paper it refers to, and reviewers can
+  check the paper's results against its source.
+- **Equality of opportunities**: reviewing a paper and having one reviewed
+  both cost nothing. Anyone with a GitHub account can review a paper from its
+  own web page without an invitation or a journal account.
+- **Responsibility, respect and accountability**: reviews are signed by
+  default and reviewers confirm a code of conduct. Authors who hide a review
+  must post the reason, and the review stays readable (@sec-identity).
+- **Collaboration, participation and inclusion**: authors, reviewers, and readers can
+  reply in each review's discussion thread. Reviewers who would rather not be
+  identified can post a pseudonymous review.
+- **Flexibility**: authors choose the assessment scales and whether
+  pseudonymous reviews are allowed. Any HTML paper made with Quarto can use
+  the extension.
+- **Sustainability**: the extension and its service are open source, and
+  anyone can run their own service. Reviews are kept as GitHub Discussions, so
+  they remain readable even if the extension stops being maintained.
+
+The design also pursues the three goals that Xie proposed for publishing
+papers (@sec-intro), applied here to their review.
+
+- **Open**: reviews are written and read on the paper's own page, beside the
+  text they discuss. Anyone can read them without an account.
+- **Decentralised**: each paper's reviews are stored in its own repository
+  rather than on a central platform. No single service holds every paper's
+  reviews.
+- **Reproducible**: the paper is rendered from source in a public repository,
+  so reviewers can rerun its code and check that the results follow from it.
 
 ## Post-publication peer review {#sec-ppr}
 
@@ -198,7 +217,7 @@ relates to each.
 | Open identities | Reviews are posted under the reviewer's GitHub account, unless they choose a pseudonym. |
 | Open reports | Every review is a public GitHub Discussion, shown beside the paper. |
 | Open participation | Anyone with a GitHub account can review. |
-| Open interaction | Authors and readers reply in the discussion thread. |
+| Open interaction | Authors, reviewers, and readers reply in the discussion thread. |
 | Open pre-review manuscripts | The paper is public before anyone reviews it. |
 | Open final-version commenting | Every version can be reviewed. The banner separates reviews of the current version from reviews of previous ones. |
 | Open platforms | Partly: review tool is decoupled from journal platforms, but journals are welcome to use the tool. |

@@ -32,19 +32,20 @@ Rules that follow:
 - **Principles are the hinge.** Each principle in @sec-principles should be
   traceable to a mechanism in §3--5 and, where it falls short, to a
   limitation in §6.
-- **Use the literature's terms.** §2 positions the design with
+- **Use the literature's terms.** §2 takes its principles from UNESCO's
+  Recommendation on Open Science and positions the design with
   Ross-Hellauer's seven traits (@tbl-traits); NISO's elements are the
   reference for describing identity and published information
   (see [GLOSSARY.md](GLOSSARY.md)).
 
-| Principle | Mechanism | Limitation |
+| UNESCO principle | Mechanism | Limitation |
 |---|---|---|
-| Free | Open source extension and service; GitHub Discussions as storage | The shared service is a dependency |
-| Open participation | Review from the page; no invitation | Needs a GitHub account; needs participants |
-| Open reports (with open identities and interaction) | Signed Discussions with replies; competing interests | -- |
-| Traceable | Version, commit and render date stored per review; banner states | -- |
-| Reproducible | Paper rendered from public source | Depends on the authors sharing data and code |
-| Decentralised | Reviews in the authors' own repository | Authors can delete discussions; no independent archive |
+| Transparency, scrutiny, critique and reproducibility | Public Discussions with competing interests; version and commit per review; paper rendered from public source | Reproducibility depends on the authors sharing data and code |
+| Equality of opportunities | No cost; review from the page without an invitation | Needs a GitHub account |
+| Responsibility, respect and accountability | Signed by default; code of conduct; hiding with a public reason | -- |
+| Collaboration, participation and inclusion | Replies in the thread; pseudonymous reviews | Needs participants |
+| Flexibility | Author-chosen scales; pseudonymous reviews optional | HTML output only |
+| Sustainability | Open source; self-hostable service; reviews in the paper's own repository | The shared service is a dependency; authors can delete discussions; no independent archive |
 
 ## §1 sec-intro
 
@@ -69,13 +70,14 @@ and what this demo paper contributes.
 how it maps onto the literature.
 
 - Opening: open reviews become evidence readers can examine; reviewers are
-  accountable and credited.
-- @sec-principles: Free, Open participation, Open reports, Traceable,
-  Reproducible, Decentralised.
+  accountable, and their reviews attributed to them.
+- @sec-principles: UNESCO's six guiding principles, each with how the
+  extension applies it; then Xie's open, decentralised and reproducible
+  goals as a separate list in the same format (bold labels).
 - @sec-ppr: post-publication review; Perelman as precedent; no verdict
   without an editor; disagreement between reviewers.
 - @tbl-traits: the seven traits.
-- **Open:** the accountability and credit claims rely on Ross-Hellauer's
+- **Open:** the accountability and attribution claims rely on Ross-Hellauer's
   citation and need checking.
 
 ## §3 sec-how
