@@ -11,8 +11,9 @@ abstract: |
   review to any HTML paper made with Quarto. Readers sign in with GitHub and review the paper on its own page,
   commenting on individual passages and assessing it on a few independent
   scales. Each review is posted as a GitHub Discussion in the paper's
-  repository. A banner reports, for the version on screen, who has reviewed
-  it and how they assessed it, without averaging or issuing a verdict. This
+  repository. A banner reports who has reviewed the current and previous
+  versions of the paper and how they assessed them, without averaging or
+  issuing a verdict. This
   demo paper describes the extension's design and is itself configured for
   review: we ask you to test every feature described here by reviewing it.
 format:
@@ -28,64 +29,55 @@ format:
 ## This demo paper is made to be reviewed!
 
 Everything described below is running on this page. The quickest way to
-understand quarto-opr is to use it: start a review (or read reviews from
-others) via the banner above. @sec-try explains how, and what we would like
-you to try.
+understand quarto-opr is to use it through the banner above, where you can
+start a review or read reviews from others. @sec-try explains how.
 :::
 
 # Reviewing this demo paper {#sec-try}
 
-This demo paper exists to be reviewed, so please have a go. A review can be
-as short or as casual as you like: a quick test of the buttons, a comment on
-one paragraph, or a full assessment of the argument in Sections
-[-@sec-motivation] to [-@sec-limits]. Every review tells us something about
-whether the extension works.
-
-## How to review
+A review can be as short or as casual as you like. It might be a quick test
+of the buttons, a comment on one paragraph or a full assessment of the
+argument in Sections [-@sec-intro] to [-@sec-limits]. Every review tells
+us something about whether the extension works.
 
 1. Press **Write the first review** or **Review** in the banner at the top.
 2. Sign in with GitHub when asked. The token you grant is limited to this
    demo paper's repository.
-3. Click any passage in the demo paper to attach a comment to it.
-4. Write an overall summary in the **Summary** tab, choose a term on any of
-   the three scales you can judge, give a recommendation, and declare any
-   competing interests. **Preview** shows the review as it will be posted.
+3. Click any passage to attach a comment to it. Tables, the figure and the
+   equation take comments too.
+4. Write an overall summary in the **Summary** tab. Choose a term on
+   whichever of the three scales you have an opinion about, low ones
+   included. Then give a recommendation and declare any competing interests.
+   **Preview** shows the review as it will be posted.
 5. Confirm the code of conduct and submit. Your review appears as a
    discussion in
-   [mitchelloharawild/quarto-opr-demo](https://github.com/mitchelloharawild/quarto-opr-demo/discussions),
+   [mitchelloharawild/quarto-opr-demo](https://github.com/mitchelloharawild/quarto-opr-demo/discussions)
    and on the banner within a few minutes.
 
-Click on a table, the figure or the equation, not just a paragraph. Pick a
-term on whichever scales you have an opinion about, low ones included. Try
-**Protect my identity** if you would rather not be named. Leave halfway and
-come back to find your draft, or revise your review after submitting it.
-
-If something breaks, mention it in your review or open an issue on
-[quarto-opr](https://github.com/mitchelloharawild/quarto-opr/issues).
-
-## Which reviews stay on the banner
+You can leave halfway and come back to your draft, or revise your review
+after submitting it. If something breaks, mention it in your review or open
+an issue on [quarto-opr](https://github.com/mitchelloharawild/quarto-opr/issues).
 
 Quick and informal reviews are welcome, but we will periodically hide them so
 that the banner stays useful to future readers. Thoughtful reviews of the
-demo paper or the software will be kept and displayed. Hiding uses the extension's
-own moderation (@sec-identity) tools: hidden reviews can still be read in the 
-repository's discussions for transparency, but are hidden from the demo paper and 
-banner.
-
-When we publish version 1.1, kept reviews will stay on the banner as reviews
-of version 1.0. You are welcome to come back and review the new version too.
+demo paper or the software will stay on the banner, and will remain there as
+reviews of version 1.0 once we publish version 1.1. You are welcome to come
+back and review the new version too. Hiding uses the extension's own
+moderation tools (@sec-identity), so hidden reviews can still be read in the
+repository's discussions.
 
 ::: {.callout-important}
 ## Reviews here are public
 
 Your review, passage comments and competing-interests statement are posted
-publicly on GitHub, under your account unless you protect your identity.
-Please review this demo paper's content and software (not the people) as the
+publicly on GitHub. They appear under your account unless you choose
+**Protect my identity**. Please review this demo paper's content and software
+(not the people) as the
 [code of conduct](https://github.com/mitchelloharawild/quarto-opr-demo/blob/main/CODE_OF_CONDUCT.md)
 describes.
 :::
 
-# Motivation {#sec-motivation}
+# Introduction {#sec-intro}
 
 A growing share of research reaches readers without passing through a
 journal. There are many plausible reasons for this shift that we will not
@@ -129,13 +121,27 @@ journal papers become abandonware once published and are rarely revised.
 Reviewing these papers still depends on the platforms above.
 
 This demo paper presents
-[quarto-opr](https://github.com/mitchelloharawild/quarto-opr), an extension that adds the missing review
-mechanism to HTML papers made with Quarto. Readers review a paper on the page
-where it is published. Each review is stored as a GitHub Discussion in the
-paper's repository and linked to the version of the paper it assesses. A
-banner then summarises the reviews of the version being read. @sec-opr places
-the design within open peer review. Sections [-@sec-how] to [-@sec-identity]
-describe how it works and @sec-limits sets out what it does not yet solve.
+[quarto-opr](https://github.com/mitchelloharawild/quarto-opr), an extension
+that adds free, open, post-publication peer review to any HTML paper made with
+Quarto. It was proposed by Mitchell O'Hara-Wild
+([\@mitchelloharawild](https://github.com/mitchelloharawild)) as a
+[project at the 2026 NUMBAT Hackathon](https://github.com/numbats/numbathackathon/issues/70)
+and developed there with Floyd Everest
+([\@fleverest](https://github.com/fleverest)) and Bohan Zhang
+([\@AngelPone](https://github.com/AngelPone)). The extension allows readers
+to sign in with GitHub and review the paper on its own page. They can comment on individual passages
+and assess the paper on a few independent scales. Each review is posted as a
+GitHub Discussion in the paper's repository. A banner reports who has
+reviewed the current and previous versions of the paper and how they assessed
+them, without averaging the assessments or issuing a verdict.
+
+The rest of this demo paper first places the design within open peer review
+and sets out its principles (@sec-opr). It then describes how reviews are
+written, stored and shown on the page (@sec-how), and why reviewers assess a
+paper on descriptive scales instead of giving it a score (@sec-scales).
+Reviewer identity, conduct and moderation are covered next (@sec-identity).
+The demo paper closes with the problems the extension does not yet solve
+(@sec-limits).
 
 # Open peer review {#sec-opr}
 
@@ -188,7 +194,7 @@ relates to each.
 | Open participation | Anyone with a GitHub account can review. |
 | Open interaction | Authors and readers reply in the discussion thread. |
 | Open pre-review manuscripts | The paper is public before anyone reviews it. |
-| Open final-version commenting | Every version can be reviewed; the version on screen is the reference point. |
+| Open final-version commenting | Every version can be reviewed. The banner separates reviews of the current version from reviews of previous ones. |
 | Open platforms | Partly: review tool is decoupled from journal platforms, but journals are welcome to use the tool. |
 
 : Ross-Hellauer's seven traits of open peer review, and how quarto-opr relates to each. {#tbl-traits}
@@ -277,7 +283,7 @@ recommendation.
 | No open reviews yet | No reviews, but a journal has published a version of the paper. |
 | Not taking new reviews | The authors set `open: false`. Earlier reviews are still shown. |
 
-: The banner's states. Amber always means the text on screen has not been reviewed. {#tbl-states}
+: The banner's states. Amber always means the current version has not been reviewed. {#tbl-states}
 
 ## Passage comments
 
@@ -374,12 +380,7 @@ We would like reviewers to probe these in particular.
 This extension began with the author's experience as technical editor of the
 R Journal. In this role the author was responsible for migrating the journal
 from LaTeX papers to reproducible R Markdown submissions that are published
-as accessible HTML. The extension later became a
-[project at the 2026 NUMBAT Hackathon](https://github.com/numbats/numbathackathon/issues/70).
-It was proposed by Mitchell O'Hara-Wild
-([\@mitchelloharawild](https://github.com/mitchelloharawild)) and developed
-together with Floyd Everest ([\@fleverest](https://github.com/fleverest)) and
-Bohan Zhang ([\@AngelPone](https://github.com/AngelPone)).
+as accessible HTML.
 
 # References {.unnumbered}
 
