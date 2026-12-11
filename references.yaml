@@ -88,3 +88,15 @@ references:
   type: article-journal
   URL: https://www.nature.com/articles/s41467-018-08250-2
   volume: '10'
+- id: xieOpenaccessFastReproducible2017
+  author:
+    - family: Xie
+      given: Yihui
+  citation-key: xieOpenaccessFastReproducible2017
+  event-title: 'WOMBAT 2017: Reproducible Data Analysis'
+  genre: Keynote
+  issued:
+    - year: 2017
+  title: Towards an open-access, fast, and reproducible journal
+  type: speech
+  URL: https://slides.yihui.name/2017-DSM-Journal-Yihui-Xie.html

@@ -6,10 +6,9 @@ date: 2026-12-11
 version: "1.0"
 bibliography: references.yaml
 abstract: |
-  Self-published research has no editor, so the usual vocabulary of peer
-  review (accept, reject, revise) has nothing to decide. quarto-opr is a
-  Quarto extension that adds open, post-publication peer review to any HTML
-  paper. Readers sign in with GitHub and review the paper on its own page,
+  Peer review is central to trust in research, but it mostly happens out of
+  sight. The quarto-opr extension adds free, open, post-publication peer
+  review to any HTML paper made with Quarto. Readers sign in with GitHub and review the paper on its own page,
   commenting on individual passages and assessing it on a few independent
   scales. Each review is posted as a GitHub Discussion in the paper's
   repository. A banner reports, for the version on screen, who has reviewed
@@ -39,7 +38,7 @@ you to try.
 This demo paper exists to be reviewed, so please have a go. A review can be
 as short or as casual as you like: a quick test of the buttons, a comment on
 one paragraph, or a full assessment of the argument in Sections
-[-@sec-philosophy] to [-@sec-limits]. Every review tells us something about
+[-@sec-motivation] to [-@sec-limits]. Every review tells us something about
 whether the extension works.
 
 ## How to review
@@ -86,44 +85,79 @@ Please review this demo paper's content and software (not the people) as the
 describes.
 :::
 
-# Philosophy {#sec-philosophy}
+# Motivation {#sec-motivation}
 
 A growing share of research is published by its authors before, or instead
 of, being published by a journal. Preprints, technical reports, package
 vignettes and research blogs are open research artifacts that are widely
-read and often cited. What they usually lack is any visible record of scrutiny. A reader
-landing on one cannot tell whether anyone else has checked it, which version
-they checked, or what they concluded.
+read and often cited. What they usually lack is any visible record of
+scrutiny. A reader landing on one cannot tell whether anyone else has checked
+it, which version they checked, or what they concluded.
 
-Journals solve this with gatekeeping: an editor decides, on reviewers'
-advice, whether the paper appears at all. Once an author has published their
-own paper, there is no gate left to keep. The author is effectively their own
-editor. They have already published, and they alone decide whether to revise.
-quarto-opr starts from that observation and asks what peer review is still for.
+Journal peer review also faces pressure of its own. The number of papers
+continues to grow, editors report difficulty finding reviewers, and AI tools
+are increasingly used both to write and to review papers.
 
-Our answer is **assessment**: an independent, attributable judgement of
-whether the work is sound and worthwhile, tied to the exact text that was
-judged. quarto-opr makes that judgement easy to give, using tools most
-researchers already have (a GitHub account and a Quarto project), and easy to
-read, in a banner at the top of the paper.
+The idea of open, decentralised and reproducible publication is not new. In
+his keynote at WOMBAT 2017, Yihui Xie described a journal built on these
+principles [@xieOpenaccessFastReproducible2017]. R Markdown and Quarto have
+since made such papers straightforward to write and publish on the web, but
+the review of these papers has not followed: a paper published on its
+author's website carries no record of review.
+
+The quarto-opr extension developed from the author's work on publishing tools
+and journal editing in the years after that keynote. It became a
+[project at the 2026 NUMBAT Hackathon](https://github.com/numbats/numbathackathon/issues/70),
+proposed by Mitchell O'Hara-Wild
+([\@mitchelloharawild](https://github.com/mitchelloharawild)) and developed
+together with Floyd Everest ([\@fleverest](https://github.com/fleverest)) and
+Bohan Zhang ([\@AngelPone](https://github.com/AngelPone)). Its aim is to give papers
+published this way an open, versioned record of review that sits alongside
+the paper itself.
+
+# Open peer review {#sec-opr}
+
+Peer review establishes trust in research, but that trust is hard to judge
+when review happens out of sight. If readers cannot see who reviewed a paper
+or what they said, they cannot tell how much weight the review should carry.
+Open peer review addresses this by making some or all of the review process
+public [@ross-hellauerWhatOpenPeer2017].
+
+## Principles {#sec-principles}
+
+The design borrows its principles from open-source software and open science.
+
+- Free: reviewing a paper, and having one reviewed, costs nothing. The
+  extension and its service are open source, and anyone can run their own.
+- Accessible: anyone with a GitHub account can review a paper from its own
+  web page, without an invitation or a journal account.
+- Open: reviews are public discussions, signed by the reviewer (or a
+  pseudonym), with their competing interests, and open for replies.
+- Reproducible: each review records the version and commit of the paper it
+  refers to, so readers can see exactly what was reviewed and what has
+  changed since.
+- Decentralised: reviews are stored with the paper, in its own repository,
+  rather than on a central platform.
 
 ## Post-publication review {#sec-ppr}
 
-quarto-opr is not a journal without an editor. It implements
-**post-publication peer review**: the paper is public first, and reviews are
-added to its record afterwards, by named people, against a stated version.
+The extension follows post-publication review: the paper is public first, and
+reviews are added to its record afterwards. This is already familiar in
+fields where preprints are common. A well-known example is Perelman's proof of
+the Poincaré conjecture, which was posted to arXiv and never submitted to a
+journal. Other mathematicians checked it in public, and that record was
+accepted when the proof was recognised with the Millennium Prize in 2010.
 
-The clearest precedent is Perelman's proof of the Poincaré conjecture. He
-posted it as three arXiv preprints in 2002–03 and never submitted it to a
-journal. Instead, other mathematicians checked it in public and in detail,
-and the Clay Mathematics Institute accepted that record when it awarded the
-Millennium Prize in 2010. Trust came from named, independent, detailed checks
-of a specific text, not from a reputable publication venue. The banner's job is
-to transparently present independent reviews like this.
+Without an editor, there is no decision for reviewers to advise on. So rather
+than a verdict, the banner shows who reviewed the paper, which version they
+reviewed, and how they assessed it. Each reviewer's answers are shown
+separately rather than averaged, since reviewers of the same paper often
+disagree [@bornmannReliabilityGeneralizationStudyJournal2010].
 
-Ross-Hellauer's survey of 122 definitions of "open peer review" reduced them
-to seven traits [@ross-hellauerWhatOpenPeer2017]. quarto-opr has all seven to some
-degree, as @tbl-traits shows.
+"Open peer review" means different things to different people.
+Ross-Hellauer's survey of 122 definitions reduced them to seven traits
+[@ross-hellauerWhatOpenPeer2017], and @tbl-traits describes how quarto-opr
+relates to each.
 
 | Trait | How quarto-opr provides it |
 |---|---|
@@ -135,35 +169,11 @@ degree, as @tbl-traits shows.
 | Open final-version commenting | Every version can be reviewed; the version on screen is the reference point. |
 | Open platforms | Partly: review tool is decoupled from journal platforms, but journals are welcome to use the tool. |
 
-: Ross-Hellauer's seven traits of open peer review, and how quarto-opr meets each. {#tbl-traits}
-
-## Design principles {#sec-principles}
-
-Removing the gate changes what a review should say. "Reject", on a paper that
-stays online, reads as a public insult rather than a decision. "Major
-revision" describes how much work is left, not how good the paper is, and it
-goes stale as soon as the authors revise. The extension is built on a small
-set of principles instead.
-
-1. **State the version.** Every claim about review refers to the version on
-   screen. A version bump can neither inherit nor shed reviews.
-2. **Silence never implies review.** An unreviewed paper says so explicitly,
-   as arXiv and bioRxiv do.
-3. **Describe, don't decide.** Reviewers describe the paper on defined scales.
-   Advice to the authors is kept separate.
-4. **Show people, not scores.** Reviewers agree with each other surprisingly
-   little: a meta-analysis of 48 studies found a mean Cohen's $\kappa$ of
-   about 0.17 [@bornmannReliabilityGeneralizationStudyJournal2010]. So every reviewer's answer is shown, and
-   nothing is averaged, combined or thresholded.
-5. **Computed, never typed.** Status, names and assessments come from the
-   review index when the page is read, not from the author's YAML. The only
-   thing an author can do to the banner is close reviews.
-6. **Nothing disappears silently.** Authors can hide abusive reviews, but the
-   banner counts them, gives the reason, and lets readers open them.
+: Ross-Hellauer's seven traits of open peer review, and how quarto-opr relates to each. {#tbl-traits}
 
 # How it works {#sec-how}
 
-quarto-opr has three parts (@fig-architecture). A Lua filter, run by Quarto
+The extension has three parts (@fig-architecture). A Lua filter, run by Quarto
 when the paper is rendered, writes the configuration into the page, adds the
 banner, and gives every referenceable block (paragraph, list, table, figure,
 equation, code block or callout) a stable identifier derived from its text.
@@ -267,7 +277,7 @@ see what the reviewer was responding to.
 
 # Assessment without a score {#sec-scales}
 
-Reviewers assess the paper on a few independent **scales**. Each scale asks
+Reviewers assess the paper on a few independent scales. Each scale asks
 one question, answered with one of a few defined terms, best first, or "Not
 assessed". The defaults, *soundness* and *contribution*, cover whether the
 paper is right and whether it matters. This pattern follows eLife's
@@ -299,10 +309,10 @@ the paper's status.
 
 # Identity, conduct and moderation {#sec-identity}
 
-**Reviews are named by default.** A named review carries the reviewer's
+Reviews are named by default. A named review carries the reviewer's
 reputation, which is the strongest signal a reader has. But naming deters
 reviewers: in one five-journal pilot, only 8.1% of referees agreed to be
-named [@bravoEffectPublishingPeer2019]. So authors can let reviewers **protect their identity**.
+named [@bravoEffectPublishingPeer2019]. So authors can let reviewers protect their identity.
 A protected review is posted by the Open Peer Review app under a pseudonym
 such as "Pseudonymous reviewer · a3f9c2". The reviewer still signs in with
 GitHub, each account still gets one review per paper, and accounts must be
@@ -311,8 +321,8 @@ repositories, so reviews cannot be linked across projects. It is pseudonymous,
 not anonymous: whoever runs the service could find out who wrote a review.
 This paper allows protected identity, so you can try it.
 
-**Reviewers confirm a code of conduct** before posting, when the authors
-link one. Authors can **hide** a review that breaks it by labelling its
+Reviewers confirm a code of conduct before posting, when the authors
+link one. Authors can hide a review that breaks it by labelling its
 discussion and posting the reason. The banner then reports, for example, "1
 review hidden by the authors: code of conduct", and readers can still open
 it. Disagreeing with a review is not a reason to hide it.
@@ -321,19 +331,19 @@ it. Disagreeing with a review is not a reason to hide it.
 
 We would like reviewers to probe these in particular.
 
-- **The authors manage everything.** Reviews live in the authors' own
+- The authors manage everything. Reviews live in the authors' own
   repository. Nothing technical stops an author deleting a discussion; the
   design relies on that being visible and embarrassing. Archiving reviews
   independently, for example to Zenodo with a DOI each, would close this gap.
-- **Open participation needs participants.** PubMed Commons closed in 2018 for
+- Open participation needs participants. PubMed Commons closed in 2018 for
   lack of comments. A review button on a page nobody reviews is no better
   than none. An invitation flow and listing on discovery services are
   planned, not built.
-- **GitHub is a barrier.** Reviewers need a GitHub account. That suits
+- GitHub is a barrier. Reviewers need a GitHub account. That suits
   computational fields well and many others poorly.
-- **HTML only.** PDF and Word output get no banner. Slides and dashboards
+- HTML only. PDF and Word output get no banner. Slides and dashboards
   have not been tested.
-- **The service is a dependency.** Sign-in and the banner's index rely on a
+- The service is a dependency. Sign-in and the banner's index rely on a
   hosted service. It is small, stateless and open source, and authors can run
   their own, but most will use the shared one.
 
