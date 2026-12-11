@@ -91,49 +91,56 @@ A growing share of research reaches readers without passing through a
 journal. There are many plausible reasons for this shift that we will not
 speculate on here. Preprints, technical reports, package vignettes and
 research blogs are widely read and often cited. Publishing this way bypasses
-peer review, the process through which journals establish trust in research.
-As a result, these works lack any visible record of review. A reader who
-finds one cannot tell whether anyone has reviewed it, which version they
-reviewed, or what they concluded.
+the peer review that journals use to establish trust in research. Without it,
+readers have little basis for trusting these works beyond the reputation of
+their authors.
 
-This gap matters more now that journal peer review is itself under strain.
-Submissions continue to grow, and editors report increasing difficulty in
-finding reviewers [<!-- TODO cite DOI 10.1162/qss_a_00327 -->]. AI tools are
-also now used both to write papers and to review them
-[<!-- TODO cite DOI 10.48550/arXiv.2403.07183 -->]. Under these conditions, a
-reader is better served by the record of review than by a journal's decision
-alone: who reviewed the paper, what they wrote, and which version they read.
+Trust in journal peer review is also declining as the process struggles with
+modern pressures. Editors report increasing difficulty in finding reviewers
+as submissions continue to grow [<!-- TODO cite DOI 10.1162/qss_a_00327 -->].
+AI tools are now used to both write and review papers
+[<!-- TODO cite DOI 10.48550/arXiv.2403.07183 -->]. A journal's acceptance
+may therefore say less about how closely experts have read the work. Closed
+review offers little transparency, so readers must trust a process they
+cannot independently verify. They see the journal's decision but not who
+reviewed the paper or what they wrote.
 
-Opening peer review to readers is not a new idea. The BMJ began disclosing
+Transparency in peer review is not a new idea. The BMJ began disclosing
 reviewers' identities to authors in 1999
-[<!-- TODO cite DOI 10.1136/bmj.318.7175.4 -->], and later proposals extended
-open review to work after its publication
-[<!-- TODO cite DOI 10.3389/fncom.2012.00079 -->]. Post-publication review now
-takes several forms: annotation and commenting services such as Hypothesis
-and PubPeer, community review platforms such as PREreview and Peer Community
-In, and journals such as eLife that publish reviews of preprints. However,
-each of these stores reviews on its own platform or requires the work to be
-formally submitted, so the reviews are held apart from the paper they assess.
+[<!-- TODO cite DOI 10.1136/bmj.318.7175.4 -->]. Later proposals extended open
+review to work after its publication
+[<!-- TODO cite DOI 10.3389/fncom.2012.00079 -->]. Community platforms such as
+[PREreview](https://prereview.org/) and
+[Peer Community In](https://peercommunityin.org/) now offer free and open
+review of preprints. These platforms keep their reviews apart from the paper
+they assess. The journal [Distill](https://distill.pub/) instead published its
+reviews as GitHub issues in each article's repository. Readers could raise new
+issues after publication and authors could revise the article in response.
+This model depended on a volunteer-run journal that stopped accepting
+submissions in 2021 [<!-- TODO cite DOI 10.23915/distill.00031 -->].
 
 The core inspiration for this extension was Yihui Xie's keynote at WOMBAT
 2017 [@xieOpenaccessFastReproducible2017]. It proposed a technical design for
-open, decentralised and reproducible publishing, in which papers are written
-in R Markdown and hosted on GitHub. Since then, R Markdown and Quarto have
-made such papers easy to write and publish, but reviewing them still depends
-on the platforms above.
+open, decentralised and reproducible publishing with papers written in R
+Markdown and hosted on GitHub. R Markdown and Quarto have since made such
+papers easy to write and publish. Papers published this way can be maintained
+like software as living documents with a version history. In contrast, most
+journal papers become abandonware once published and are rarely revised.
+Reviewing these papers still depends on the platforms above.
 
-This demo paper presents quarto-opr, an extension that adds the missing review
-mechanism to HTML papers made with Quarto. Readers review a paper on the page where it is published. Each review
-is stored as a GitHub Discussion in the paper's repository and linked to the
-version of the paper it assesses, and a banner summarises the reviews of the
-version being read. @sec-opr places the design within open peer review,
-Sections [-@sec-how] to [-@sec-identity] describe how it works, and
-@sec-limits sets out what it does not yet solve.
+This demo paper presents
+[quarto-opr](https://github.com/mitchelloharawild/quarto-opr), an extension that adds the missing review
+mechanism to HTML papers made with Quarto. Readers review a paper on the page
+where it is published. Each review is stored as a GitHub Discussion in the
+paper's repository and linked to the version of the paper it assesses. A
+banner then summarises the reviews of the version being read. @sec-opr places
+the design within open peer review. Sections [-@sec-how] to [-@sec-identity]
+describe how it works and @sec-limits sets out what it does not yet solve.
 
 # Open peer review {#sec-opr}
 
 Peer review is the foundation of trust in research, but that trust is hard to judge
-when review happens out of sight. If readers cannot see who reviewed a paper
+when review is hidden from readers. If readers cannot see who reviewed a paper
 or what they said, they cannot tell how much weight the review should carry.
 Open peer review addresses this by making some or all of the review process
 public [@ross-hellauerWhatOpenPeer2017].
@@ -364,8 +371,10 @@ We would like reviewers to probe these in particular.
 
 # Acknowledgements {.unnumbered}
 
-This extension grew out of the author's work on publishing tools and journal
-editing, and became a
+This extension began with the author's experience as technical editor of the
+R Journal. In this role the author was responsible for migrating the journal
+from LaTeX papers to reproducible R Markdown submissions that are published
+as accessible HTML. The extension later became a
 [project at the 2026 NUMBAT Hackathon](https://github.com/numbats/numbathackathon/issues/70).
 It was proposed by Mitchell O'Hara-Wild
 ([\@mitchelloharawild](https://github.com/mitchelloharawild)) and developed
