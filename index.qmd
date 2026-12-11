@@ -160,10 +160,11 @@ The design follows principles from open science and open-source software.
 
 - Free: reviewing a paper, and having one reviewed, costs nothing. The
   extension and its service are open source, and anyone can run their own.
-- Accessible: anyone with a GitHub account can review a paper from its own
+- Open participation: anyone with a GitHub account can review a paper from its own
   web page, without an invitation or a journal account.
-- Open: reviews are public discussions, signed by the reviewer (or a
-  pseudonym), with their competing interests, and open for replies.
+- Open reports: reviews are public discussions that state the reviewer's
+  competing interests. They are signed (open identities) or pseudonymous,
+  and authors and readers can reply in them (open interaction).
 - Traceable: each review records the version and commit of the paper it
   refers to, so readers can see exactly what was reviewed and what has
   changed since.
@@ -172,9 +173,9 @@ The design follows principles from open science and open-source software.
 - Decentralised: reviews are stored with the paper, in its own repository,
   rather than on a central platform.
 
-## Post-publication review {#sec-ppr}
+## Post-publication peer review {#sec-ppr}
 
-The extension follows post-publication review: the paper is public first, and
+The extension follows post-publication peer review: the paper is public first, and
 reviews are added to its record afterwards. This is already familiar in
 fields where preprints are common. A well-known example is Perelman's proof of
 the Poincaré conjecture, which was posted to arXiv and never submitted to a
@@ -315,7 +316,9 @@ one question, answered with one of a few defined terms, best first, or "Not
 assessed". The defaults, *soundness* and *contribution*, cover whether the
 paper is right and whether it matters. This pattern follows eLife's
 assessments and the scoring in the NIH's simplified review framework, both of
-which settled on a similar pair.
+which settled on a similar pair. An eLife assessment is one statement agreed
+by the editor and reviewers, whereas quarto-opr shows each reviewer's terms
+separately (@sec-ppr).
 
 This demo paper asks three questions (@tbl-scales). It describes a design rather
 than an analysis, so it swaps *soundness* for the built-in *clarity* scale.
@@ -342,17 +345,17 @@ the paper's status.
 
 # Identity, conduct and moderation {#sec-identity}
 
-Reviews are named by default. A named review carries the reviewer's
-reputation, which is the strongest signal a reader has. But naming deters
-reviewers: in one five-journal pilot, only 8.1% of referees agreed to be
-named [@bravoEffectPublishingPeer2019]. So authors can let reviewers protect their identity.
-A protected review is posted by the Open Peer Review app under a pseudonym
-such as "Pseudonymous reviewer · a3f9c2". The reviewer still signs in with
+Reviews are signed by default. A signed review carries the reviewer's
+reputation, which is the strongest signal a reader has. But signing deters
+reviewers: in one five-journal pilot, only 8.1% of reviewers agreed to reveal
+their identity [@bravoEffectPublishingPeer2019]. So authors can let reviewers
+post pseudonymous reviews instead. A pseudonymous review is posted by the
+Open Peer Review app under a name such as "Pseudonymous reviewer · a3f9c2". The reviewer still signs in with
 GitHub, each account still gets one review per paper, and accounts must be
 old enough to make throwaway reviewers costly. Pseudonyms differ between
 repositories, so reviews cannot be linked across projects. It is pseudonymous,
 not anonymous: whoever runs the service could find out who wrote a review.
-This demo paper allows protected identity, so you can try it.
+This demo paper allows pseudonymous reviews, so you can try it.
 
 Reviewers confirm a code of conduct before posting, when the authors
 link one. Authors can hide a review that breaks it by labelling its

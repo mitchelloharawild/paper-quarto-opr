@@ -40,8 +40,8 @@ Rules that follow:
 | Principle | Mechanism | Limitation |
 |---|---|---|
 | Free | Open source extension and service; GitHub Discussions as storage | The shared service is a dependency |
-| Open participation (currently "Accessible") | Review from the page; no invitation | Needs a GitHub account; needs participants |
-| Open (identities, reports, interaction) | Signed Discussions with replies; competing interests | -- |
+| Open participation | Review from the page; no invitation | Needs a GitHub account; needs participants |
+| Open reports (with open identities and interaction) | Signed Discussions with replies; competing interests | -- |
 | Traceable | Version, commit and render date stored per review; banner states | -- |
 | Reproducible | Paper rendered from public source | Depends on the authors sharing data and code |
 | Decentralised | Reviews in the authors' own repository | Authors can delete discussions; no independent archive |
@@ -70,8 +70,8 @@ how it maps onto the literature.
 
 - Opening: open reviews become evidence readers can examine; reviewers are
   accountable and credited.
-- @sec-principles: Free, Accessible, Open, Traceable, Reproducible,
-  Decentralised. See the glossary issues on naming.
+- @sec-principles: Free, Open participation, Open reports, Traceable,
+  Reproducible, Decentralised.
 - @sec-ppr: post-publication review; Perelman as precedent; no verdict
   without an editor; disagreement between reviewers.
 - @tbl-traits: the seven traits.

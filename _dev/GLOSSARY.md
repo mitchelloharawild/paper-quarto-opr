@@ -317,50 +317,36 @@ Line numbers refer to `index.qmd` at commit `94663f3` and will drift.
 
 ### Outstanding issues
 
-**"Accessible" principle should be "Open participation"** (line 163)
-The bullet describes Ross-Hellauer's *open participation* (anyone can review
-without an invitation). "Accessible" usually means web accessibility (WCAG)
-or open access, so readers may misread it. Rename the bullet "Open
-participation".
+None.
 
-**"Open" principle bundles three traits** (line 165)
-Signed reports, competing interests and replies correspond to *open
-identities*, *open reports* and *open interaction*. A bare "Open" names none
-of them. Either name the traits in the bullet or rename it (e.g. "Open
-reports").
+### Resolved
 
-**"Decentralised" is close to, but not the same as, "open platforms"** (line 172)
+Fixed on 2026-12-11 (commits `4d886fa`..`94b813e`):
+
+* "Accessible" principle renamed *Open participation*.
+* "Open" principle renamed *Open reports*, naming open identities and open
+  interaction in the bullet.
+* @sec-ppr heading and first sentence use *post-publication peer review*.
+* @sec-scales says an eLife assessment is one agreed statement, whereas
+  quarto-opr keeps reviewers separate.
+* @sec-identity uses *signed* and *pseudonymous review* instead of "named"
+  and "protected"; "referees" became "reviewers". The interface label
+  **Protect my identity** stays in the reviewing instructions only.
+
+### Kept as is
+
+**"Decentralised" is close to, but not the same as, "open platforms"**
 Ross-Hellauer's *open platforms* (or *decoupled review*) means review run by
 someone other than the publisher. "Decentralised" in the demo paper means
 storage in the paper's own repository rather than a central platform. Both
 apply, so keep "Decentralised" for storage and leave "decoupled" for
 @tbl-traits.
 
-**"Post-publication review" vs "post-publication peer review"** (lines 177, 175 heading)
-The abstract and introduction use the standard term *post-publication peer
-review*; @sec-ppr shortens it. The shortening is acceptable after first use,
-but should not be confused with NISO's *post-publication commenting*, which
-is a different thing (comments on a version of record).
-
-**"Named" and "signed" for the same thing** (lines 165, 345)
-The literature's term is *signed review*. Use one term throughout, and
-avoid "named" for it.
-
-**"Protected" review is an interface label** (lines 74, 349)
-In prose, call these *pseudonymous reviews*, as line 353 already does.
-"Protect my identity" is the button text.
-
-**eLife assessment is a consensus, quarto-opr's is per reviewer** (line 316)
-"This pattern follows eLife's assessments" is accurate for the fixed
-vocabulary and the two-dimension design, but eLife's assessment is one joint
-statement. Say that quarto-opr follows eLife's vocabulary approach without
-combining reviewers.
-
-**Traceable has no standard term** (line 167)
+**Traceable has no standard term**
 The literature speaks of *versioning* and *version-linked* reviews. "Traceable"
 is fine as a principle name but should not be presented as a standard term.
 
-**Reproducible matches NASEM** (line 170)
+**Reproducible matches NASEM**
 Consistent with NASEM 2019. Never use "replicable" for the same idea.
 
 ### Additional terms to potentially add to the demo paper
