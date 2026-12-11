@@ -26,22 +26,72 @@ format:
 ---
 
 ::: {.callout-tip}
-## This paper wants your review
+## This demo paper is made to be reviewed!
 
 Everything described below is running on this page. The quickest way to
-understand quarto-opr is to use it: press **Write the first review** (or
-**Review**) in the banner above, sign in with GitHub, click a paragraph to
-comment on it, and submit. @sec-try lists things worth trying. Honest,
-critical reviews are the most useful, of the paper's argument and of the
-software.
+understand quarto-opr is to use it: start a review (or read reviews from
+others) via the banner above. @sec-try explains how, and what we would like
+you to try.
 :::
 
-# Introduction {#sec-intro}
+# Reviewing this paper {#sec-try}
+
+This demo paper exists to be reviewed, so please have a go. A review can be
+as short or as casual as you like: a quick test of the buttons, a comment on
+one paragraph, or a full assessment of the argument in Sections
+[-@sec-philosophy] to [-@sec-limits]. Every review tells us something about
+whether the extension works.
+
+## How to review
+
+1. Press **Write the first review** or **Review** in the banner at the top.
+2. Sign in with GitHub when asked. The token you grant is limited to this
+   paper's repository.
+3. Click any passage in the paper to attach a comment to it.
+4. Write an overall summary in the **Summary** tab, choose a term on any of
+   the three scales you can judge, give a recommendation, and declare any
+   competing interests. **Preview** shows the review as it will be posted.
+5. Confirm the code of conduct and submit. Your review appears as a
+   discussion in
+   [mitchelloharawild/quarto-opr-demo](https://github.com/mitchelloharawild/quarto-opr-demo/discussions),
+   and on the banner within a few minutes.
+
+Click on a table, the figure or the equation, not just a paragraph. Pick a
+term on whichever scales you have an opinion about, low ones included. Try
+**Protect my identity** if you would rather not be named. Leave halfway and
+come back to find your draft, or revise your review after submitting it.
+
+If something breaks, mention it in your review or open an issue on
+[quarto-opr](https://github.com/mitchelloharawild/quarto-opr/issues).
+
+## Which reviews stay on the banner
+
+Quick and informal reviews are welcome, but we will periodically hide them so
+that the banner stays useful to future readers. Thoughtful reviews of the
+paper or the software will be kept and displayed. Hiding uses the extension's
+own moderation (@sec-identity) tools: hidden reviews can still be read in the 
+repository's discussions for transparency, but are hidden from the paper and 
+banner.
+
+When we publish version 1.1, kept reviews will stay on the banner as reviews
+of version 1.0. You are welcome to come back and review the new version too.
+
+::: {.callout-important}
+## Reviews here are public
+
+Your review, passage comments and competing-interests statement are posted
+publicly on GitHub, under your account unless you protect your identity.
+Please review this demo paper's content and software (not the people) as the
+[code of conduct](https://github.com/mitchelloharawild/quarto-opr-demo/blob/main/CODE_OF_CONDUCT.md)
+describes.
+:::
+
+# Philosophy {#sec-philosophy}
 
 A growing share of research is published by its authors before, or instead
 of, being published by a journal. Preprints, technical reports, package
-vignettes and blog-length papers written in Quarto are public, citable and
-widely read. What they usually lack is any visible record of scrutiny. A reader
+vignettes and research blogs are open research artifacts that are widely
+read and often cited. What they usually lack is any visible record of scrutiny. A reader
 landing on one cannot tell whether anyone else has checked it, which version
 they checked, or what they concluded.
 
@@ -57,7 +107,7 @@ judged. quarto-opr makes that judgement easy to give, using tools most
 researchers already have (a GitHub account and a Quarto project), and easy to
 read, in a banner at the top of the paper.
 
-# Post-publication review {#sec-ppr}
+## Post-publication review {#sec-ppr}
 
 quarto-opr is not a journal without an editor. It implements
 **post-publication peer review**: the paper is public first, and reviews are
@@ -68,8 +118,8 @@ posted it as three arXiv preprints in 2002–03 and never submitted it to a
 journal. Instead, other mathematicians checked it in public and in detail,
 and the Clay Mathematics Institute accepted that record when it awarded the
 Millennium Prize in 2010. Trust came from named, independent, detailed checks
-of a specific text, not from a venue. The banner's job is to surface exactly
-those checks.
+of a specific text, not from a reputable publication venue. The banner's job is
+to transparently present independent reviews like this.
 
 Ross-Hellauer's survey of 122 definitions of "open peer review" reduced them
 to seven traits [@ross-hellauerWhatOpenPeer2017]. quarto-opr has all seven to some
@@ -83,11 +133,11 @@ degree, as @tbl-traits shows.
 | Open interaction | Authors and readers reply in the discussion thread. |
 | Open pre-review manuscripts | The paper is public before anyone reviews it. |
 | Open final-version commenting | Every version can be reviewed; the version on screen is the reference point. |
-| Open platforms | Partly: review is decoupled from any journal, but stored in the authors' repository. |
+| Open platforms | Partly: review tool is decoupled from journal platforms, but journals are welcome to use the tool. |
 
 : Ross-Hellauer's seven traits of open peer review, and how quarto-opr meets each. {#tbl-traits}
 
-# Design principles {#sec-principles}
+## Design principles {#sec-principles}
 
 Removing the gate changes what a review should say. "Reject", on a paper that
 stays online, reads as a public insult rather than a decision. "Major
@@ -286,66 +336,6 @@ We would like reviewers to probe these in particular.
 - **The service is a dependency.** Sign-in and the banner's index rely on a
   hosted service. It is small, stateless and open source, and authors can run
   their own, but most will use the shared one.
-
-# Try it: review this paper {#sec-try}
-
-This demo paper exists to be reviewed. Every review you post tests the extension
-and gives us evidence about whether its design works. Please review it as
-you would any paper: assess the argument in Sections [-@sec-ppr] to
-[-@sec-limits], and tell us how the software behaved while you did.
-
-## How to review
-
-1. Press **Write the first review** or **Review** in the banner at the top.
-2. Sign in with GitHub when asked. The token you grant is limited to this
-   paper's repository.
-3. Click any passage in the paper to attach a comment to it.
-4. Write an overall summary in the **Summary** tab, choose a term on any of
-   the three scales you can judge, give a recommendation, and declare any
-   competing interests. **Preview** shows the review as it will be posted.
-5. Confirm the code of conduct and submit. Your review appears as a
-   discussion in
-   [mitchelloharawild/quarto-opr-demo](https://github.com/mitchelloharawild/quarto-opr-demo/discussions),
-   and on the banner within a few minutes.
-
-## Things worth trying
-
-- [ ] Comment on at least one of each kind of block: a paragraph, a heading,
-      @tbl-traits, @fig-architecture, @eq-state, the YAML code block, and a
-      callout.
-- [ ] Leave the page half way through a review, come back, and check that
-      your draft is still there.
-- [ ] Submit, then revise your review and submit again. The discussion should
-      update in place, with a comment noting the change.
-- [ ] Post with **Protect my identity** turned on, and see how you are shown.
-      (Each GitHub account gets one review, so this replaces a named one.)
-- [ ] Open **Read the reviews** and switch between **All reviews** and **By
-      passage** while scrolling.
-- [ ] Try it on a phone. Below 992px wide the sidebar becomes a bottom sheet.
-- [ ] Reply to someone else's review on GitHub.
-- [ ] Assess the paper honestly on every scale, including a low one if it is
-      deserved. Every answer is shown, so disagreement is the point.
-
-## What happens next
-
-We will act on the reviews, then publish version 1.1. Your review will stay
-on the banner, desaturated, as a review of version 1.0, which demonstrates
-the "reviews apply to an earlier version" state. Please come back and review
-the new version too.
-
-If something breaks, describe it in your review (the *ease of trying it*
-scale has a "Blocked" term for exactly this) or open an issue on
-[quarto-opr](https://github.com/mitchelloharawild/quarto-opr/issues).
-
-::: {.callout-important}
-## Reviews here are public
-
-Your review, passage comments and competing-interests statement are posted
-publicly on GitHub, under your account unless you protect your identity.
-Please review the paper and the software, not people, as the
-[code of conduct](https://github.com/mitchelloharawild/quarto-opr-demo/blob/main/CODE_OF_CONDUCT.md)
-asks.
-:::
 
 # References {.unnumbered}
 
