@@ -4,3 +4,5 @@
 index.html
 
 **/*.quarto_ipynb
+
+/.luarc.json

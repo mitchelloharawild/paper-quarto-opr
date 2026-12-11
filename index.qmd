@@ -4,7 +4,7 @@ subtitle: "A demonstration paper for quarto-opr. Please review it."
 author: "Mitchell O'Hara-Wild"
 date: 2026-12-11
 version: "1.0"
-bibliography: references.bib
+bibliography: references.yaml
 abstract: |
   Self-published research has no editor, so the usual vocabulary of peer
   review (accept, reject, revise) has nothing to decide. quarto-opr is a
@@ -72,7 +72,7 @@ of a specific text, not from a venue. The banner's job is to surface exactly
 those checks.
 
 Ross-Hellauer's survey of 122 definitions of "open peer review" reduced them
-to seven traits [@ross-hellauer2017]. quarto-opr has all seven to some
+to seven traits [@ross-hellauerWhatOpenPeer2017]. quarto-opr has all seven to some
 degree, as @tbl-traits shows.
 
 | Trait | How quarto-opr provides it |
@@ -103,7 +103,7 @@ set of principles instead.
    Advice to the authors is kept separate.
 4. **Show people, not scores.** Reviewers agree with each other surprisingly
    little: a meta-analysis of 48 studies found a mean Cohen's $\kappa$ of
-   about 0.17 [@bornmann2010]. So every reviewer's answer is shown, and
+   about 0.17 [@bornmannReliabilityGeneralizationStudyJournal2010]. So every reviewer's answer is shown, and
    nothing is averaged, combined or thresholded.
 5. **Computed, never typed.** Status, names and assessments come from the
    review index when the page is read, not from the author's YAML. The only
@@ -224,15 +224,15 @@ paper is right and whether it matters. This pattern follows eLife's
 assessments and the scoring in the NIH's simplified review framework, both of
 which settled on a similar pair.
 
-This paper asks five questions (@tbl-scales). Four are built in. The fifth,
-*ease of trying it*, is a custom scale defined in this paper's `_quarto.yml`,
-to show how authors can ask about what matters for their own work.
+This paper asks three questions (@tbl-scales). It describes a design rather
+than an analysis, so it swaps *soundness* for the built-in *clarity* scale.
+The third, *ease of trying it*, is a custom scale defined in this paper's
+`_quarto.yml`, to show how authors can ask about what matters for their own
+work. Fewer scales mean less work for reviewers and less noise for readers.
 
 | Scale | Question | Terms, best first |
 |---|---|---|
-| Soundness | Do the data and analysis support the main claims, stated with appropriate certainty? | Compelling, Convincing, Solid, Incomplete, Inadequate |
 | Contribution | What does it add, relative to existing work and to its own stated aims? | Substantial, Clear, Useful, Marginal, Not evident |
-| Openness | Can others check and reuse the work? | Reproduced, Reproducible, Available, Partial, Closed |
 | Clarity | Can a reader in the field follow it and apply it? | Exemplary, Clear, Adequate, Hard to follow, Unclear |
 | Ease of trying it (custom) | How easily could you sign in, write and submit a review on this page? | Effortless, Smooth, Bumpy, Blocked |
 
@@ -252,7 +252,7 @@ the paper's status.
 **Reviews are named by default.** A named review carries the reviewer's
 reputation, which is the strongest signal a reader has. But naming deters
 reviewers: in one five-journal pilot, only 8.1% of referees agreed to be
-named [@bravo2019]. So authors can let reviewers **protect their identity**.
+named [@bravoEffectPublishingPeer2019]. So authors can let reviewers **protect their identity**.
 A protected review is posted by the Open Peer Review app under a pseudonym
 such as "Pseudonymous reviewer · a3f9c2". The reviewer still signs in with
 GitHub, each account still gets one review per paper, and accounts must be
@@ -289,7 +289,7 @@ We would like reviewers to probe these in particular.
 
 # Try it: review this paper {#sec-try}
 
-This paper exists to be reviewed. Every review you post tests the extension
+This demo paper exists to be reviewed. Every review you post tests the extension
 and gives us evidence about whether its design works. Please review it as
 you would any paper: assess the argument in Sections [-@sec-ppr] to
 [-@sec-limits], and tell us how the software behaved while you did.
@@ -301,7 +301,7 @@ you would any paper: assess the argument in Sections [-@sec-ppr] to
    paper's repository.
 3. Click any passage in the paper to attach a comment to it.
 4. Write an overall summary in the **Summary** tab, choose a term on any of
-   the five scales you can judge, give a recommendation, and declare any
+   the three scales you can judge, give a recommendation, and declare any
    competing interests. **Preview** shows the review as it will be posted.
 5. Confirm the code of conduct and submit. Your review appears as a
    discussion in

@@ -10,9 +10,7 @@ filters:
 opr:
   repo: mitchelloharawild/quarto-opr-demo
   scales:
-    - soundness
     - contribution
-    - openness
     - clarity
     - id: try-it
       label: Ease of trying it

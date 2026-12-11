@@ -1,0 +1,90 @@
+references:
+- id: ross-hellauerWhatOpenPeer2017
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Ross-Hellauer
+      given: Tony
+  citation-key: ross-hellauerWhatOpenPeer2017
+  container-title: F1000Research
+  DOI: 10.12688/f1000research.11369.2
+  ISSN: 2046-1402
+  issued:
+    - year: 2017
+      month: 8
+      day: 31
+  language: en
+  page: '588'
+  source: DOI.org (Crossref)
+  title: What is open peer review? A systematic review
+  title-short: What is open peer review?
+  type: article-journal
+  URL: https://f1000research.com/articles/6-588/v2
+  volume: '6'
+- id: bornmannReliabilityGeneralizationStudyJournal2010
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Bornmann
+      given: Lutz
+    - family: Mutz
+      given: Rüdiger
+    - family: Daniel
+      given: Hans-Dieter
+  citation-key: bornmannReliabilityGeneralizationStudyJournal2010
+  container-title: PLoS ONE
+  DOI: 10.1371/journal.pone.0014331
+  editor:
+    - family: Rogers
+      given: Simon
+  ISSN: 1932-6203
+  issue: '12'
+  issued:
+    - year: 2010
+      month: 12
+      day: 14
+  language: en
+  page: e14331
+  source: DOI.org (Crossref)
+  title: 'A Reliability-Generalization Study of Journal Peer Reviews: A Multilevel Meta-Analysis of Inter-Rater Reliability and Its Determinants'
+  title-short: A Reliability-Generalization Study of Journal Peer Reviews
+  type: article-journal
+  URL: https://dx.plos.org/10.1371/journal.pone.0014331
+  volume: '5'
+- id: bravoEffectPublishingPeer2019
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Bravo
+      given: Giangiacomo
+    - family: Grimaldo
+      given: Francisco
+    - family: López-Iñesta
+      given: Emilia
+    - family: Mehmani
+      given: Bahar
+    - family: Squazzoni
+      given: Flaminio
+  citation-key: bravoEffectPublishingPeer2019
+  container-title: Nature Communications
+  container-title-short: Nat. Commun.
+  DOI: 10.1038/s41467-018-08250-2
+  ISSN: 2041-1723
+  issue: '1'
+  issued:
+    - year: 2019
+      month: 1
+      day: 18
+  language: en
+  page: '322'
+  source: DOI.org (Crossref)
+  title: The effect of publishing peer review reports on referee behavior in five scholarly journals
+  type: article-journal
+  URL: https://www.nature.com/articles/s41467-018-08250-2
+  volume: '10'
