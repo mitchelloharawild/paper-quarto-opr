@@ -40,7 +40,7 @@ of the buttons, a comment on one paragraph or a full assessment of the
 argument in Sections [-@sec-intro] to [-@sec-discussion]. Every review tells
 us something about whether the extension works.
 
-1. Press **Write the first review** or **Review** in the banner at the top.
+1. Press **Write a review** in the banner at the top.
 2. Sign in with GitHub when asked. The token you grant is limited to this
    demo paper's repository.
 3. Click any passage to attach a comment to it. Tables, the figure and the
@@ -92,7 +92,7 @@ modern pressures. Editors report increasing difficulty in finding reviewers
 as submissions continue to grow [@hansonStrainScientificPublishing2024].
 AI tools are now used to both write and review papers
 [@liangMonitoringAIModifiedContent2024]. A journal's acceptance
-may therefore say less about how closely experts have read the work. Closed
+may therefore say less about how closely experts have reviewed the work. Closed
 review offers little transparency, so readers must trust a process they
 cannot independently verify. They see the journal's decision but not who
 reviewed the paper or what they wrote.
@@ -153,7 +153,7 @@ become part of the paper's record, so readers can examine the reviewers'
 reasoning and judge it for themselves. A signed review is publicly attributed
 to its reviewer, who is then accountable for what it says.
 
-The term covers several distinct practices. Ross-Hellauer's survey of 122
+The term 'open peer review' covers several distinct practices. Ross-Hellauer's survey of 122
 definitions of open peer review found seven recurring traits
 [@ross-hellauerWhatOpenPeer2017], and @tbl-traits shows how quarto-opr
 relates to each.
@@ -198,13 +198,13 @@ falls short (@sec-limits).
   they remain readable even if the extension stops being maintained.
 
 The design also pursues the three goals that Xie proposed for publishing
-papers (@sec-intro), applied here to their review.
+papers (@sec-intro):
 
 - **Open**: reviews are written and read on the paper's own page, beside the
   text they discuss. Anyone can read them without an account.
-- **Decentralised**: each paper's reviews are stored in its own repository
-  rather than on a central platform. No single service holds every paper's
-  reviews.
+- **Decentralised**: each paper and its reviews are stored in the paper's own
+  repository rather than on a central platform. No single service holds every
+  paper and its reviews.
 - **Reproducible**: the paper is rendered from source in a public repository,
   so reviewers can rerun its code and check that the results follow from it.
 
@@ -249,11 +249,15 @@ the reviews for themselves (@sec-banner).
 
 # Using the extension {#sec-system}
 
-The extension serves three groups of people. Authors add review to their
-paper and moderate the reviews it receives. Reviewers write their reviews on
-the paper's own page while they read it. Readers see a summary of the reviews
-in a banner at the top of the paper and can read each review in full beside
-the text. The subsections below follow a paper through each of these steps.
+The extension serves three groups of people:
+
+- **Authors** add review to their paper and moderate the reviews it receives.
+- **Reviewers** write their reviews on the paper's own page while they read
+  it.
+- **Readers** see a summary of the reviews in a banner at the top of the
+  paper and can read each review in full alongside the paper.
+
+The subsections below follow a paper through each of these steps.
 
 ## Setting up review {#sec-setup}
 
@@ -292,12 +296,12 @@ A reviewer starts by pressing **Review** in the banner and signing in with
 GitHub. The page then switches to review mode, with the review form in a
 sidebar beside the text. A review has five parts:
 
-- a summary of the reviewer's overall view of the paper;
-- comments on individual passages;
-- a term on each assessment scale the reviewer chooses to answer
+- a **summary** of the reviewer's overall view of the paper;
+- **comments** on individual passages;
+- a **term** on each assessment scale the reviewer chooses to answer
   (@sec-scales);
-- a recommendation to the authors;
-- a statement of competing interests.
+- a **recommendation** to the authors;
+- a statement of **competing interests**.
 
 Clicking any passage of the paper in review mode opens a comment card for it
 in the sidebar. Tables, figures, equations and code blocks take comments as
@@ -340,8 +344,8 @@ a real negative end, each with a one-line definition shown on the review form.
 Every review stores its term's label and rank, so changing the scales later
 never rewrites old reviews.
 
-Reviewers also give a recommendation to the authors (accept, minor revision,
-major revision or reject). It is shown under **Details** as advice, not as
+Reviewers also give a recommendation to the authors (*accept*, *minor
+revision*, *major revision* or *reject*). It is shown under **Details** as advice, not as
 the paper's status.
 
 ## Reviewing a living document {#sec-versions}
@@ -411,8 +415,8 @@ This demo paper allows pseudonymous reviews, so you can try it.
 
 Reviewers confirm a code of conduct before posting, when the authors
 link one. Authors can hide a review that breaks it by labelling its
-discussion and posting the reason, which is one of conduct, spam or
-off-topic. The banner then reports, for example, "1 review hidden by the
+discussion and posting the reason, which is one of *conduct*, *spam* or
+*off-topic*. The banner then reports, for example, "1 review hidden by the
 authors: code of conduct", and readers can still open the review unless it
 was hidden as spam. Disagreeing with a review is not a reason to hide it.
 
@@ -434,10 +438,15 @@ The extension is designed so that a paper with review remains a static web
 page. It needs no database and no server run by the authors. Reviews are
 stored as GitHub Discussions in the paper's own repository, where they can be
 read and answered without the extension. The extension has three parts
-(@fig-architecture). A Lua filter prepares the page when the paper is
-rendered. A script in the reader's browser then draws the banner and the
-review form, and posts reviews to GitHub with the reader's own token. A small
-stateless service does the few things that a static page cannot do alone.
+(@fig-architecture):
+
+- **The render filter** is a Lua filter that prepares the page when the paper
+  is rendered (@sec-filter).
+- **The browser script** draws the banner and the review form in the
+  reader's browser, and posts reviews to GitHub with the reader's own token
+  (@sec-script).
+- **The review service** is small and stateless, and does the few things
+  that a static page cannot do alone (@sec-service).
 
 ```{mermaid}
 %%| label: fig-architecture
@@ -519,7 +528,7 @@ The service acts for the Open Peer Review GitHub App, which needs permission
 only to read and write discussions in the repositories it is installed on. It
 handles the three tasks that a static page cannot do alone.
 
-Sign-in needs a client secret, which cannot be kept in a public web page.
+**Sign-in** needs a client secret, which cannot be kept in a public web page.
 After the reader authorises the app, GitHub returns them to the service. The
 service checks the page's address against the origins listed in the
 repository's `.github/peer-review.json` and then exchanges the code for a
@@ -527,13 +536,13 @@ token limited to that one repository. A signed ticket ties the code to the
 repository and origin that were checked, so the exchange cannot be used for
 any other repository.
 
-The review index lets readers see the reviews without signing in or using up
+The **review index** lets readers see the reviews without signing in or using up
 GitHub's rate limits. The service builds it from the repository's discussions
 and caches it for five minutes. It keeps one review per account, the most
 recently edited, and leaves out reviews by the paper's authors. Hidden
 reviews are listed separately with the reason the authors gave.
 
-Pseudonymous reviews are posted by the app rather than by the reviewer, so
+**Pseudonymous reviews** are posted by the app rather than by the reviewer, so
 GitHub does not show who wrote them. The service derives a reviewer id from
 the repository and the reviewer's account with a keyed hash (HMAC-SHA256).
 The id is the same for one account in one repository and differs between
@@ -566,7 +575,7 @@ section sets out those limitations and the work planned to address them.
 Some of these are deliberate trade-offs, and we explain why we accept them.
 We would like reviewers to probe all of them.
 
-- Self-published papers leave moderation to their authors. Reviews are
+- **Self-published papers leave moderation to their authors.** Reviews are
   stored in whichever repository the paper's configuration names. For a
   self-published paper this is the authors' own repository, where nothing
   technical stops them deleting a discussion and a deleted review leaves no
@@ -574,22 +583,22 @@ We would like reviewers to probe all of them.
   outside their repository (@sec-future). A journal or other venue can
   instead keep the reviews in a repository that it controls. The venue then
   moderates the reviews, and the authors cannot delete them.
-- Open participation needs participants. PubMed Commons closed in 2018 for
+- **Open participation needs participants.** PubMed Commons closed in 2018 for
   lack of comments. A review button on a page nobody reviews is no better
   than none. Invitations and listing on discovery services are planned but
   not built (@sec-future).
-- Reviewers need a GitHub account. Authors of papers made with Quarto
+- **Reviewers need a GitHub account.** Authors of papers made with Quarto
   typically keep their source under version control with git, and many
   already host it on GitHub. Their readers in computational fields are likely
   to have an account too. Readers in other fields may not, and creating one
   is a step that some will not take. Reading the reviews needs no account.
-- Reviews are written on the HTML version of a paper. A paper made with
+- **Reviews are written on the HTML version of a paper.** A paper made with
   Quarto can be rendered from one source to several formats, so a PDF of the
   paper has the same content as its HTML version and the reviews apply to
   both. The PDF itself carries no banner, so its readers see the reviews only
   if it links to the HTML version. Slides and dashboards have not been
   tested.
-- The service is a dependency. Sign-in and the banner's index rely on a
+- **The service is a dependency.** Sign-in and the banner's index rely on a
   hosted service. It is small, stateless and open source, and authors can run
   their own, but most will use the shared one.
 
