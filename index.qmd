@@ -89,9 +89,9 @@ their authors.
 
 Trust in journal peer review is also declining as the process struggles with
 modern pressures. Editors report increasing difficulty in finding reviewers
-as submissions continue to grow [<!-- TODO cite DOI 10.1162/qss_a_00327 "The strain on scientific publishing" -->].
+as submissions continue to grow [@hansonStrainScientificPublishing2024].
 AI tools are now used to both write and review papers
-[<!-- TODO cite DOI 10.48550/arXiv.2403.07183 "Monitoring AI-Modified Content at Scale: A Case Study on the Impact of ChatGPT on AI Conference Peer Reviews" -->]. A journal's acceptance
+[@liangMonitoringAIModifiedContent2024]. A journal's acceptance
 may therefore say less about how closely experts have read the work. Closed
 review offers little transparency, so readers must trust a process they
 cannot independently verify. They see the journal's decision but not who
@@ -99,9 +99,9 @@ reviewed the paper or what they wrote.
 
 Transparency in peer review is not a new idea. The BMJ began disclosing
 reviewers' identities to authors in 1999
-[<!-- TODO cite DOI 10.1136/bmj.318.7175.4 "Opening up BMJ peer review" -->]. Later proposals extended open
+[@smithOpeningBMJPeer1999]. Later proposals extended open
 review to work after its publication
-[<!-- TODO cite DOI 10.3389/fncom.2012.00079 "Open Evaluation: A Vision for Entirely Transparent Post-Publication Peer Review and Rating for Science" -->]. Community platforms such as
+[@kriegeskorteOpenEvaluationVision2012]. Community platforms such as
 [PREreview](https://prereview.org/) and
 [Peer Community In](https://peercommunityin.org/) now offer free and open
 review of preprints. These platforms keep their reviews apart from the paper
@@ -109,7 +109,7 @@ they assess. The journal [Distill](https://distill.pub/) instead published its
 reviews as GitHub issues in each article's repository. Readers could raise new
 issues after publication and authors could revise the article in response.
 This model depended on a volunteer-run journal that stopped accepting
-submissions in 2021 [<!-- TODO cite DOI 10.23915/distill.00031 "Distill Hiatus" -->].
+submissions in 2021 [@teamDistillHiatus2021].
 
 The core inspiration for this extension was Yihui Xie's keynote at WOMBAT
 2017 [@xieOpenaccessFastReproducible2017]. It proposed a technical design for
@@ -173,7 +173,7 @@ relates to each.
 ## Design principles {#sec-principles}
 
 The design follows the six guiding principles of the UNESCO Recommendation on
-Open Science [<!-- TODO cite DOI 10.54677/MNMH8546 "UNESCO Recommendation on Open Science" -->]. The list below says
+Open Science [@unescoUNESCORecommendationOpen2021]. The list below says
 how the extension applies each one, and the limitations note where it still
 falls short (@sec-limits).
 
@@ -231,10 +231,10 @@ Public scrutiny after publication can establish trust in a result without
 any journal. A well-known example is Perelman's proof of the Poincaré
 conjecture. The proof was posted to arXiv as three preprints and was never
 submitted to a journal
-[<!-- TODO cite DOI 10.48550/arXiv.math/0211159 "The entropy formula for the Ricci flow and its geometric applications" -->; <!-- TODO cite DOI 10.48550/arXiv.math/0303109 "Ricci flow with surgery on three-manifolds" -->; <!-- TODO cite DOI 10.48550/arXiv.math/0307245 "Finite extinction time for the solutions to the Ricci flow on certain three-manifolds" -->].
+[@perelmanEntropyFormulaRicci2002; @perelmanRicciFlowSurgery2003; @perelmanFiniteExtinctionTime2003].
 Several groups of mathematicians checked it in detail, and Kleiner and Lott
 posted their notes publicly as their work progressed
-[<!-- TODO cite DOI 10.2140/gt.2008.12.2587 "Notes on Perelman’s papers" -->]. The proof gained its
+[@kleinerNotesPerelmansPapers2008]. The proof gained its
 standing from this open checking. In 2010 the Clay Mathematics Institute
 offered Perelman a Millennium Prize for the proof even though it had never
 appeared in a journal. He declined the prize.

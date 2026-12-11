@@ -100,3 +100,246 @@ references:
   title: Towards an open-access, fast, and reproducible journal
   type: speech
   URL: https://slides.yihui.name/2017-DSM-Journal-Yihui-Xie.html
+- id: hansonStrainScientificPublishing2024
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Hanson
+      given: Mark A.
+    - family: Barreiro
+      given: Pablo Gómez
+    - family: Crosetto
+      given: Paolo
+    - family: Brockington
+      given: Dan
+  citation-key: hansonStrainScientificPublishing2024
+  container-title: Quantitative Science Studies
+  container-title-short: Quant. Sci. Stud.
+  DOI: 10.1162/qss_a_00327
+  ISSN: 2641-3337
+  issue: '4'
+  issued:
+    - year: 2024
+      month: 11
+      day: 1
+  language: en
+  page: 823–843
+  source: DOI.org (Crossref)
+  title: The strain on scientific publishing
+  type: article-journal
+  URL: https://direct.mit.edu/qss/article/5/4/823/124269/The-strain-on-scientific-publishing
+  volume: '5'
+- id: liangMonitoringAIModifiedContent2024
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Liang
+      given: Weixin
+    - family: Izzo
+      given: Zachary
+    - family: Zhang
+      given: Yaohui
+    - family: Lepp
+      given: Haley
+    - family: Cao
+      given: Hancheng
+    - family: Zhao
+      given: Xuandong
+    - family: Chen
+      given: Lingjiao
+    - family: Ye
+      given: Haotian
+    - family: Liu
+      given: Sheng
+    - family: Huang
+      given: Zhi
+    - family: McFarland
+      given: Daniel A.
+    - family: Zou
+      given: James Y.
+  citation-key: liangMonitoringAIModifiedContent2024
+  DOI: 10.48550/ARXIV.2403.07183
+  issued:
+    - year: 2024
+  license: arXiv.org perpetual, non-exclusive license
+  publisher: arXiv
+  source: DOI.org (Datacite)
+  title: 'Monitoring AI-Modified Content at Scale: A Case Study on the Impact of ChatGPT on AI Conference Peer Reviews'
+  title-short: Monitoring AI-Modified Content at Scale
+  type: article
+  URL: https://arxiv.org/abs/2403.07183
+  version: '4'
+- id: smithOpeningBMJPeer1999
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Smith
+      given: Richard
+  citation-key: smithOpeningBMJPeer1999
+  container-title: BMJ
+  DOI: 10.1136/bmj.318.7175.4
+  ISSN: 0959-8138, 1468-5833
+  issue: '7175'
+  issued:
+    - year: 1999
+      month: 1
+      day: 2
+  language: en
+  license: http://www.bmj.com/company/legal-information/terms-conditions/legal-information/tdm-licencepolicy
+  page: 4–5
+  source: DOI.org (Crossref)
+  title: 'Opening up BMJ peer review: A beginning that should lead to complete transparency'
+  title-short: Opening up BMJ peer review
+  type: article-journal
+  URL: https://www.bmj.com/lookup/doi/10.1136/bmj.318.7175.4
+  volume: '318'
+- id: kriegeskorteOpenEvaluationVision2012
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Kriegeskorte
+      given: Nikolaus
+  citation-key: kriegeskorteOpenEvaluationVision2012
+  container-title: Frontiers in Computational Neuroscience
+  container-title-short: Front. Comput. Neurosci.
+  DOI: 10.3389/fncom.2012.00079
+  ISSN: 1662-5188
+  issued:
+    - year: 2012
+  source: DOI.org (Crossref)
+  title: 'Open Evaluation: A Vision for Entirely Transparent Post-Publication Peer Review and Rating for Science'
+  title-short: Open Evaluation
+  type: article-journal
+  URL: http://journal.frontiersin.org/article/10.3389/fncom.2012.00079/abstract
+  volume: '6'
+- id: teamDistillHiatus2021
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Team
+      given: Editorial
+  citation-key: teamDistillHiatus2021
+  container-title: Distill
+  DOI: 10.23915/distill.00031
+  ISSN: 2476-0757
+  issue: '7'
+  issued:
+    - year: 2021
+      month: 7
+      day: 2
+  page: 10.23915/distill.00031
+  source: DOI.org (Crossref)
+  title: Distill Hiatus
+  type: article-journal
+  URL: https://distill.pub/2021/distill-hiatus
+  volume: '6'
+- id: unescoUNESCORecommendationOpen2021
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - literal: UNESCO
+  citation-key: unescoUNESCORecommendationOpen2021
+  DOI: 10.54677/MNMH8546
+  issued:
+    - year: 2021
+  publisher: UNESCO
+  source: DOI.org (Crossref)
+  title: UNESCO Recommendation on Open Science
+  type: report
+  URL: https://unesdoc.unesco.org/ark:/48223/pf0000379949
+- id: perelmanEntropyFormulaRicci2002
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Perelman
+      given: Grisha
+  citation-key: perelmanEntropyFormulaRicci2002
+  DOI: 10.48550/ARXIV.MATH/0211159
+  issued:
+    - year: 2002
+  license: Assumed arXiv.org perpetual, non-exclusive license to distribute this article for submissions made before January 2004
+  publisher: arXiv
+  source: DOI.org (Datacite)
+  title: The entropy formula for the Ricci flow and its geometric applications
+  type: article
+  URL: https://arxiv.org/abs/math/0211159
+  version: '1'
+- id: perelmanRicciFlowSurgery2003
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Perelman
+      given: Grisha
+  citation-key: perelmanRicciFlowSurgery2003
+  DOI: 10.48550/ARXIV.MATH/0303109
+  issued:
+    - year: 2003
+  license: Assumed arXiv.org perpetual, non-exclusive license to distribute this article for submissions made before January 2004
+  publisher: arXiv
+  source: DOI.org (Datacite)
+  title: Ricci flow with surgery on three-manifolds
+  type: article
+  URL: https://arxiv.org/abs/math/0303109
+  version: '1'
+- id: perelmanFiniteExtinctionTime2003
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Perelman
+      given: Grisha
+  citation-key: perelmanFiniteExtinctionTime2003
+  DOI: 10.48550/ARXIV.MATH/0307245
+  issued:
+    - year: 2003
+  license: Assumed arXiv.org perpetual, non-exclusive license to distribute this article for submissions made before January 2004
+  publisher: arXiv
+  source: DOI.org (Datacite)
+  title: Finite extinction time for the solutions to the Ricci flow on certain three-manifolds
+  type: article
+  URL: https://arxiv.org/abs/math/0307245
+  version: '1'
+- id: kleinerNotesPerelmansPapers2008
+  accessed:
+    - year: 2026
+      month: 12
+      day: 11
+  author:
+    - family: Kleiner
+      given: Bruce
+    - family: Lott
+      given: John
+  citation-key: kleinerNotesPerelmansPapers2008
+  container-title: Geometry & Topology
+  container-title-short: Geom. Topol.
+  DOI: 10.2140/gt.2008.12.2587
+  ISSN: 1364-0380, 1465-3060
+  issue: '5'
+  issued:
+    - year: 2008
+      month: 11
+      day: 6
+  language: en
+  page: 2587–2855
+  source: DOI.org (Crossref)
+  title: Notes on Perelman’s papers
+  type: article-journal
+  URL: http://www.msp.org/gt/2008/12-5/p03.xhtml
+  volume: '12'
