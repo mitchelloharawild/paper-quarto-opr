@@ -198,7 +198,9 @@ The extension follows post-publication peer review: the paper is public first, a
 reviews are added to its record afterwards. This is already familiar in
 fields where preprints are common. A well-known example is Perelman's proof of
 the Poincaré conjecture, which was posted to arXiv and never submitted to a
-journal. Other mathematicians checked it in public, and that record was
+journal [<!-- TODO cite DOI 10.48550/arXiv.math/0211159 -->; <!-- TODO cite DOI 10.48550/arXiv.math/0303109 -->; <!-- TODO cite DOI 10.48550/arXiv.math/0307245 -->].
+Other mathematicians checked it in public
+[<!-- TODO cite DOI 10.2140/gt.2008.12.2587 -->], and that record was
 accepted when the proof was awarded the Millennium Prize in 2010.
 
 Without an editor, there is no decision for reviewers to advise on. So rather
@@ -405,9 +407,15 @@ We would like reviewers to probe these in particular.
 # Acknowledgements {.unnumbered}
 
 This extension began with the author's experience as technical editor of the
-R Journal. In this role the author was responsible for migrating the journal
-from LaTeX papers to reproducible R Markdown submissions that are published
-as accessible HTML.
+R Journal, a role funded by the R Foundation. The role included migrating the
+journal from LaTeX papers to reproducible R Markdown submissions that are
+published as accessible HTML.
+
+The extension was developed at the 2026
+[NUMBAT Hackathon](https://github.com/numbats/numbathackathon), run by the
+[NUMBAT research group](https://numbat.space/) at Monash University. The author thanks its organisers
+and participants, and especially Floyd Everest and Bohan Zhang, who
+co-developed the extension.
 
 # References {.unnumbered}
 
