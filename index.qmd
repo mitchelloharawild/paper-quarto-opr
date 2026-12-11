@@ -136,12 +136,10 @@ reviewed the current and previous versions of the paper and how they assessed
 them, without averaging the assessments or issuing a verdict.
 
 The rest of this demo paper first places the design within open peer review
-and sets out its principles (@sec-opr). It then describes how reviews are
-written, stored and shown on the page (@sec-how), and why reviewers assess a
-paper on descriptive scales instead of giving it a score (@sec-scales).
-Reviewer identity, conduct and moderation are covered next (@sec-identity).
-The demo paper closes with the problems the extension does not yet solve
-(@sec-limits).
+and sets out its principles (@sec-opr). It then describes how authors,
+reviewers and readers use the extension (@sec-system), and explains the
+technical design that supports it (@sec-design). The demo paper closes with
+the problems the extension does not yet solve (@sec-limits).
 
 # Open peer review {#sec-opr}
 
@@ -171,7 +169,7 @@ relates to each.
 
 : Ross-Hellauer's seven traits of open peer review, and how quarto-opr relates to each. {#tbl-traits}
 
-## Principles {#sec-principles}
+## Design principles {#sec-principles}
 
 The design follows the six guiding principles of the UNESCO Recommendation on
 Open Science [<!-- TODO cite DOI 10.54677/MNMH8546 -->]. The list below says
@@ -228,10 +226,6 @@ the preprint is free and easy to find. The journal's reviews rarely reach
 these readers. We think review is most useful when it accompanies the version
 that people actually read.
 
-Papers maintained as living documents continue to be refined and improved
-after they are published. Version control records each of these changes, so
-every version of the paper can be reviewed in turn.
-
 Public scrutiny after publication can establish trust in a result without
 any journal. A well-known example is Perelman's proof of the Poincaré
 conjecture. The proof was posted to arXiv as three preprints and was never
@@ -248,32 +242,24 @@ reviews into a single verdict. The banner shows each reviewer's
 recommendation and assessment separately rather than averaging them, because
 reviewers of the same paper often disagree
 [@bornmannReliabilityGeneralizationStudyJournal2010]. Readers can then weigh
-the reviews for themselves (@sec-how).
+the reviews for themselves (@sec-banner).
 
-# How it works {#sec-how}
+# Using the extension {#sec-system}
 
-The extension has three parts (@fig-architecture). A Lua filter, run by Quarto
-when the paper is rendered, writes the configuration into the page, adds the
-banner, and gives every referenceable block (paragraph, list, table, figure,
-equation, code block or callout) a stable identifier derived from its text.
-A script in the reader's browser draws the banner and the review sidebar, and
-talks to the GitHub API with the reader's own token. A small stateless
-service does what a static site cannot: it completes sign-in, serves the
-public review index that the banner reads, and posts pseudonymous reviews.
+The extension serves three groups of people. Authors add review to their
+paper and moderate the reviews it receives. Reviewers write their reviews on
+the paper's own page while they read it. Readers see a summary of the reviews
+in a banner at the top of the paper and can read each review in full beside
+the text. The subsections below follow a paper through each of these steps.
 
-```{mermaid}
-%%| label: fig-architecture
-%%| fig-cap: "The parts of quarto-opr. Only sign-in, the review index and pseudonymous posting go through the service; everything else runs in the reader's browser against GitHub."
-flowchart LR
-  A["Quarto render<br/>(opr.lua filter)"] -->|"HTML with banner,<br/>config and block ids"| B["Paper page<br/>(review.js)"]
-  B -->|"sign in"| S["OPR service<br/>(stateless)"]
-  S -->|"token scoped<br/>to one repo"| B
-  B -->|"post or update review"| G[("GitHub Discussions<br/>in the paper's repo")]
-  S -->|"review index"| B
-  G --> S
+## Setting up review {#sec-setup}
+
+Authors add the extension to their Quarto project with one command and turn
+it on with a few lines of YAML:
+
+```sh
+quarto add mitchelloharawild/quarto-opr
 ```
-
-Adding review to a paper takes one command and a few lines of YAML:
 
 ```{.yaml filename="_quarto.yml"}
 filters:
@@ -285,76 +271,45 @@ opr:
   conduct: https://…/CODE_OF_CONDUCT.md
 ```
 
-The repository must be public, have Discussions enabled, have the Open Peer
-Review GitHub App installed, and list the site's address in
-`.github/peer-review.json`. That file is the only server-side configuration,
-and it lives in the authors' own repository.
+Only `repo` is required. It names the repository that will hold the paper's
+reviews, which is usually the repository that already holds its source. The
+`scales` key chooses the questions that reviewers answer (@sec-scales), and
+`conduct` links the code of conduct that reviewers confirm before posting
+(@sec-identity). Setting `open: false` stops new reviews while keeping the
+earlier ones on the banner.
 
-## One review per person, tied to a version
+The repository must be public and have Discussions enabled. Authors also
+install the Open Peer Review GitHub App on it and list their site's address in
+`.github/peer-review.json`, which allows readers of that site to sign in. The
+same file decides whether pseudonymous reviews are allowed (@sec-identity).
 
-Each reviewer gets one GitHub Discussion per paper. Revising a review updates
-that discussion in place and adds a comment recording the change, so the
-history is never lost. When a review is submitted, the paper's version,
-commit and render date are recorded with it. Drafts are kept in the reader's
-browser until they submit, so a review can be written over several sittings.
+## Writing a review {#sec-writing}
 
-Let $R$ be the set of visible reviews of a paper, and $v(r)$ the version
-review $r$ was written against. For a page showing version $v^\ast$, the
-banner's state is
+A reviewer starts by pressing **Review** in the banner and signing in with
+GitHub. The page then switches to review mode, with the review form in a
+sidebar beside the text. A review has five parts:
 
-$$
-\text{state}(v^\ast) =
-\begin{cases}
-\text{closed} & \text{if reviews are closed,} \\
-\text{reviewed} & \text{if } \exists\, r \in R : v(r) = v^\ast, \\
-\text{stale} & \text{if } R \neq \varnothing \text{ and } \forall\, r \in R : v(r) \neq v^\ast, \\
-\text{unreviewed} & \text{if } R = \varnothing.
-\end{cases}
-$$ {#eq-state}
+- a summary of the reviewer's overall view of the paper;
+- comments on individual passages;
+- a term on each assessment scale the reviewer chooses to answer
+  (@sec-scales);
+- a recommendation to the authors;
+- a statement of competing interests.
 
-Versions are compared without a leading `v`, so `v1.0` and `1.0` match. This
-paper is version 1.0. When we publish version 1.1, every review written
-today will move to the "reviews apply to v1.0" state, shown in grey, until
-someone reviews the new text.
+Clicking any passage of the paper in review mode opens a comment card for it
+in the sidebar. Tables, figures, equations and code blocks take comments as
+well as paragraphs and headings. Once the review is submitted, a pin marks
+each passage it comments on, and its comments are shown beside the passages
+they refer to. This replaces the "page 7, line 23" convention of journal
+reviewing with a link to the text itself.
 
-## The banner
+Each reviewer has one review per paper, which they can revise at any time.
+A revision updates the review in place and records what changed, so the
+review's history is never lost. Drafts are kept in the reader's browser until
+they submit, so a review can be written over several sittings. The paper's
+authors cannot review their own paper.
 
-The banner is the extension's whole public face, and @tbl-states lists what it
-can say. Below the state, it names the reviewers and whether they reviewed
-this version, then shows each assessment scale with a dot for every
-reviewer's answer. Reviewers of an earlier version appear desaturated.
-**Details** lists each reviewer's version, competing interests and
-recommendation.
-
-| State | When it is shown |
-|---|---|
-| Not yet peer reviewed | No reviews, other than hidden ones. |
-| Peer reviewed · v1.0 | At least one review of this version. |
-| Reviews apply to v0.9 | Reviews exist, but none of this version. |
-| No open reviews yet | No reviews, but a journal has published a version of the paper. |
-| Not taking new reviews | The authors set `open: false`. Earlier reviews are still shown. |
-
-: The banner's states. Amber always means the current version has not been reviewed. {#tbl-states}
-
-## Passage comments
-
-In review mode, clicking any paragraph, heading, table, figure, equation or
-code block in the paper opens a comment card for it in the sidebar. Comments
-are stored with the review and shown, once submitted, beside the passage they
-refer to: a pin marks every commented block, and the sidebar's **By passage**
-view follows the section you are reading. This replaces the "page 7, line 23"
-convention of journal reviewing with a link to the text itself.
-
-::: {.callout-note}
-## Block identifiers survive small edits elsewhere
-
-Each block's identifier is a hash of its own text, so editing one paragraph
-does not move the comments attached to any other. A comment on a paragraph
-that is later rewritten is still kept with its quoted text, so readers can
-see what the reviewer was responding to.
-:::
-
-# Assessment without a score {#sec-scales}
+## Assessing without a score {#sec-scales}
 
 Reviewers assess the paper on a few independent scales. Each scale asks
 one question, answered with one of a few defined terms, best first, or "Not
@@ -388,7 +343,47 @@ Reviewers also give a recommendation to the authors (accept, minor revision,
 major revision or reject). It is shown under **Details** as advice, not as
 the paper's status.
 
-# Identity, conduct and moderation {#sec-identity}
+## Reviewing a living document {#sec-versions}
+
+Papers maintained as living documents continue to be refined and improved
+after they are published. Version control records each of these changes, so
+every version of the paper can be reviewed in turn. Each review records the
+version of the paper it assesses, along with the commit and render date of
+the page that the reviewer read. When the paper changes, its reviews stay
+attached to the version they assessed, and the banner reports them as reviews
+of an earlier version (@sec-banner).
+
+This demo paper is version 1.0. When we publish version 1.1, every review
+written today will move to the "reviews apply to v1.0" state, shown in grey,
+until someone reviews the new text. Reviewers who revise their review after
+that point will be assessing version 1.1.
+
+A paper can also be published by a journal while its living version continues
+to change. Authors give the DOI of the journal article and the version of the
+paper that the journal accepted. The banner then shows the journal beside the
+open reviews and says whether the paper has changed since it was accepted.
+
+## Reading the reviews {#sec-banner}
+
+The banner at the top of the paper summarises its reviews for readers, and
+@tbl-states lists the states it can report. Below the state, it names the
+reviewers and whether they reviewed this version, then shows each assessment
+scale with a dot for every reviewer's answer. Reviewers of an earlier version
+appear desaturated. **Details** lists each reviewer's version, competing
+interests and recommendation, and each review can be opened in full from the
+banner.
+
+| State | When it is shown |
+|---|---|
+| Not yet peer reviewed | No reviews, other than hidden ones. |
+| Peer reviewed · v1.0 | At least one review of this version. |
+| Reviews apply to v0.9 | Reviews exist, but none of this version. |
+| No open reviews yet | No reviews, but a journal has published a version of the paper. |
+| Not taking new reviews | The authors set `open: false`. Earlier reviews are still shown. |
+
+: The banner's states. Amber always means the current version has not been reviewed. {#tbl-states}
+
+## Signing and moderating reviews {#sec-identity}
 
 Reviews are signed by default. A signed review carries the reviewer's
 reputation, which is the strongest signal a reader has. But signing deters
@@ -407,6 +402,125 @@ link one. Authors can hide a review that breaks it by labelling its
 discussion and posting the reason. The banner then reports, for example, "1
 review hidden by the authors: code of conduct", and readers can still open
 it. Disagreeing with a review is not a reason to hide it.
+
+# Technical design {#sec-design}
+
+The extension is designed so that a paper with review remains a static web
+page. It needs no database and no server run by the authors. Reviews are
+stored as GitHub Discussions in the paper's own repository, where they can be
+read and answered without the extension. The extension has three parts
+(@fig-architecture). A Lua filter prepares the page when the paper is
+rendered. A script in the reader's browser then draws the banner and the
+review form, and posts reviews to GitHub with the reader's own token. A small
+stateless service does the few things that a static page cannot do alone.
+
+```{mermaid}
+%%| label: fig-architecture
+%%| fig-cap: "The parts of quarto-opr. Only sign-in, the review index and pseudonymous posting go through the service; everything else runs in the reader's browser against GitHub."
+flowchart LR
+  A["Quarto render<br/>(opr.lua filter)"] -->|"HTML with banner,<br/>config and block ids"| B["Paper page<br/>(review.js)"]
+  B -->|"sign in"| S["OPR service<br/>(stateless)"]
+  S -->|"token scoped<br/>to one repo"| B
+  B -->|"post or update review"| G[("GitHub Discussions<br/>in the paper's repo")]
+  S -->|"review index"| B
+  G --> S
+```
+
+## The render filter {#sec-filter}
+
+The filter runs each time the paper is rendered and writes everything the
+browser script needs into the page. It reads the `opr` configuration and
+checks each assessment scale, leaving out any scale that breaks the rules
+with a warning. It takes the paper's version from the document's metadata
+and the current commit from git. It also looks up the repository's numeric
+id from the GitHub API, which sign-in later uses to limit the reader's token
+to that repository. For a paper with a published version, the filter looks
+up the DOI on Crossref, so the banner shows the journal's name and year from
+the DOI's record rather than as typed by the authors. All of this is written
+into the page as JSON.
+
+The filter also writes a neutral banner into the page. It makes no claim
+about the reviews until the browser script has loaded them, and its links
+still work without JavaScript.
+
+Every referenceable block (paragraph, list, table, figure, equation, code
+block or callout) is given an identifier derived from its text. The
+identifier is the start of a SHA-1 hash of the block's content, so editing
+one paragraph does not change the identifiers of the others, and the
+comments attached to them stay in place. Each block also gets a label such
+as "The render filter · para 3" that identifies it in the review's text on
+GitHub. Tables and figures that already have a cross-reference label keep it
+as their identifier. A comment on a paragraph that is later rewritten keeps
+the text it quoted, so readers can still see what the reviewer was
+responding to.
+
+## The browser script {#sec-script}
+
+The browser script reads the page's configuration and requests the paper's
+review index from the service. It sets the banner's state (@tbl-states) from
+the reviews and the versions they assessed. Let $R$ be the set of visible
+reviews of a paper, and $v(r)$ the version review $r$ was written against.
+For a page showing version $v^\ast$, the banner's state is
+
+$$
+\text{state}(v^\ast) =
+\begin{cases}
+\text{closed} & \text{if reviews are closed,} \\
+\text{reviewed} & \text{if } \exists\, r \in R : v(r) = v^\ast, \\
+\text{stale} & \text{if } R \neq \varnothing \text{ and } \forall\, r \in R : v(r) \neq v^\ast, \\
+\text{unreviewed} & \text{if } R = \varnothing.
+\end{cases}
+$$ {#eq-state}
+
+Versions are compared without a leading `v`, so `v1.0` and `1.0` match.
+
+Signing in uses GitHub's OAuth flow with PKCE, which the service completes
+(@sec-service). The resulting token can reach only the paper's repository and
+expires after eight hours. It is kept in the reader's browser together with
+any draft review, and the service keeps no copy of it.
+
+The script posts a signed review through the GitHub GraphQL API, as a
+discussion under the reviewer's own account. The discussion's body begins
+with a hidden block of JSON that records the paper's version and commit
+together with the reviewer's terms and recommendation. A readable table of
+the same details follows, and then the summary and the passage comments.
+Each passage comment carries its block's identifier and a quote of the
+block's text. Revising a review edits the discussion and adds a comment that
+records the change.
+
+## The review service {#sec-service}
+
+The service acts for the Open Peer Review GitHub App, which needs permission
+only to read and write discussions in the repositories it is installed on. It
+handles the three tasks that a static page cannot do alone.
+
+Sign-in needs a client secret, which cannot be kept in a public web page.
+After the reader authorises the app, GitHub returns them to the service. The
+service checks the page's address against the origins listed in the
+repository's `.github/peer-review.json` and then exchanges the code for a
+token limited to that one repository. A signed ticket ties the code to the
+repository and origin that were checked, so the exchange cannot be used for
+any other repository.
+
+The review index lets readers see the reviews without signing in or using up
+GitHub's rate limits. The service builds it from the repository's discussions
+and caches it for five minutes. It keeps one review per account, the most
+recently edited, and leaves out reviews by the paper's authors. Hidden
+reviews are listed separately with the reason the authors gave.
+
+Pseudonymous reviews are posted by the app rather than by the reviewer, so
+GitHub does not show who wrote them. The service derives a reviewer id from
+the repository and the reviewer's account with a keyed hash (HMAC-SHA256).
+The id is the same for one account in one repository and differs between
+repositories. This is how each account keeps one review per paper while its
+pseudonymous reviews cannot be linked across projects. The service also
+applies the repository's policy, such as the minimum account age set by the
+authors.
+
+The service stores nothing. Its only configuration for each paper is
+`.github/peer-review.json`, which lives in the authors' own repository. The
+service is open source, and authors can run their own instead of the shared
+one.
 
 # Limitations {#sec-limits}
 
