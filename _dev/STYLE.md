@@ -61,9 +61,13 @@ plainly, with both sides.
 - *Reproducible* means the same data and code give the same results. It does
   not mean that reviews are linked to versions (that is *versioning*), and it
   is not a synonym of *replicable*.
-- Interface labels (**Protect my identity**, **Details**, **Review**) are in
-  bold and used only when telling the reader what to press. In prose, use the
+- Interface labels are quoted as they appear on screen ("Protect my
+  identity", the form's "Preview" tab), like other text the page displays
+  ("edited since"). Never bold or italicise them: italics are for concepts.
+  When describing what a feature does rather than naming its control, use the
   concept (*pseudonymous review*).
+- Figure captions describe what the figure shows, including what in it
+  responds, and do not instruct the reader ("press", "click"). No bold.
 
 ## Mechanics
 
