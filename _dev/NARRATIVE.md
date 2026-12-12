@@ -20,7 +20,7 @@ point to it with a cross-reference.
 | 3 | @sec-opr | Why openness helps, the traits table, Xie's goals and UNESCO's principles, each with its mechanism, post-publication review and F1000Research |
 | 4 | @sec-system | How readers, reviewers and authors use the extension |
 | 5 | @sec-design | How it is built: rendering, storage, the service, the browser script, anchoring |
-| 6 | @sec-discussion | Contribution (@sec-contribution), Limitations (@sec-limits) and Future work (@sec-future), each in short paragraphs |
+| 6 | @sec-discussion | Opening paragraphs on the contribution, then Incentives (@sec-incentives), Limitations (@sec-limits) and Future work (@sec-future), each in short paragraphs |
 
 Rules that follow:
 
@@ -84,19 +84,32 @@ and what this paper contributes.
 
 ## §6 sec-discussion
 
-- Three subsections of short paragraphs, no lists, so that the contribution,
-  its limitations and the planned work can be told apart.
-- @sec-contribution: what the design achieves against Xie's goals, how it
+- Opening paragraphs (no heading) on the contribution, then three subsections
+  of short paragraphs, no lists, so that general commentary, limitations and
+  planned work can be told apart.
+- Opening paragraphs: what the design achieves against Xie's goals, how it
   differs from preprint review platforms (reviews follow versions), and that
-  this paper is a first test. No claims about uptake.
-- @sec-limits: problems and open questions only, without their fixes:
-  moderation and deletion; thresholds for the banner's states; the GitHub
-  account; reviewer expertise; participation and credit; the hosted service;
-  formats and use outside Quarto; reproducing results.
-- @sec-future: the planned work, in the same order: an external record with
-  DOIs; responses to reviews and configurable thresholds; ORCID and
-  persistent pseudonyms; invitations and discovery; federation; a web
-  component; running code in the browser.
+  this paper is a first test. No claims about uptake; reproducibility caveat
+  lives in @sec-limits.
+- @sec-incentives: commentary on open review in general, not the tool:
+  incentives (duty and reciprocity, the lost editor's invitation, PubMed
+  Commons), credit (ORCID and Web of Science records for closed review;
+  open review offers readable, citable reviews) versus pseudonymity, and how
+  community platforms restore the invitation. Notes the extension adds to the
+  spread of reviews, then motivates a federated listing owned by no platform.
+- @sec-limits: problems and open questions only, each idea in one place:
+  deletion (moderation itself is in @sec-moderation); thresholds (the only
+  place thresholds are discussed); dependence on GitHub accounts and the
+  shared service (details in @sec-service); reviewer expertise; HTML only and
+  use outside Quarto; reproducing results. Lack of invitation and credit is
+  not repeated here, it lives in @sec-incentives.
+- @sec-future: a two-sentence opening naming federation as the main
+  direction. One federation paragraph (feeds, shared index, COAR Notify or
+  DocMaps to Sciety, trace of deleted reviews); expertise (ORCID, plus
+  persistent pseudonyms once the index exists, cross-ref @sec-incentives);
+  authors' part (invitations and point-by-point responses); a web component;
+  running code in the browser. Each paragraph states its purpose; motivation
+  already given in @sec-incentives is cross-referenced, not restated.
 - No promises about future versions of this paper.
 
 ## Overall arc
