@@ -39,7 +39,10 @@ abstract: |
   we ask you to test the features it describes by reviewing it.
 format:
   html:
-    theme: [brand, src/theme.scss]
+    theme:
+      light: [brand, src/theme.scss]
+      dark: [brand, src/theme.scss, src/theme-dark.scss]
+    respect-user-color-scheme: true
     format-links: false
     other-links:
       - text: PDF version

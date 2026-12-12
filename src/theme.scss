@@ -1,31 +1,23 @@
 /*-- scss:defaults --*/
 // Fonts and colours come from _brand.yml; this adds the academic layout.
+// The web page is set in the sans, which reads better on screen; the PDF
+// keeps the brand's serif body. Quarto writes brand font names unquoted, and
+// a name ending in a digit ("Source Sans 3") is then invalid CSS, so they are
+// named again here, quoted. Used by both the light and the dark theme;
+// theme-dark.scss sets the colours below for dark mode.
 $sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
-// Quarto writes brand font names unquoted, and a name ending in a digit
-// ("Source Serif 4") is then invalid CSS, so name them again here, quoted.
-$font-family-base: "Source Serif 4", Charter, Georgia, serif;
-$font-family-sans-serif: $font-family-base;
+$font-family-base: $sans;
+$font-family-sans-serif: $sans;
 $headings-font-family: $sans;
 $font-family-monospace: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
 $toc-font-family: $sans;
-$tint: #f4f6f8;
-$rule: #d5dbe1;
-$muted: #5b6672;
-$accent: #1f4e79;
-$eyebrow: #0f766e;
+$tint: #f4f6f8 !default;
+$rule: #d5dbe1 !default;
+$muted: #5b6672 !default;
+$accent: #1f4e79 !default;
+$eyebrow: #0f766e !default;
 
 /*-- scss:rules --*/
-
-// Text set in the serif; the reading furniture around it in the sans.
-#TOC, .sidebar, #quarto-margin-sidebar, .quarto-title-meta-heading,
-.quarto-title-meta-contents, figcaption, .figure-caption, table,
-.callout-title-container, .quarto-appendix-heading, .quarto-appendix-contents,
-.abstract .block-title, .keywords,
-// the review interface (quarto-opr) and its mock-ups, but not the passages
-// it wraps for commenting (.rv-block)
-[class^="rv-"]:not(.rv-block), [class^="opr-"] {
-  font-family: $sans;
-}
 
 // Title block: a left-aligned title, the byline as quiet metadata, and the
 // abstract set apart as in the PDF.
@@ -106,7 +98,7 @@ main h2, main .h2 { border-bottom: 0; padding-bottom: 0; }
 main a:not(.btn):not([class*="rv-"]) {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: rgba($accent, 0.35);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   &:hover { text-decoration-color: currentColor; }
 }
 
