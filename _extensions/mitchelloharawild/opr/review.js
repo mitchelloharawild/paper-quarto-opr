@@ -42,6 +42,10 @@
     and: "and",
     andOthers: "{n} other||{n} others",
     writeFirstReview: "Write the first review",
+    // The write button once this reader's own review is known.
+    editYourReview: "Edit your review",
+    // Beside the reader's own row under Who reviewed.
+    youMark: "you",
     // Under the actions while no one has reviewed: only Submit needs GitHub.
     writeHint: "No account needed to start; sign in with GitHub when you submit.",
     // Opens the list of reviewers; with none, only the review model.
@@ -65,6 +69,18 @@
     draftingTitle: "You’re drafting a review",
     draftingBody: "It’s saved in this browser. Sign in with GitHub when you submit.",
     doneForNow: "Done for now",
+    continueSignIn: "Already reviewed? Sign in to continue it",
+    // Signed in, with a posted review on this paper.
+    editingTitle: "Editing your review",
+    editingPosted: "Posted {date}",
+    editingVersion: "of v{version}",
+    editingVersionEarlier: "of v{version}, an earlier version",
+    // Signed in with a draft that isn't the posted review: which to keep.
+    conflictTitle: "You already reviewed this paper on {date}",
+    conflictTitleNoDate: "You already reviewed this paper",
+    conflictBody: "This draft was started before you signed in. Submitting it would replace your posted review.",
+    conflictKeep: "Continue posted review",
+    conflictReplace: "Replace it with this draft",
     readReviews: "Read reviews",
     reviewThanks: "Thanks for reviewing, {login}",
     reviewHow: "Click any paragraph to add a comment card in the sidebar. Your review is posted as a GitHub Discussion in {repo}.",
@@ -112,6 +128,7 @@
     statusDraft: "Draft",
     statusDraftSignedOut: "Draft (sign in to submit)",
     statusSearching: "Looking for your earlier review…",
+    statusConflict: "Choose which review to keep",
     statusSubmitted: "Submitted as #{n}",
     statusUnsaved: "Unsaved changes to #{n}",
     statusSignedOut: "Not signed in",
@@ -198,6 +215,7 @@
     errProtBlocked: "The authors have blocked pseudonymous reviews from your account on this paper.",
     errProtNamed: "You already have a review of this paper under your GitHub account. Each account gets one review: edit that one instead.",
     errProtUnavailable: "The review service does not offer pseudonymous reviews.",
+    errConflict: "Choose in the banner whether to continue your posted review or replace it with this draft.",
     errOwnPaper: "You can write to {repo}, so you count as one of this paper's authors. Authors can't review their own paper.",
     editedByOther: "Edited by someone other than the reviewer",
     hiddenBanner: "{n} review hidden by the authors: {reason}||{n} reviews hidden by the authors: {reason}",
@@ -477,7 +495,7 @@
     document.querySelectorAll("a.rv-review-toggle").forEach(function (a) {
       var label = a.querySelector(".rv-toggle-text") || a;
       if (!a.dataset.label) a.dataset.label = label.textContent;
-      label.textContent = writing ? S.exitReview : a.dataset.label;
+      label.textContent = writing ? S.exitReview : myDiscussion() ? S.editYourReview : a.dataset.label;
       a.setAttribute("aria-pressed", writing ? "true" : "false");
     });
     // Read keeps its label; open, it shows pressed.
@@ -507,13 +525,63 @@
           el("div", { class: "rv-banner-cta-text" }, [
             el("strong", {}, [S.draftingTitle]),
             el("span", {}, how),
-            el("span", { class: "rv-banner-signed" }, [S.draftingBody]),
+            el("span", { class: "rv-banner-signed" }, [
+              S.draftingBody,
+              canSignIn() ? " " : null,
+              canSignIn() ? el("button", { type: "button", class: "rv-banner-signout", onclick: signIn }, [S.continueSignIn]) : null,
+            ]),
           ]),
           exit(S.doneForNow),
         ]));
         return;
       }
+      if (conflict) {
+        var when = conflict.disc.updated ? formatDate(conflict.disc.updated) : "";
+        b.appendChild(el("div", { class: "rv-banner-cta rv-banner-reviewing rv-banner-conflict" }, [
+          avatar("rv-banner-me", 40),
+          el("div", { class: "rv-banner-cta-text" }, [
+            el("strong", {}, [when ? fill(S.conflictTitle, { date: when }) : S.conflictTitleNoDate]),
+            el("span", {}, [S.conflictBody]),
+          ]),
+          el("div", { class: "rv-banner-cta-actions" }, [
+            el("button", { type: "button", class: "rv-banner-button", onclick: function () { resolveConflict(true); } }, [S.conflictKeep]),
+            el("button", { type: "button", class: "rv-banner-button rv-banner-button-quiet", onclick: function () { resolveConflict(false); } }, [S.conflictReplace]),
+          ]),
+        ]));
+        return;
+      }
       var login = "@" + a.login;
+      if (searching && !myDiscussion()) {
+        b.appendChild(el("div", { class: "rv-banner-cta rv-banner-reviewing" }, [
+          avatar("rv-banner-me", 40),
+          el("div", { class: "rv-banner-cta-text" }, [
+            el("strong", {}, [S.statusSearching]),
+            el("span", { class: "rv-banner-signed" }, [fill(S.reviewingAs, { login: login })]),
+          ]),
+          el("span", { class: "rv-banner-spin", "aria-hidden": "true" }),
+        ]));
+        return;
+      }
+      var mine = myDiscussion();
+      if (mine) {
+        var bits = [];
+        if (mine.updated && formatDate(mine.updated)) bits.push(fill(S.editingPosted, { date: formatDate(mine.updated) }));
+        var mv = normVersion(mine.version);
+        if (mv) bits.push(fill(paperVersion() && mv !== paperVersion() ? S.editingVersionEarlier : S.editingVersion, { version: mv }));
+        var line = [bits.length ? bits.join(" · ") + " · " : ""];
+        if (mine.url) line.push(el("a", { href: mine.url }, [S.viewOnGitHub]), " · ");
+        line.push(el("button", { type: "button", class: "rv-banner-signout", onclick: signOut }, [S.signOut]));
+        b.appendChild(el("div", { class: "rv-banner-cta rv-banner-reviewing" }, [
+          avatar("rv-banner-me", 40),
+          el("div", { class: "rv-banner-cta-text" }, [
+            el("strong", {}, [S.editingTitle]),
+            el("span", {}, how),
+            el("span", { class: "rv-banner-signed" }, line),
+          ]),
+          exit(S.exitReview),
+        ]));
+        return;
+      }
       b.appendChild(el("div", { class: "rv-banner-cta rv-banner-reviewing" }, [
         avatar("rv-banner-me", 40),
         el("div", { class: "rv-banner-cta-text" }, [
@@ -646,6 +714,10 @@
         reviewPolicy = j.policy || null;
         updateProtectOption();
         setReviewsData(j.reviewers || [], Number(j.count) || 0, j.hidden || []);
+        // With a saved sign-in, find their own review now, not only in write
+        // mode, so the banner can offer to edit it. After the index, which says
+        // whether pseudonymous reviews are allowed.
+        if (signedIn() && canWrite()) findExisting();
       })
       .catch(function (e) {
         reviewsLoading = false;
@@ -670,8 +742,9 @@
       assessment: values ? assessmentOf(values.assess) : null,
       coi: values ? !!values.coi : false,
       coiText: values ? values.coiText : "",
-      version: paper().version || "",
-      updated: new Date().toISOString(),
+      // A review found on GitHub keeps the version and date it was posted with.
+      version: disc.version !== undefined ? disc.version : paper().version || "",
+      updated: disc.updated || new Date().toISOString(),
       replies: 0,
       body: values ? discussionBody(values) : "",
     });
@@ -936,6 +1009,15 @@
   }
 
   // Details: who each reviewer is, the version they reviewed, their interests.
+  // The signed-in reader's own review: by login, or by code for a pseudonymous one.
+  function isMine(r) {
+    var login = myLogin();
+    if (!login) return false;
+    if (!r.protected) return String(r.login || "").toLowerCase() === login.toLowerCase();
+    var d = myDiscussion();
+    return !!(d && d.protected && d.code && d.code === r.code);
+  }
+
   function detailsBox(st, id) {
     var rows = st.list.map(function (r) {
       var old = !isCurrent(r);
@@ -949,7 +1031,10 @@
       return el("li", { class: "rv-banner-person" + (old ? " rv-earlier" : "") }, [
         face(r, 28),
         el("div", { class: "rv-banner-person-text" }, [
-          r.url ? el("a", { class: "rv-banner-person-name", href: r.url }, [name]) : el("span", { class: "rv-banner-person-name" }, [name]),
+          el("span", { class: "rv-banner-person-head" }, [
+            r.url ? el("a", { class: "rv-banner-person-name", href: r.url }, [name]) : el("span", { class: "rv-banner-person-name" }, [name]),
+            isMine(r) ? el("span", { class: "rv-banner-you" }, [S.youMark]) : null,
+          ]),
           el("span", { class: "rv-banner-person-meta" }, [bits.join(" · ")]),
           r.recommendation
             ? el("span", { class: "rv-banner-person-rec" }, [S.recommendation + ": " + (S["rec_" + r.recommendation] || r.recommendation)])
@@ -1049,9 +1134,8 @@
           el("span", { class: "rv-banner-count" }, [String(st.count)]),
         ])), actions.firstChild);
       }
-      // One primary action: Read when there are reviews, otherwise Write.
+      // Read, when there are reviews, is the one filled button; Write stays outlined.
       var write = actions.querySelector("a.rv-review-toggle");
-      if (write) write.classList.toggle("rv-banner-button-secondary", !!st.count);
       var history = actions.querySelector(".rv-banner-history");
       (history ? history.parentNode : actions).insertBefore(dyn(el("button", {
         type: "button",
@@ -1228,12 +1312,14 @@
   function signOut() {
     save(authKey(), null);
     reviewLocked = false;
+    conflict = null;
     setMode("hidden");
   }
 
   function lostAuth() {
     save(authKey(), null);
     reviewLocked = false;
+    conflict = null;
     authLost = true;
     updateBanner();
     if (isSidebarOpen()) renderPanel();
@@ -1548,6 +1634,9 @@
   var submitting = false;
   var searching = false;
   var searchedFor = null;
+  // A posted review found while the draft was another one: { disc, posted }
+  // until the reader chooses which to keep.
+  var conflict = null;
   var ownPaper = false;   // the signed-in reader can write to the repository
   var ownCheckedFor = null;
 
@@ -3045,6 +3134,8 @@
     var s;
     if (!isAuthed) {
       s = valuesEmpty(v) && !commentCount ? S.statusSignedOut : S.statusDraftSignedOut;
+    } else if (conflict) {
+      s = S.statusConflict;
     } else if (searching && !disc) {
       s = S.statusSearching;
     } else if (disc) {
@@ -3809,6 +3900,7 @@
     searchedFor = login;
     searching = true;
     updateStatus();
+    updateBanner();
     var want = category().toLowerCase();
     function quiet(e) {
       if (e && e.signin) throw e;
@@ -3841,13 +3933,15 @@
           else if (Date.parse(p.updated || 0) > Date.parse(n.updatedAt || 0)) n = null;
           if (n) p = null;
         }
-        if (p) adopt({ id: p.id, number: p.number, url: p.url, body: p.body, author: { login: login } }, p.code);
+        if (p) adopt({ id: p.id, number: p.number, url: p.url, body: p.body, updatedAt: p.updated, author: { login: login } }, p.code);
         else if (n) adopt(n);
         updateStatus();
+        updateBanner();
       })
       .catch(function (e) {
         searching = false;
         updateStatus();
+        updateBanner();
         if (e && e.signin) return lostAuth();
       });
   }
@@ -3898,10 +3992,21 @@
       text: parsed.text,
       comments: parsed.comments || [],
     };
-    var disc = { id: n.id, number: n.number, url: n.url, login: n.author.login };
+    var disc = { id: n.id, number: n.number, url: n.url, login: n.author.login,
+      updated: n.updatedAt || "", version: meta.version || "" };
     if (prot) { disc.protected = true; disc.code = code; }
     var d = readDraft();
     var mine = myDiscussion(d);
+    // A draft tied to no review of theirs, unlike the posted one: never merge
+    // it silently, or Submit would overwrite the posted review. Ask instead.
+    if (!mine && !valuesEmpty(d) && !sameValues(d, posted)) {
+      conflict = { disc: disc, posted: posted };
+      reviewLocked = false;
+      addMyReview(disc, posted);
+      if (form && !submitting) applyLockState();
+      updateBanner();
+      return;
+    }
     var local = mine && mine.id !== n.id ? { comments: [] } : d;
     var values = valuesEmpty(local) ? posted : local;
     values.protected = prot;
@@ -3909,6 +4014,21 @@
     reviewLocked = sameValues(values, posted);
     addMyReview(disc, posted);
     if (form && !submitting) fillForm(readDraft());
+  }
+
+  // The reader's answer to a conflict: the posted review, or this draft in its place.
+  function resolveConflict(keepPosted) {
+    if (!conflict) return;
+    var c = conflict;
+    conflict = null;
+    if (form) flushDraft();
+    var values = keepPosted ? c.posted : readDraft();
+    values.protected = !!c.disc.protected;
+    writeDraft(values, { discussion: c.disc, posted: c.posted });
+    if (form) fillForm(readDraft());
+    else reviewLocked = !!keepPosted;
+    updateBanner();
+    updateStatus();
   }
 
   // ---- Submit -----------------------------------------------------------------
@@ -3927,6 +4047,11 @@
     if (!validate(values)) return;
     var a = getAuth();
     if (!a) return lostAuth();
+    if (conflict) {
+      form.error.textContent = S.errConflict;
+      form.error.hidden = false;
+      return;
+    }
     if (ownPaper) {
       form.error.textContent = fill(S.errOwnPaper, { repo: repoName() }) + " " + S.kept;
       form.error.hidden = false;
@@ -3950,7 +4075,8 @@
           text: values.text,
           comments: nonEmptyComments(values),
         };
-        var mine = { id: posted.id, number: posted.number, url: posted.url, login: login };
+        var mine = { id: posted.id, number: posted.number, url: posted.url, login: login,
+          updated: new Date().toISOString(), version: paper().version ? String(paper().version) : "" };
         if (prot) { mine.protected = true; mine.code = posted.code || (disc && disc.code) || ""; }
         var meta = { discussion: mine, posted: cleanedValues };
         writeDraft(cleanedValues, meta);
@@ -3961,6 +4087,7 @@
         applyLockState();
         updateStatus();
         addMyReview(mine, cleanedValues);
+        updateBanner();
         celebrateSubmitted(posted);
       })
       .catch(function (e) {

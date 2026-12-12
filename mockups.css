@@ -39,13 +39,18 @@
 }
 .opr-mock-more[aria-expanded="true"]::after { margin-top: 0.2em; transform: rotate(-135deg); }
 .opr-mock-more:focus-visible { outline: 2px solid var(--rv-accent); outline-offset: 2px; border-radius: 3px; }
-/* Read is the primary door when there are reviews; Write the outlined second */
+/* Read takes the state pill's tint; Write is a neutral outline with a blue pen */
+.opr-mock { --rv-read-bg: var(--rv-status-grey-bg); --rv-read-fg: var(--rv-status-grey-fg); }
+.opr-mock[data-state="reviewed"] { --rv-read-bg: var(--rv-status-teal-bg); --rv-read-fg: var(--rv-status-teal-fg); }
+.opr-mock[data-state="revisions"] { --rv-read-bg: var(--rv-status-sky-bg); --rv-read-fg: var(--rv-status-sky-fg); }
+.opr-mock[data-state="stale"] { --rv-read-bg: var(--rv-status-amber-bg); --rv-read-fg: var(--rv-status-amber-fg); }
 .opr-mock-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
   min-height: 40px; box-sizing: border-box; padding: 0 1rem; border-radius: 8px; white-space: nowrap;
-  font-weight: 600; background: var(--rv-accent); color: var(--rv-accent-fg); border: 1px solid var(--rv-accent);
+  font-weight: 600; background: var(--rv-read-bg); color: var(--rv-read-fg); border: 1px solid transparent;
 }
-.opr-mock-btn.opr-mock-secondary { background: var(--rv-banner-cta-bg); color: var(--rv-accent); }
+.opr-mock-btn.opr-mock-secondary { background: var(--rv-banner-cta-bg); color: var(--rv-banner-text); border-color: var(--rv-gh-quiet-border); }
+.opr-mock-btn.opr-mock-secondary svg { color: var(--rv-accent); }
 @media (max-width: 575.98px) { .opr-mock .opr-mock-btn { flex: 1 1 auto; } }
 .opr-mock .rv-banner-history { cursor: default; }
 .opr-mock .rv-journal-face svg { width: 16px; height: 16px; }

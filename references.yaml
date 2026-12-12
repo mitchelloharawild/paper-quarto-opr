@@ -226,8 +226,7 @@ references:
       month: 12
       day: 11
   author:
-    - family: Team
-      given: Editorial
+    - literal: Distill Editorial Team
   citation-key: teamDistillHiatus2021
   container-title: Distill
   DOI: 10.23915/distill.00031
@@ -237,7 +236,6 @@ references:
     - year: 2021
       month: 7
       day: 2
-  page: 10.23915/distill.00031
   source: DOI.org (Crossref)
   title: Distill Hiatus
   type: article-journal
