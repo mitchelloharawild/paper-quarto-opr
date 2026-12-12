@@ -391,7 +391,7 @@ to specific text, while the assessment judges the whole paper and is what the
 banner summarises. The form also asks for a few statements about the
 reviewer, which tell readers how to weigh the review.
 
-### Comments on passages
+### Comments on passages {#sec-comments}
 
 A comment is tied to the passage it discusses, so readers and authors can
 move between the comment and the text. This replaces the "page 7, line 23"
@@ -640,23 +640,26 @@ the authors cannot delete them.
 
 # Technical design {#sec-design}
 
-The extension is designed so that a paper with review remains a static web
-page. A static page is a set of files that a web host serves exactly as they
-are, whether from GitHub Pages, Quarto Pub or a university's web server. No
-code runs on a server when someone visits, so the page is cheap to host and
-can be archived like a PDF. A paper with review therefore needs no database
-and no server run by its authors. Reviews are stored as GitHub Discussions in
-the paper's own repository, and a small review service does only what a
-static page cannot do alone.
+This section describes how the features of @sec-system are built. The
+extension is designed so that a paper with review remains a static web page,
+which keeps the paper decentralised and sustainable (@sec-principles). A
+static page is a set of files that a web host serves exactly as they are,
+whether from GitHub Pages, Quarto Pub or a university's web server. No code
+runs on a server when someone visits, so the page is cheap to host and can be
+archived like a PDF. A paper with review therefore needs no database and no
+server run by its authors. Reviews are stored as GitHub Discussions in the
+paper's own repository. Anyone can read a static page's files, so it cannot
+hold the secrets that some requests to GitHub need. A small review service
+makes only those requests.
 
 The work is split between three parts (@fig-architecture). The Lua filter
 prepares the page when the paper is rendered. The browser script shows the
-reviews and the review form. The review service makes the requests to GitHub
-that a static page cannot. Each part needs more access than the one before.
-Rendering needs no credentials and reading the reviews needs no account. Only
-writing a review asks readers to sign in. The rest of this section follows a paper from rendering to
-storing, serving and showing its reviews, then explains how comments stay on
-their passages.
+reviews and the review form. The review service holds the secrets. Each part
+needs more access than the one before. Rendering needs no credentials and
+reading the reviews needs no account. Only writing a review asks readers to
+sign in. The rest of this section follows a paper from rendering to storing,
+serving and showing its reviews, then explains how comments stay on their
+passages.
 
 ::: {#fig-architecture}
 
@@ -675,30 +678,37 @@ and to post pseudonymous reviews.
 ## Rendering the paper {#sec-authoring}
 
 We built the extension for Quarto because open review suits papers whose
-source and analysis are already public and reproducible. A Quarto paper is
-rendered from plain-text source kept under version control. Its code
-reproduces the results on every render, and each version has a commit that a
-review can refer to. An extension can change the document while it renders,
-so review is added without changing how authors write.
+source and analysis are already public and reproducible (@sec-principles). A
+Quarto paper is rendered from plain-text source kept under version control.
+Its code reproduces the results on every render, and each version has a commit
+that a review can refer to (@sec-versions). An extension can change the
+document while it renders, so review is added without changing how authors
+write.
 
 Anything that can be known when the paper is rendered is looked up then, so
 that readers' browsers do not repeat the work on every visit. The Lua filter
-reads the `opr` configuration, warning about and leaving out any scale that
-breaks the rules. It takes the paper's version from the document's metadata
-and the current commit from git. It looks up the repository's numeric id,
-which sign-in later uses to limit the reader's token to that repository. For
-a paper with a published version, it looks up the DOI on Crossref, so the
-banner shows the journal's name and year from the DOI's record rather than
-as typed by the authors. All of this is written into the page as JSON.
+reads the `opr` configuration that authors wrote when setting up review
+(@sec-setup), warning about and leaving out any scale that breaks the rules.
+It takes the paper's version from the document's metadata and the current
+commit from git. It looks up the repository's numeric id, which sign-in later
+uses to limit the reader's token to that repository. For a paper with a
+published version, it looks up the DOI on Crossref, so the banner in
+@fig-journal shows the journal's name and year from the DOI's record rather
+than as typed by the authors. All of this is written into the page as JSON.
+The filter also gives every passage an identifier that comments can attach to
+(@sec-anchoring).
 
 The filter also writes a neutral banner that makes no claim about the reviews
-until the browser script has loaded them. Its links work without JavaScript,
-so the page still reads correctly when the script or the service fails.
+until the browser script has loaded them (@sec-browser). Its links work
+without JavaScript, so the page still reads correctly when the script or the
+service fails.
 
 ## Storage and sign-in on GitHub {#sec-storage}
 
-Each review is one discussion in the paper's repository. A discussion has
-threaded replies and is filed in a category of its own, so the reviews stay
+Each review is one discussion in the paper's repository, so the reviews are
+kept with the paper rather than on a central platform (@sec-principles). A
+discussion has threaded replies in which authors, reviewers and readers can
+respond. It is filed in a category of its own, so the reviews stay
 apart from the issues in which authors track their work. This design follows
 the [giscus](https://giscus.app) comment system, which adds comments to
 static pages by signing readers in with GitHub and storing their comments as
@@ -706,10 +716,11 @@ discussions.
 
 The body of each discussion begins with a hidden block of JSON that records
 the paper's version and commit together with the reviewer's terms and request
-to the authors. A readable
+to the authors (@sec-scales). A readable
 table of the same details follows, and then the summary and the passage
 comments. Each passage comment carries the identifier of its passage and a
-quote of the passage's text. The block of JSON also records the version of
+quote of the passage's text, which together let it find its passage in later
+versions (@sec-anchoring). The block of JSON also records the version of
 its own format, so tools can tell older reviews from newer ones. Revising a
 review edits the discussion and adds a comment that records the change, so
 the discussion keeps the review's history. Keeping these details in JSON means
@@ -721,8 +732,8 @@ The discussions are read and written through the Open Peer Review GitHub App,
 which authors install on the paper's repository. The app asks only to read
 and write discussions, so it cannot change the paper's source. Writing a
 review needs the reader's own access, which they grant by signing in to the
-app with GitHub. Sign-in needs a client secret, which cannot be kept in a
-public web page, so the review service completes it (@sec-service). The
+app with GitHub. Sign-in needs the app's client secret, which a static page
+cannot hold, so the review service completes it (@sec-service). The
 service signs in only pages whose address is listed in the paper's policy
 file (@sec-setup), so no other site can collect a reader's token. The token
 reaches only the paper's repository and expires after eight hours. It is
@@ -730,14 +741,14 @@ kept in the reader's browser, and the service keeps no copy of it.
 
 A signed review is posted from the reader's browser with their token, as a
 discussion under their own account, and never passes through the service. A
-pseudonymous review must be posted by an account other than its reviewer's,
-so the service posts it as the app. In place of the account, the review
-records a reviewer id, which is a keyed hash of the repository and the
-reviewer's account. The id is the same for one account in one repository
+pseudonymous review (@sec-identity) must be posted by an account other than
+its reviewer's, so the service posts it as the app. In place of the account,
+the review records a reviewer id, which is a keyed hash of the repository and
+the reviewer's account. The id is the same for one account in one repository
 and differs between repositories, so one reviewer's pseudonymous reviews
-cannot be linked across papers. The id also lets the service refuse blocked
-reviewers and accounts younger than the paper's policy allows, without
-keeping a record of who wrote what.
+cannot be linked across papers. The id also lets the service refuse reviewers
+whom the authors have blocked (@sec-moderation) and accounts younger than the
+paper's policy allows, without keeping a record of who wrote what.
 
 Each account may have one review of a paper, whether it is signed or
 pseudonymous. A reviewer who returns revises their review instead of adding
@@ -751,12 +762,12 @@ most recently edited review from each account.
 
 ## The review service {#sec-service}
 
-The review service is a small program that runs on a web server, published as
-a container image. It does three things a static page cannot: it reads the
-reviews for readers without an account, completes sign-in and posts
-pseudonymous reviews. It stores nothing, so any instance
-can serve any paper. Papers use a shared instance by default, and authors or
-journals can run their own instead, as the
+The review service exists because the paper is a static page. It makes the
+three kinds of request that need a secret: it reads the reviews for readers
+without an account, completes sign-in and posts pseudonymous reviews. It is a
+small program published as a container image, and it stores nothing, so any
+instance can serve any paper. Papers use a shared instance by default, and
+authors or journals can run their own instead, as the
 [service's documentation](https://github.com/mitchelloharawild/quarto-opr/blob/main/server/README.md)
 explains.
 
@@ -768,33 +779,34 @@ keeps one review per account (@sec-storage) and leaves out reviews by the
 paper's authors, meaning anyone who can write to its repository. Hidden
 reviews are listed separately with the reason the authors gave
 (@sec-moderation). The index also marks a review that someone other than its
-reviewer last edited, so an edit by the authors is visible.
+reviewer last edited, so an edit by the authors is visible. The browser
+script draws the banner and the sidebar from this index (@sec-browser).
 
-Whoever runs a service holds three secrets: the app's private key, the
-client secret used in sign-in, and the key that derives reviewer ids. With
-the last key they can compute the id of any account and compare it with a
-review. This is why a pseudonymous review is pseudonymous rather than
-anonymous (@sec-identity). The service sees a reader's token only to sign
-them in and to post a pseudonymous review.
+Whoever runs a service therefore holds three secrets: the app's private key
+for reading and posting reviews, the client secret for sign-in, and the key
+that derives reviewer ids. With the last key they can compute the id of any
+account and compare it with a review. This is why a pseudonymous review is
+pseudonymous rather than anonymous (@sec-identity). The service sees a
+reader's token only to sign them in and to post a pseudonymous review.
 
 ## Showing reviews in the browser {#sec-browser}
 
-The browser script brings together what the filter wrote into the page and
-what the service reads from GitHub. When the page loads, it fetches the
-review index, draws the banner and the review sidebar, and attaches each
-passage comment to its passage (@sec-anchoring). Drafts are kept only in the
-browser's own storage, so an unposted review never leaves the reader's
-computer.
+The browser script builds everything readers see of the review (@sec-system).
+It brings together what the filter wrote into the page and what the service
+reads from GitHub. When the page loads, it fetches the review index, draws the
+banner and the review sidebar, and attaches each passage comment to its
+passage (@sec-anchoring). Drafts are kept only in the browser's own storage,
+so an unposted review never leaves the reader's computer.
 
 The banner should claim no more than the reviews support, so the browser
 script computes its state (@fig-states) from the index rather than taking it
-from the authors. Let $R$ be the set of visible reviews of a paper, $v(r)$
-the version review $r$ was written against, and $a(r)$ what it asks of the
-authors. The requests that call for revision are
-$C = \{\text{changes requested}, \text{fundamental concerns}\}$. For a page
-showing version $v^\ast$, let $R^\ast = \{r \in R : v(r) = v^\ast\}$ be the
-reviews of that version, and let $v_J$ be the version that a journal
-accepted, if any. The banner's state is
+from the authors. Let $R$ be the set of reviews of a paper that the authors
+have not hidden (@sec-moderation), $v(r)$ the version review $r$ was written
+against, and $a(r)$ what it asks of the authors. The requests that call for
+revision are $C = \{\text{changes requested}, \text{fundamental concerns}\}$.
+For a page showing version $v^\ast$, let
+$R^\ast = \{r \in R : v(r) = v^\ast\}$ be the reviews of that version, and
+let $v_J$ be the version that a journal accepted, if any. The banner's state is
 
 $$
 \text{state}(v^\ast) =
@@ -808,36 +820,45 @@ $$
 $$ {#eq-state}
 
 The cases are checked in order, and each matches a state in @fig-states.
+Because a review counts only for the version it assessed, a revised paper
+with earlier reviews is stale until its new version is reviewed
+(@sec-versions).
 Closing a paper to new reviews does not change its state, only its write
 button. Below the state, the banner counts the requests in $R^\ast$, most
 serious first.
 
 ## Keeping comments on their passages {#sec-anchoring}
 
-Each passage comment must stay attached to its passage as the paper is
-revised. The filter sees the structure of the document, so it gives every
+The browser script's last task on loading a page is to place each passage
+comment (@sec-comments) beside its passage. A living document is revised
+often (@sec-versions), so a comment must find its passage in versions it was
+not written for. Two parts share this work. When the paper is rendered, the
+filter gives every
 referenceable block (paragraph, heading, list, table, figure, equation, code
 block or callout) an identifier derived from its text. The identifier is the
 start of a hash of the block's content, so editing one paragraph does not
 change the identifiers of the others. Tables and figures that already have a
 cross-reference label keep it as their identifier. Each block also gets a
 label such as "Rendering the paper · para 2" that names it in the review's
-text on GitHub.
+readable text on GitHub (@sec-storage).
 
 Any edit to a block gives it a new identifier, so a comment on an earlier
-version cannot find an edited passage by its identifier. The browser script
-instead compares the words of the comment's quote with the words of each block
-in the current version. A block that shares at least 60% of its words with
-the quote takes the comment, which is marked "edited since". Otherwise the
-comment is marked "not in this version", and its quote still shows readers
-what the reviewer was responding to. Whole-block hashes are simple, and they
-work because the filter controls the structure of the page. Their cost is
-that a heavily rewritten passage loses its comments even when its meaning has
-not changed. The [W3C Web Annotation](https://www.w3.org/TR/annotation-model/)
-model instead anchors a comment to the exact text it quotes together with the
-text around it, which the [Hypothesis](https://web.hypothes.is/) annotation
-tool finds again by approximate matching. That approach suits pages whose
-authors do not take part, but it needs more work in the browser.
+version cannot find an edited passage by its identifier. For such a comment,
+the browser script uses the quote stored with it instead. It compares the
+words of the comment's quote with the words of each block in the current
+version. A block that shares at least 60% of its words with the quote takes
+the comment, which is marked "edited since". Otherwise the comment is marked
+"not in this version", and its quote still shows readers what the reviewer
+was responding to.
+
+Whole-block hashes are simple, and they work because the filter controls the
+structure of the page. Their cost is that a heavily rewritten passage loses
+its comments even when its meaning has not changed. The [W3C Web
+Annotation](https://www.w3.org/TR/annotation-model/) model instead anchors a
+comment to the exact text it quotes together with the text around it, which
+the [Hypothesis](https://web.hypothes.is/) annotation tool finds again by
+approximate matching. That approach suits pages whose authors do not take
+part, but it needs more work in the browser.
 
 # Discussion {#sec-discussion}
 
