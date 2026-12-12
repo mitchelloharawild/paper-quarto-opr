@@ -1,0 +1,58 @@
+/* The citation formats under the formatted reference (cite-formats.lua/.js).
+   Quiet by default: one line of small buttons, in the appendix's own colours. */
+
+.cite-formats { margin: -0.25em 0 1em; font-size: 0.8125em; }
+.cite-formats[hidden], .cite-formats-panel[hidden] { display: none; }
+
+.cite-formats-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em; }
+.cite-formats-label { margin-right: 0.35em; color: var(--bs-secondary-color); }
+
+.cite-formats-toggle {
+  display: inline-flex; align-items: center; gap: 0.3em;
+  padding: 0 0.6em; border: 1px solid var(--bs-border-color); border-radius: 999px;
+  background: transparent; color: var(--bs-body-color); font: inherit; line-height: 1.6; cursor: pointer;
+}
+.cite-formats-toggle::after {
+  content: ""; width: 0.35em; height: 0.35em; margin: -0.2em 0 0 0.1em; opacity: 0.6;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+}
+.cite-formats-toggle:hover { border-color: var(--bs-secondary-color); }
+.cite-formats-toggle[aria-expanded="true"] {
+  border-color: var(--bs-link-color); color: var(--bs-link-color);
+  background: rgba(var(--bs-link-color-rgb, 13, 110, 253), 0.06);
+}
+.cite-formats-toggle[aria-expanded="true"]::after { margin-top: 0.2em; transform: rotate(-135deg); opacity: 1; }
+
+.cite-formats-panel { margin-top: 0.5em; border: 1px solid var(--bs-border-color); overflow: hidden; }
+.cite-formats-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1em;
+  padding: 0.25em 0.35em 0.25em 0.75em; border-bottom: 1px solid var(--bs-border-color);
+  background: var(--bs-tertiary-bg);
+}
+.cite-formats-file {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--bs-font-monospace); font-size: 0.85em; color: var(--bs-secondary-color);
+  text-decoration: none;
+}
+.cite-formats-file::before { content: "\2193\00a0"; }
+.cite-formats-file:hover { color: var(--bs-link-color); text-decoration: underline; }
+
+.cite-formats-copy {
+  flex: none; min-width: 5.5em; padding: 0.15em 0.75em; border: 1px solid var(--bs-border-color);
+  border-radius: 4px; background: var(--bs-body-bg); color: var(--bs-body-color);
+  font: inherit; font-size: 0.9em; line-height: 1.5; cursor: pointer;
+}
+.cite-formats-copy:hover { border-color: var(--bs-link-color); color: var(--bs-link-color); }
+.cite-formats-copy.is-copied { border-color: var(--bs-success); color: var(--bs-success); }
+
+#quarto-appendix .cite-formats-text {
+  margin: 0; padding: 0.75em; max-height: 30em; overflow: auto; border: 0; border-radius: 0;
+  background: transparent; font-size: 0.8em; line-height: 1.5; white-space: pre; tab-size: 2;
+}
+.cite-formats-text code { color: inherit; background: none; padding: 0; font-size: inherit; white-space: inherit; }
+
+.cite-formats-toggle:focus-visible, .cite-formats-copy:focus-visible,
+.cite-formats-file:focus-visible, .cite-formats-text:focus-visible {
+  outline: 2px solid var(--bs-link-color); outline-offset: 2px;
+}
+.cite-formats-text:focus-visible { outline-offset: -2px; }
