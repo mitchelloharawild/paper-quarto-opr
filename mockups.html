@@ -31,6 +31,113 @@
       means.hidden = !m;
     });
   });
+  /* The sidebar figure's All reviews and By passage tabs, and the passage a
+     card is about, highlighted while the pointer is over the card. */
+  document.querySelectorAll(".opr-mock-panel [role=tablist]").forEach(function (list) {
+    var tabs = list.querySelectorAll("[role=tab]");
+    function show(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        var pane = document.getElementById(t.getAttribute("aria-controls"));
+        if (pane) pane.hidden = !on;
+      });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { show(t); });
+      t.addEventListener("keydown", function (ev) {
+        if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+        ev.preventDefault();
+        var other = t === tabs[0] ? tabs[1] : tabs[0];
+        show(other);
+        other.focus();
+      });
+    });
+  });
+  /* The sidebar figure's row of reviewers: one reviewer's review, comments and
+     passages, or everyone's. Counts that change are stored per reviewer. */
+  document.querySelectorAll(".opr-mock-sidebar").forEach(function (fig) {
+    var pills = fig.querySelectorAll("[data-opr-filter]");
+    function filter(key) {
+      pills.forEach(function (p) { p.setAttribute("aria-pressed", p.getAttribute("data-opr-filter") === key ? "true" : "false"); });
+      fig.querySelectorAll(".opr-mock-panel [data-opr-who]").forEach(function (n) {
+        n.hidden = !!key && n.getAttribute("data-opr-who") !== key;
+      });
+      fig.querySelectorAll(".rv-thread-card").forEach(function (c) {
+        c.hidden = !c.querySelector(".rv-thread-item:not([hidden])");
+      });
+      fig.querySelectorAll("[data-opr-t]").forEach(function (n) {
+        var text = JSON.parse(n.getAttribute("data-opr-t"))[key] || "";
+        n.textContent = text;
+        n.hidden = !text;
+      });
+      fig.querySelectorAll(".opr-mock-ref").forEach(function (r) {
+        var off = !!key && r.getAttribute("data-opr-who").split(" ").indexOf(key) === -1;
+        r.classList.toggle("opr-mock-ref-off", off);
+        if (off) r.classList.remove("opr-mock-ref-active");
+        var n = fig.querySelectorAll('.rv-thread-card[data-opr-block="' + r.getAttribute("data-opr-block") +
+          '"] .rv-thread-item:not([hidden])').length;
+        if (off) { r.removeAttribute("tabindex"); r.removeAttribute("title"); return; }
+        r.tabIndex = 0;
+        r.title = "View " + n + " review comment" + (n === 1 ? "" : "s") + " on \u201c" + r.getAttribute("data-opr-label") + "\u201d";
+      });
+    }
+    fig.oprFilter = filter;
+    filter("");
+    pills.forEach(function (p) {
+      p.addEventListener("click", function () {
+        var key = p.getAttribute("data-opr-filter");
+        filter(key && p.getAttribute("aria-pressed") === "true" ? "" : key);
+      });
+    });
+  });
+  document.querySelectorAll(".opr-mock-sidebar").forEach(function (fig) {
+    var refs = fig.querySelectorAll(".opr-mock-ref");
+    var cards = fig.querySelectorAll(".opr-mock-panel [data-opr-block]");
+    function active(block) {
+      refs.forEach(function (r) {
+        r.classList.toggle("opr-mock-ref-active", r.getAttribute("data-opr-block") === block && !r.classList.contains("opr-mock-ref-off"));
+      });
+    }
+    /* A commented passage opens its comments, as focusPassageThread does in
+       review.js: By passage, everyone's comments if the filter hides them,
+       and the card scrolled into the sidebar and flashed. */
+    var body = fig.querySelector(".opr-mock-panel .rv-panel-body");
+    function openPassage(r) {
+      if (r.classList.contains("opr-mock-ref-off")) return;
+      var block = r.getAttribute("data-opr-block");
+      var sel = '.rv-thread-card[data-opr-block="' + block + '"]';
+      var tab = fig.querySelector('[role=tab][aria-controls="opr-sb-pass"]');
+      if (tab && tab.getAttribute("aria-selected") !== "true") tab.click();
+      var card = fig.querySelector(sel);
+      if (card && card.hidden && fig.oprFilter) { fig.oprFilter(""); card = fig.querySelector(sel); }
+      if (!card) return;
+      var top = card.getBoundingClientRect().top - body.getBoundingClientRect().top;
+      var bottom = top + card.offsetHeight - body.clientHeight;
+      if (top < 0) body.scrollTop += top - 12;
+      else if (bottom > 0) body.scrollTop += Math.min(top - 12, bottom + 12);
+      card.classList.remove("rv-card-pulse");
+      void card.offsetWidth;
+      card.classList.add("rv-card-pulse");
+      setTimeout(function () { card.classList.remove("rv-card-pulse"); }, 950);
+    }
+    refs.forEach(function (r) {
+      r.addEventListener("click", function () { openPassage(r); });
+      r.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        ev.preventDefault();
+        openPassage(r);
+      });
+    });
+    cards.forEach(function (c) {
+      c.addEventListener("mouseenter", function () {
+        cards.forEach(function (o) { o.classList.remove("rv-card-hover"); });
+        c.classList.add("rv-card-hover");
+        active(c.getAttribute("data-opr-block"));
+      });
+    });
+  });
   function initials(img) {
     var s = document.createElement("span");
     s.className = img.className.replace("opr-avatar", "rv-face-initials");
