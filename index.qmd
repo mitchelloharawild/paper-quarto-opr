@@ -263,7 +263,8 @@ gives each group its own tools:
 
 All three groups meet on the paper's own page, because that is the version
 people actually read (@sec-ppr). Readers and reviewers work on it directly,
-and authors see their reviews there as their readers see them.
+and authors see their reviews there as their readers see them. This section
+follows each group in turn, and @sec-design describes how the page is built.
 
 ## Reading the reviews {#sec-banner}
 
@@ -307,11 +308,9 @@ fictional.
 :::
 
 The state is computed from the reviews and is never typed by the authors, so
-it cannot claim more than the reviews support. It depends on whether the
-version being read has open reviews and whether any of them ask for changes
-(@fig-states). Reviews of an earlier version and a journal's acceptance also
-count, as described for authors in @sec-versions. A version that nobody has
-reviewed says so in red, so that silence is never read as approval.
+it cannot claim more than the reviews support (@fig-states). A version that
+nobody has reviewed says so in red, so that silence is never read as
+approval.
 
 ::: {#fig-states}
 
@@ -360,14 +359,15 @@ it in the paper. A row of reviewers above the cards narrows the sidebar to one
 reviewer's review and comments.
 
 **By passage** answers the second. It groups every reviewer's comments by the
-passage they discuss, in the order of the paper. It shows the comments for the section being read
-and follows the reader as they scroll, with counts of the comments in earlier
-and later sections. A pin marks each passage that has comments, so readers
-can find them from the text itself. A passage that a review of an earlier
-version commented on may since have changed. Its comments are then placed at
-the closest match in the current text and marked "edited since", or marked
-"not in this version". Either way the comment keeps the text the reviewer
-quoted, so readers can see what they were responding to.
+passage they discuss, in the order of the paper. It shows the comments for the
+section being read and follows the reader as they scroll, with counts of the
+comments in earlier and later sections. A pin marks each passage that has
+comments, so readers can find them from the text itself. A passage that a
+review of an earlier version commented on may since have changed. Its comments
+are then placed at the closest match in the current text and marked "edited
+since", or marked "not in this version" (@sec-anchoring). Either way the
+comment keeps the text the reviewer quoted, so readers can see what they were
+responding to.
 
 Each review is a GitHub Discussion, so authors, reviewers and other readers
 can answer it in public and the exchange stays with the review. Its card gives
@@ -467,14 +467,13 @@ nothing that identifies the reviewer.
 Reviews are signed by default. A signed review carries the reviewer's
 reputation, which is the strongest signal a reader has. Signing also deters
 reviewers: in one five-journal pilot, only 8.1% of reviewers agreed to reveal
-their identity [@bravoEffectPublishingPeer2019]. Authors can therefore
-allow pseudonymous reviews, which reviewers post by choosing **Protect my
-identity** on the review form. The reviewer still signs in with
-GitHub, each account still gets one review per paper, and accounts must be
-old enough to make throwaway reviewers costly. Pseudonyms differ between
+their identity [@bravoEffectPublishingPeer2019]. Authors can therefore allow
+pseudonymous reviews, which reviewers post by choosing **Protect my identity**
+on the review form. The reviewer still signs in with GitHub, and accounts must
+be old enough to make throwaway reviewers costly. Pseudonyms differ between
 repositories, so reviews cannot be linked across projects. Such a review is
 pseudonymous rather than anonymous, because whoever runs the service could
-find out who wrote it.
+find out who wrote it (@sec-service).
 
 ### Submitting and revising
 
@@ -490,7 +489,8 @@ have not already, and then posts the review as a discussion in the paper's
 repository.
 
 Drafts are kept in the reviewer's browser until they submit, so a review can
-be written over several sittings. A posted review can be revised at any time.
+be written over several sittings. An unposted review never leaves the
+reviewer's computer. A posted review can be revised at any time.
 A revision updates the review in place and records what changed, so the
 review's history is never lost. A returning reviewer who signs in finds their
 posted review in the form, and the banner's write button reads **Edit your
@@ -578,7 +578,7 @@ must reach a real negative end, because a scale without one cannot record a
 weak result. Every review stores its term's label and rank, so changing the scales later
 never rewrites old reviews.
 
-### Reviewing a living document {#sec-versions}
+### Publishing new versions {#sec-versions}
 
 Most research papers become abandonware once they are published. They are
 rarely revised, even when errors are found or later work overtakes them, and
@@ -776,10 +776,10 @@ pseudonymous review (@sec-identity) must be posted by an account other than
 its reviewer's, so the service posts it as the app. In place of the account,
 the review records a reviewer id, which is a keyed hash of the repository and
 the reviewer's account. The id is the same for one account in one repository
-and differs between repositories, so one reviewer's pseudonymous reviews
-cannot be linked across papers. The id also lets the service refuse reviewers
-whom the authors have blocked (@sec-moderation) and accounts younger than the
-paper's policy allows, without keeping a record of who wrote what.
+and differs between repositories (@sec-identity). The id also lets the service
+refuse reviewers whom the authors have blocked (@sec-moderation) and accounts
+younger than the paper's policy allows, without keeping a record of who wrote
+what.
 
 Each account may have one review of a paper, whether it is signed or
 pseudonymous. A reviewer who returns revises their review instead of adding
@@ -814,18 +814,26 @@ The browser script builds everything readers see of the review (@sec-system).
 It brings together what the filter wrote into the page and what the service
 reads from GitHub. When the page loads, it fetches the review index, draws the
 banner and the review sidebar, and attaches each passage comment to its
-passage (@sec-anchoring). Drafts are kept only in the browser's own storage,
-so an unposted review never leaves the reader's computer.
+passage (@sec-anchoring).
 
-The banner should claim no more than the reviews support, so the browser
-script computes its state (@fig-states) from the index rather than taking it
-from the authors. Let $R$ be the set of reviews of a paper that the authors
-have not hidden (@sec-moderation), $v(r)$ the version review $r$ was written
-against, and $a(r)$ what it asks of the authors. The requests that call for
-revision are $C = \{\text{changes requested}, \text{fundamental concerns}\}$.
-For a page showing version $v^\ast$, let
-$R^\ast = \{r \in R : v(r) = v^\ast\}$ be the reviews of that version, and
-let $v_J$ be the version that a journal accepted, if any. The banner's state is
+When a reader signs in, the browser script looks for a review they have
+already posted, so that a returning reviewer revises it rather than starting
+again (@sec-writing). It searches the paper's repository for a signed review
+with the reader's own token. A pseudonymous review was posted by the app, so
+the script asks the service for it, and the service finds it by the reader's
+reviewer id. If the reader started a draft before signing in, the script
+keeps both the draft and the posted review until the reader chooses one in
+the banner.
+
+Reviews arrive after the page has been rendered, so the filter cannot know the
+banner's state. The browser script computes it (@fig-states) from the index
+each time the page loads. Let $R$ be the set of reviews of a paper that the
+authors have not hidden (@sec-moderation), $v(r)$ the version review $r$ was
+written against, and $a(r)$ what it asks of the authors. The requests that
+call for revision are $C = \{\text{changes requested}, \text{fundamental
+concerns}\}$. For a page showing version $v^\ast$, let $R^\ast = \{r \in R :
+v(r) = v^\ast\}$ be the reviews of that version, and let $v_J$ be the version
+that a journal accepted, if any. The banner's state is
 
 $$
 \text{state}(v^\ast) =
@@ -849,17 +857,15 @@ serious first.
 ## Keeping comments on their passages {#sec-anchoring}
 
 The browser script's last task on loading a page is to place each passage
-comment (@sec-comments) beside its passage. A living document is revised
-often (@sec-versions), so a comment must find its passage in versions it was
-not written for. Two parts share this work. When the paper is rendered, the
-filter gives every
-referenceable block (paragraph, heading, list, table, figure, equation, code
-block or callout) an identifier derived from its text. The identifier is the
-start of a hash of the block's content, so editing one paragraph does not
-change the identifiers of the others. Tables and figures that already have a
-cross-reference label keep it as their identifier. Each block also gets a
-label such as "Rendering the paper · para 2" that names it in the review's
-readable text on GitHub (@sec-storage).
+comment (@sec-comments) beside its passage. A living document is revised often
+(@sec-versions), so a comment must find its passage in versions it was not
+written for. Two parts share this work. When the paper is rendered, the filter
+gives every block that can take a comment an identifier derived from its text.
+The identifier is the start of a hash of the block's content, so editing one
+paragraph does not change the identifiers of the others. Tables and figures
+that already have a cross-reference label keep it as their identifier. Each
+block also gets a label such as "Rendering the paper · para 2" that names it
+in the review's readable text on GitHub (@sec-storage).
 
 Any edit to a block gives it a new identifier, so a comment on an earlier
 version cannot find an edited passage by its identifier. For such a comment,
