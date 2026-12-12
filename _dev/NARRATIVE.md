@@ -21,6 +21,7 @@ point to it with a cross-reference.
 | 4 | @sec-system | How readers, reviewers and authors use the extension |
 | 5 | @sec-design | How it is built: rendering, storage, the service, the browser script, anchoring |
 | 6 | @sec-discussion | Opening paragraphs on the contribution, then Incentives (@sec-incentives), Limitations (@sec-limits) and Future work (@sec-future), each in short paragraphs |
+| 7 | @sec-conclusion | Two paragraphs with conviction: contrasts free-form journal reports and accept or reject recommendations with comments on passages, shared scales and requests shown separately, then the value to readers, reviewers and authors; ends with an invitation to review this paper (@sec-try) |
 
 Rules that follow:
 
@@ -88,9 +89,9 @@ and what this paper contributes.
   of short paragraphs, no lists, so that general commentary, limitations and
   planned work can be told apart.
 - Opening paragraphs: what the design achieves against Xie's goals, how it
-  differs from preprint review platforms (reviews follow versions), and that
-  this paper is a first test. No claims about uptake; reproducibility caveat
-  lives in @sec-limits.
+  differs from preprint review platforms (reviews follow versions). No claims
+  about uptake; reproducibility
+  caveat lives in @sec-limits.
 - @sec-incentives: commentary on open review in general, not the tool:
   incentives (duty and reciprocity, the lost editor's invitation, PubMed
   Commons), credit (ORCID and Web of Science records for closed review;
@@ -112,7 +113,15 @@ and what this paper contributes.
   already given in @sec-incentives is cross-referenced, not restated.
 - No promises about future versions of this paper.
 
+## §7 sec-conclusion
+
+- Two paragraphs (the journal contrast, then the value to readers, reviewers
+  and authors), no summary of the contribution (the Discussion opening does
+  that). Celebrates reading and writing reviews on the page rather than
+  hedging about uptake, and ends with an invitation to review this paper,
+  closing the loop with @sec-try.
+
 ## Overall arc
 
 Problem (§2) → principles and positioning (§3) → use and mechanisms (§4--5) →
-evaluation against the principles and what remains (§6), wrapped in an invitation to review the paper itself.
+evaluation against the principles and what remains (§6) → invitation to review (§7), wrapped in an invitation to review the paper itself.

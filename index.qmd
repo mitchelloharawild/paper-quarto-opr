@@ -63,9 +63,7 @@ an issue on [quarto-opr](https://github.com/mitchelloharawild/quarto-opr/issues)
 
 We will periodically hide quick and informal reviews so that the banner
 stays useful to future readers, though they can still be read in the
-repository's discussions (@sec-moderation). Thoughtful reviews will stay on
-the banner as reviews of version 1.0 once we publish version 1.1, and you are
-welcome to review the new version too.
+repository's discussions (@sec-moderation).
 
 ::: {.callout-important}
 ## Reviews here are public
@@ -923,8 +921,6 @@ the version it assessed, and its comments follow their passages into later
 versions. The banner reports the reviews of the version being read without
 reducing them to a verdict. Authors can therefore keep revising a paper as a
 living document while readers see how far each version has been reviewed.
-Whether readers will review papers in this way is not yet known. This paper
-is a first test, and its banner shows how it has been reviewed so far.
 
 ## Incentives to review {#sec-incentives}
 
@@ -1060,6 +1056,25 @@ configure. Reviewers could then rerun an analysis, or change it to test how
 robust a result is, without leaving the page. Code that the paper hides could
 be shown as collapsed blocks beside the results it produces, so that
 reviewers can check each result against the code that made it.
+
+# Conclusion {#sec-conclusion}
+
+Reviewing for a journal usually means writing a free-form report that points
+to page and line numbers and ends by recommending that the paper be accepted
+or rejected. Only the editor and authors read the report, and the editor
+reduces the recommendations to a single decision. In this paper, reviewers
+instead attach each comment to the passage it applies to. In place of a
+recommendation, they assess the work on shared scales and say what they ask of
+the authors.
+
+Readers see each comment alongside the text and each reviewer's assessment
+separately, so they can judge the work with its reviews in view rather than
+trust a verdict reached in private. Reviews stay readable and citable as part
+of the published record, so reviewers write for every reader instead of a
+single editor. Authors gain a paper that can keep improving,
+because each new version is reviewed in the open while the reviews of earlier
+versions remain. Any reader can add to these reviews by following the steps in
+@sec-try.
 
 # Acknowledgements {.unnumbered}
 
