@@ -654,12 +654,12 @@ makes only those requests.
 
 The work is split between three parts (@fig-architecture). The Lua filter
 prepares the page when the paper is rendered. The browser script shows the
-reviews and the review form. The review service holds the secrets. Each part
-needs more access than the one before. Rendering needs no credentials and
-reading the reviews needs no account. Only writing a review asks readers to
-sign in. The rest of this section follows a paper from rendering to storing,
-serving and showing its reviews, then explains how comments stay on their
-passages.
+reviews and the review form. The review service makes the requests that need a
+secret. Each part needs more access than the one before. The filter needs no
+credentials, the browser script uses only the reader's own token, and only the
+service holds secrets. Readers sign in only to write a review. The rest of
+this section follows a paper from rendering to storing, serving and showing
+its reviews, then explains how comments stay on their passages.
 
 ::: {#fig-architecture}
 
@@ -695,8 +695,6 @@ uses to limit the reader's token to that repository. For a paper with a
 published version, it looks up the DOI on Crossref, so the banner in
 @fig-journal shows the journal's name and year from the DOI's record rather
 than as typed by the authors. All of this is written into the page as JSON.
-The filter also gives every passage an identifier that comments can attach to
-(@sec-anchoring).
 
 The filter also writes a neutral banner that makes no claim about the reviews
 until the browser script has loaded them (@sec-browser). Its links work
@@ -739,6 +737,27 @@ file (@sec-setup), so no other site can collect a reader's token. The token
 reaches only the paper's repository and expires after eight hours. It is
 kept in the reader's browser, and the service keeps no copy of it.
 
+## The review service {#sec-service}
+
+The review service exists because the paper is a static page. It makes the
+three kinds of request that need a secret: it reads the reviews for readers
+without an account, completes sign-in and posts pseudonymous reviews. It is a
+small program published as a container image, and it stores nothing, so any
+instance can serve any paper. Papers use a shared instance by default, and
+authors or journals can run their own instead, as the [service's
+documentation](https://github.com/mitchelloharawild/quarto-opr/blob/main/server/README.md)
+explains.
+
+The discussions can be read only through GitHub's GraphQL API, which refuses
+requests without a token, so the page cannot read them for a reader who has
+not signed in. The service reads them with the app's access and builds a
+review index that it caches in memory for five minutes. The index leaves out
+reviews by the paper's authors, meaning anyone who can write to its
+repository. Hidden reviews are listed separately with the reason the authors
+gave (@sec-moderation). The index also marks a review that someone other than
+its reviewer last edited, so an edit by the authors is visible. The browser
+script draws the banner and the sidebar from this index (@sec-browser).
+
 A signed review is posted from the reader's browser with their token, as a
 discussion under their own account, and never passes through the service. A
 pseudonymous review (@sec-identity) must be posted by an account other than
@@ -760,34 +779,14 @@ cannot be counted twice by switching modes. Signed reviews go straight to
 GitHub without passing the service, so the review index also counts only the
 most recently edited review from each account.
 
-## The review service {#sec-service}
-
-The review service exists because the paper is a static page. It makes the
-three kinds of request that need a secret: it reads the reviews for readers
-without an account, completes sign-in and posts pseudonymous reviews. It is a
-small program published as a container image, and it stores nothing, so any
-instance can serve any paper. Papers use a shared instance by default, and
-authors or journals can run their own instead, as the
-[service's documentation](https://github.com/mitchelloharawild/quarto-opr/blob/main/server/README.md)
-explains.
-
-The discussions can be read only through GitHub's GraphQL API, which
-refuses requests without a token, so the page cannot read them for a reader
-who has not signed in. The service reads them with the app's access and
-builds a review index that it caches in memory for five minutes. The index
-keeps one review per account (@sec-storage) and leaves out reviews by the
-paper's authors, meaning anyone who can write to its repository. Hidden
-reviews are listed separately with the reason the authors gave
-(@sec-moderation). The index also marks a review that someone other than its
-reviewer last edited, so an edit by the authors is visible. The browser
-script draws the banner and the sidebar from this index (@sec-browser).
-
-Whoever runs a service therefore holds three secrets: the app's private key
-for reading and posting reviews, the client secret for sign-in, and the key
-that derives reviewer ids. With the last key they can compute the id of any
-account and compare it with a review. This is why a pseudonymous review is
-pseudonymous rather than anonymous (@sec-identity). The service sees a
-reader's token only to sign them in and to post a pseudonymous review.
+Running a service means holding three secrets: the app's private key for
+reading and posting reviews, the client secret for sign-in, and the key that
+derives reviewer ids. With the last key, whoever runs the service can compute
+the id of any account and compare it with a review. This is why a
+pseudonymous review is pseudonymous rather than anonymous (@sec-identity).
+Authors or journals who run their own instance hold that key themselves
+instead of trusting the shared instance with it. The service sees a reader's
+token only to sign them in and to post a pseudonymous review.
 
 ## Showing reviews in the browser {#sec-browser}
 
@@ -844,21 +843,24 @@ readable text on GitHub (@sec-storage).
 
 Any edit to a block gives it a new identifier, so a comment on an earlier
 version cannot find an edited passage by its identifier. For such a comment,
-the browser script uses the quote stored with it instead. It compares the
-words of the comment's quote with the words of each block in the current
-version. A block that shares at least 60% of its words with the quote takes
-the comment, which is marked "edited since". Otherwise the comment is marked
+the browser script uses the quote stored with it instead. The block in the
+current version that shares most of the quote's words takes the comment, which
+is marked "edited since". When no block is a close match, the comment is marked
 "not in this version", and its quote still shows readers what the reviewer
 was responding to.
 
-Whole-block hashes are simple, and they work because the filter controls the
-structure of the page. Their cost is that a heavily rewritten passage loses
-its comments even when its meaning has not changed. The [W3C Web
-Annotation](https://www.w3.org/TR/annotation-model/) model instead anchors a
-comment to the exact text it quotes together with the text around it, which
-the [Hypothesis](https://web.hypothes.is/) annotation tool finds again by
-approximate matching. That approach suits pages whose authors do not take
-part, but it needs more work in the browser.
+Each comment is therefore anchored twice, by its block's identifier and by
+its quote. The [W3C Web
+Annotation](https://www.w3.org/TR/annotation-model/) model anchors a comment
+by its quote alone, recording the exact text together with the text around
+it, and the [Hypothesis](https://web.hypothes.is/) annotation tool finds that
+text again by approximate matching. Anchoring by quote alone suits pages whose
+authors do not take part, because nothing in such a page marks where a comment
+belongs. The filter can mark every block of a Quarto paper, so the extension
+finds most comments by an exact identifier and needs the quote only for
+passages that have been edited. The cost is that a comment refers to a whole
+block rather than a phrase within it, and a heavily rewritten passage loses
+its comments even when its meaning has not changed.
 
 # Discussion {#sec-discussion}
 
