@@ -1,5 +1,5 @@
 // quarto-opr: banner review count and three-mode side-by-side review UI:
-// - Hidden mode: clean paper with floating toggle & banner actions
+// - Hidden mode: clean paper with banner actions
 // - View reviews mode: all reviewers' reviews & per-passage comment threads side by side
 // - Write review mode: structured per-paragraph comment cards, summary, preview & GitHub submission
 (function () {
@@ -42,7 +42,11 @@
     and: "and",
     andOthers: "{n} other||{n} others",
     writeFirstReview: "Write the first review",
-    details: "Details",
+    // Under the actions while no one has reviewed: only Submit needs GitHub.
+    writeHint: "No account needed to start; sign in with GitHub when you submit.",
+    // Opens the list of reviewers; with none, only the review model.
+    details: "Who reviewed",
+    detailsNone: "About open review",
     scaleCount: "{n} {term}",
     scaleCountEarlier: "{n} on {version}",
     scaleDot: "{name}: {term}",
@@ -57,8 +61,11 @@
     disclosure: "Open identities · reviews are public · managed by the authors, with no independent editor",
     disclosureProtected: " · pseudonymous reviews allowed",
     exitReview: "Exit review",
-    readReviews: "Read the reviews",
-    hideReviews: "Hide reviews",
+    // Write mode, signed out: the draft is safe, and GitHub waits for Submit.
+    draftingTitle: "You’re drafting a review",
+    draftingBody: "It’s saved in this browser. Sign in with GitHub when you submit.",
+    doneForNow: "Done for now",
+    readReviews: "Read reviews",
     reviewThanks: "Thanks for reviewing, {login}",
     reviewHow: "Click any paragraph to add a comment card in the sidebar. Your review is posted as a GitHub Discussion in {repo}.",
     reviewGuide: "How to review",
@@ -69,9 +76,6 @@
     modeWrite: "Write",
     resize: "Resize the review sidebar",
     hideSidebar: "Hide review sidebar",
-    showSidebar: "Review",
-    showReviews: "Reviews",
-    showSidebarLabel: "Open review sidebar",
     viewTabAll: "All reviews",
     viewTabPassages: "By passage",
     viewFilterAll: "All",
@@ -276,7 +280,6 @@
 
   var ICON_GITHUB = '<svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
   var ICON_JOURNAL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/></svg>';
-  var ICON_SIDEBAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>';
   var ICON_HIDE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 17 5-5-5-5"/><path d="m6 17 5-5-5-5"/></svg>';
   var ICON_HIDE_DOWN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>';
   var ICON_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
@@ -284,6 +287,7 @@
   var ICON_DOC = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="m9 15 2 2 4-4"/></svg>';
   var ICON_EXTERNAL = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
   var ICON_SUBMITTED = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="rv-submitted-seal" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path class="rv-submitted-check" d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg>';
+  var ICON_EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   var ICON_EDIT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
 
   // A neutral silhouette for protected reviewers: no remote image.
@@ -386,7 +390,6 @@
 
   // ---- Mode State ("hidden" | "view" | "write") -------------------------------
   var mode = "hidden";
-  var lastOpenMode = null;
 
   function canWrite() { return config && config.open !== false; }
   function isWrite() { return mode === "write"; }
@@ -426,7 +429,6 @@
     if (nextMode === "write" && !canWrite()) nextMode = "view";
     if (nextMode !== "hidden" && nextMode !== "view" && nextMode !== "write") nextMode = "hidden";
     if (mode === "write" && nextMode !== "write") flushDraft();
-    if (nextMode === "view" || nextMode === "write") lastOpenMode = nextMode;
 
     mode = nextMode;
     save("mode", mode === "hidden" ? null : mode);
@@ -459,7 +461,6 @@
 
     updateToggleText();
     updateBanner();
-    updateEdgeToggle();
   }
 
   function toggleLinks() {
@@ -479,83 +480,40 @@
       label.textContent = writing ? S.exitReview : a.dataset.label;
       a.setAttribute("aria-pressed", writing ? "true" : "false");
     });
+    // Read keeps its label; open, it shows pressed.
     document.querySelectorAll("button.rv-banner-read").forEach(function (btn) {
-      var count = reviews ? reviews.count : 0;
-      btn.textContent = isView() ? S.hideReviews : S.readReviews + (count ? " (" + count + ")" : "");
       btn.setAttribute("aria-pressed", isView() ? "true" : "false");
     });
-  }
-
-  // ---- Floating Edge Toggle (Hidden Mode -> View or Write) --------------------
-  var edgeToggle = null;
-  var edgeToggleLabel = null;
-  var edgeToggleCount = null;
-
-  function defaultOpenMode() {
-    if (lastOpenMode === "write" && canWrite()) return "write";
-    if (lastOpenMode === "view") return "view";
-    if (reviews && reviews.count > 0) return "view";
-    return canWrite() ? "write" : "view";
-  }
-
-  function ensureEdgeToggle() {
-    if (edgeToggle) return;
-    edgeToggleLabel = el("span", { class: "rv-edge-toggle-text" }, [S.showSidebar]);
-    edgeToggleCount = el("span", { class: "rv-edge-toggle-count", hidden: "" });
-    edgeToggle = el("button", {
-      type: "button",
-      class: "rv-edge-toggle",
-      "aria-label": S.showSidebarLabel,
-      "aria-expanded": "false",
-      onclick: function () { setMode(defaultOpenMode(), true); },
-    }, [icon(ICON_SIDEBAR), edgeToggleLabel, edgeToggleCount]);
-    document.body.appendChild(edgeToggle);
-    updateEdgeToggle();
-  }
-
-  function updateEdgeToggle() {
-    if (!edgeToggle) return;
-    var open = isSidebarOpen();
-    var reviewCount = reviews ? reviews.count : 0;
-    var hasAnything = canWrite() || reviewCount > 0 || !!(reviews && reviews.hidden.length);
-    edgeToggle.hidden = open || !hasAnything;
-    edgeToggle.setAttribute("aria-expanded", open ? "true" : "false");
-
-    var target = defaultOpenMode();
-    if (target === "view") {
-      setText(edgeToggleLabel, S.showReviews);
-      if (reviewCount > 0) {
-        setText(edgeToggleCount, String(reviewCount));
-        edgeToggleCount.hidden = false;
-      } else {
-        edgeToggleCount.hidden = true;
-      }
-    } else {
-      setText(edgeToggleLabel, S.showSidebar);
-      var d = form ? formValues() : readDraft();
-      var draftCount = nonEmptyComments(d).length;
-      if (draftCount > 0) {
-        setText(edgeToggleCount, String(draftCount));
-        edgeToggleCount.hidden = false;
-      } else {
-        edgeToggleCount.hidden = true;
-      }
-    }
   }
 
   // ---- Banner -----------------------------------------------------------------
   function updateBanner() {
     var a = getAuth();
-    var reviewing = isWrite() && !!a;
+    var reviewing = isWrite();
     document.querySelectorAll(".rv-banner").forEach(function (b) {
       var old = b.querySelector(".rv-banner-reviewing");
       if (old) old.parentNode.removeChild(old);
       var actions = b.querySelector(".rv-banner-actions");
       if (actions) actions.hidden = reviewing;
       if (!reviewing) return;
-      var login = "@" + a.login;
       var how = [fill(S.reviewHow, { repo: repoName() }) + " "];
       if (config.guide) how.push(el("a", { href: config.guide }, [S.reviewGuide]));
+      var exit = function (label) {
+        return el("a", { class: "rv-banner-button rv-banner-button-quiet", href: "?review=0", onclick: function (ev) { ev.preventDefault(); setMode("hidden"); } }, [label]);
+      };
+      if (!a) {
+        b.appendChild(el("div", { class: "rv-banner-cta rv-banner-reviewing" }, [
+          el("span", { class: "rv-banner-me rv-banner-me-pen", "aria-hidden": "true" }, [icon(ICON_EDIT)]),
+          el("div", { class: "rv-banner-cta-text" }, [
+            el("strong", {}, [S.draftingTitle]),
+            el("span", {}, how),
+            el("span", { class: "rv-banner-signed" }, [S.draftingBody]),
+          ]),
+          exit(S.doneForNow),
+        ]));
+        return;
+      }
+      var login = "@" + a.login;
       b.appendChild(el("div", { class: "rv-banner-cta rv-banner-reviewing" }, [
         avatar("rv-banner-me", 40),
         el("div", { class: "rv-banner-cta-text" }, [
@@ -566,7 +524,7 @@
             el("button", { type: "button", class: "rv-banner-signout", onclick: signOut }, [S.signOut]),
           ]),
         ]),
-        el("a", { class: "rv-banner-button rv-banner-button-quiet", href: "?review=0", onclick: function (ev) { ev.preventDefault(); setMode("hidden"); } }, [S.exitReview]),
+        exit(S.exitReview),
       ]));
     });
     updateToggleText();
@@ -673,7 +631,6 @@
       renderViewPanel();
     }
     updateModeCounts();
-    updateEdgeToggle();
   }
 
   function fetchReviews() {
@@ -1083,20 +1040,28 @@
       if (st.count) {
         actions.insertBefore(dyn(el("button", {
           type: "button",
-          class: "rv-banner-read",
+          class: "rv-banner-button rv-banner-read",
           "aria-pressed": isView() ? "true" : "false",
           onclick: function () { setMode(isView() ? "hidden" : "view", true); },
-        }, [S.readReviews])), actions.firstChild);
+        }, [
+          icon(ICON_EYE),
+          el("span", {}, [S.readReviews]),
+          el("span", { class: "rv-banner-count" }, [String(st.count)]),
+        ])), actions.firstChild);
       }
+      // One primary action: Read when there are reviews, otherwise Write.
       var write = actions.querySelector("a.rv-review-toggle");
-      actions.insertBefore(dyn(el("button", {
+      if (write) write.classList.toggle("rv-banner-button-secondary", !!st.count);
+      var history = actions.querySelector(".rv-banner-history");
+      (history ? history.parentNode : actions).insertBefore(dyn(el("button", {
         type: "button",
         class: "rv-banner-more-btn",
         "aria-expanded": detailsOpen ? "true" : "false",
         "aria-controls": did,
         onclick: toggleDetails,
-      }, [S.details])), write);
+      }, [st.count ? S.details : S.detailsNone])), history);
       if (write) write.dataset.label = st.count ? S.writeReview : S.writeFirstReview;
+      if (write && !st.count && canWrite()) main.appendChild(dyn(el("p", { class: "rv-banner-hint" }, [S.writeHint])));
     });
     updateToggleText();
   }
@@ -1420,7 +1385,6 @@
       fillForm(readDraft());
       updateStatus();
       if (isWrite()) updateWriteBlockMarkers();
-      updateEdgeToggle();
     }
   });
 
@@ -1431,6 +1395,21 @@
   function paperBlocks() {
     return Array.prototype.filter.call(document.querySelectorAll(BLOCKS), function (b) {
       return !b.closest(".rv-panel, .rv-banner");
+    });
+  }
+
+  // opr.lua marks a heading by a span around its text, and Quarto copies a
+  // heading's text, span and all, into the table of contents. The copy comes
+  // first in the page, so it would answer for the heading's id (a jump to the
+  // heading would go to the contents) and be taken for a passage. Copies
+  // outside a heading, or inside navigation, are made plain spans.
+  function unmarkHeadingCopies() {
+    document.querySelectorAll(".rv-heading").forEach(function (s) {
+      if (s.closest("h1, h2, h3, h4, h5, h6") && !s.closest("nav, #TOC, .sidebar")) return;
+      s.removeAttribute("id");
+      s.removeAttribute("data-rv-label");
+      s.classList.remove("rv-block", "rv-heading");
+      if (!s.classList.length) s.removeAttribute("class");
     });
   }
 
@@ -2014,16 +1993,18 @@
       }, [el("pre", {}, [el("code", {}, [code.code])])]);
       return cq;
     }
-    var media = figureMedia(blockId && document.getElementById(blockId));
+    var block = blockId && document.getElementById(blockId);
+    var media = figureMedia(block);
     if (!text && !media) return null;
     var q = el("blockquote", {
       class: "rv-card-quote" + (media ? " rv-card-quote-figure" : ""),
       title: text || null,
       onclick: function () { q.classList.toggle("rv-card-quote-open"); },
     }, [
-      media && el("span", { class: "rv-card-quote-media", "aria-hidden": "true" }, [media]),
+      media,
       text && el("span", { class: "rv-card-quote-text" }, mathNodes(text)),
     ]);
+    if (!media) figureMediaLater(q, block);
     typesetLater(q);
     return q;
   }
@@ -2056,22 +2037,146 @@
     });
   }
 
-  // A small copy of a figure's image or drawing, for its quote; null if the
-  // block is not a figure or shows something that cannot be copied.
+  // ---- Figure thumbnails ------------------------------------------------------
+  // A quote of a figure shows a small copy of it beside the caption. A figure
+  // that is a picture (an image, a plot, a diagram) is copied as that picture
+  // and fitted to the box. Any other figure, such as a mock-up built from HTML,
+  // is copied whole: laid out at the size it has in the paper, made inert, and
+  // scaled to fit. A figure a copy cannot show (a canvas, widget, frame or
+  // video) has no thumbnail, and its quote shows the caption alone.
+  var mediaSeq = 0;
+  var LIVE_MEDIA = "canvas, iframe, object, embed, video, audio, .html-widget, .js-plotly-plot";
+  // Drawn by the page after load: no thumbnail until it is (figureMediaLater).
+  var PENDING_MEDIA = "pre.mermaid-js";
+  // Attributes that would tie a copy to the paper: ids and what refers to
+  // them, form fields' names (a copied radio button joins the paper's group,
+  // and a checked one unchecks the paper's), focus and editing.
+  var TIED_ATTR = /^(?:on.*|id|name|for|form|tabindex|autofocus|accesskey|contenteditable|loading|popover|popovertarget|commandfor|aria-(?:controls|describedby|labelledby|owns|activedescendant|details|flowto|errormessage))$/;
+  // The paper's text settings, which the card's own would otherwise replace.
+  var SCENE_TEXT = ["font-family", "font-size", "font-weight", "font-style", "line-height", "letter-spacing", "text-align", "color"];
+
+  // The thumbnail box for a block's figure; null if it has none.
   function figureMedia(b) {
-    if (!b || !b.querySelector("figure")) return null;
-    var found = Array.prototype.filter.call(b.querySelectorAll("figure img, figure svg"), function (n) {
-      return !n.closest("figcaption, mjx-container, .html-widget, .js-plotly-plot") && !n.parentNode.closest("svg");
+    var fig = b && b.querySelector("figure");
+    if (!fig || fig.querySelector(LIVE_MEDIA + ", " + PENDING_MEDIA)) return null;
+    var pic = !hasLooseText(fig) && figurePicture(fig);
+    if (pic) return el("span", { class: "rv-card-quote-media mathjax_ignore tex2jax_ignore", "aria-hidden": "true" }, [pic]);
+    return figureScene(fig);
+  }
+
+  // Whether a figure shows text of its own, beside its captions and drawings.
+  function hasLooseText(fig) {
+    var walk = document.createTreeWalker(fig, NodeFilter.SHOW_TEXT);
+    for (var t = walk.nextNode(); t; t = walk.nextNode()) {
+      if (!/\S/.test(t.nodeValue)) continue;
+      if (t.parentNode.closest("figcaption, svg, script, style, noscript")) continue;
+      return true;
+    }
+    return false;
+  }
+
+  // A copy of the image or drawing a figure is; null if it has none.
+  function figurePicture(fig) {
+    var found = Array.prototype.filter.call(fig.querySelectorAll("img, svg"), function (n) {
+      return !n.closest("figcaption, mjx-container, [aria-hidden='true']") && !n.parentNode.closest("svg");
     })[0];
     if (!found) return null;
     var copy = found.cloneNode(true);
-    copy.removeAttribute("id");
+    untie(copy);
     copy.removeAttribute("style");
     copy.removeAttribute("width");
     copy.removeAttribute("height");
-    copy.removeAttribute("loading");
     copy.setAttribute("alt", "");
     return copy;
+  }
+
+  // A copy of the whole figure but its caption, scaled to fit its box; null if
+  // the figure is not laid out (so has no size to copy at).
+  function figureScene(fig) {
+    // A table or code listing is quoted by its caption, or as code.
+    if (fig.matches(".quarto-float-tbl, .quarto-float-lst")) return null;
+    var parts = Array.prototype.filter.call(fig.children, function (n) { return n.tagName !== "FIGCAPTION"; });
+    var top = Infinity, left = Infinity, right = -Infinity, bottom = -Infinity;
+    parts.forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      // A part that scrolls (a wide drawing on a narrow screen) is copied whole.
+      top = Math.min(top, r.top);
+      left = Math.min(left, r.left);
+      right = Math.max(right, r.left + Math.max(r.width, n.scrollWidth));
+      bottom = Math.max(bottom, r.top + Math.max(r.height, n.scrollHeight));
+    });
+    var w = Math.ceil(right - left), h = Math.ceil(bottom - top);
+    if (!(w > 0 && h > 0)) return null;
+
+    // The figure and the float around it, so the paper's CSS for them applies.
+    var shell = fig.cloneNode(false);
+    parts.forEach(function (n) { shell.appendChild(n.cloneNode(true)); });
+    var float = fig.parentNode;
+    var root = float && float.classList.contains("quarto-float") ? float.cloneNode(false) : document.createElement("div");
+    root.appendChild(shell);
+    root.querySelectorAll("script, noscript, template, " + LIVE_MEDIA).forEach(function (n) { n.remove(); });
+    untie(root);
+    root.removeAttribute("style");
+    root.classList.add("rv-card-quote-scene-root");
+    root.setAttribute("inert", "");
+    var cs = getComputedStyle(fig);
+    SCENE_TEXT.forEach(function (p) { root.style.setProperty(p, cs.getPropertyValue(p)); });
+    root.style.width = w + "px";
+    root.style.height = h + "px";
+    shell.style.margin = "0";
+
+    var box = el("span", {
+      class: "rv-card-quote-media rv-card-quote-scene mathjax_ignore tex2jax_ignore",
+      "aria-hidden": "true",
+      style: "--rv-scene-ratio: " + w + " / " + h,
+    }, [root]);
+    // Scaled to the box, whichever size it is (the card's quote opens wider).
+    function fit() {
+      var bw = box.clientWidth, bh = box.clientHeight;
+      if (!bw || !bh) return;
+      var s = Math.min(bw / w, bh / h);
+      root.style.transform = "translate(" + (bw - w * s) / 2 + "px," + (bh - h * s) / 2 + "px) scale(" + s + ")";
+    }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+    else setTimeout(fit, 0);
+    return box;
+  }
+
+  // Cut a copy's ties to the paper (see TIED_ATTR). A drawing that styles
+  // itself by its own id (as Mermaid's do) keeps its look under a new id.
+  function untie(copy) {
+    var all = [copy].concat(Array.prototype.slice.call(copy.querySelectorAll("*")));
+    all.forEach(function (n) {
+      var id = n.getAttribute("id");
+      Array.prototype.slice.call(n.attributes).forEach(function (a) {
+        if (TIED_ATTR.test(a.name.toLowerCase())) n.removeAttribute(a.name);
+      });
+      if (id && n.tagName.toLowerCase() === "svg" && n.querySelector("style")) {
+        var fresh = id + "-rv-quote-" + (++mediaSeq);
+        var scope = new RegExp("#" + id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\w-])", "g");
+        n.setAttribute("id", fresh);
+        Array.prototype.forEach.call(n.querySelectorAll("style"), function (s) {
+          s.textContent = s.textContent.replace(scope, "#" + fresh);
+        });
+      }
+    });
+  }
+
+  // A diagram the page draws after load (Mermaid) has no drawing yet when
+  // its quote is first shown: watch for it, and give the quote its thumbnail
+  // when it appears.
+  function figureMediaLater(q, b) {
+    if (!b || !b.querySelector("figure " + PENDING_MEDIA) || !window.MutationObserver) return;
+    var watch = new MutationObserver(function () {
+      if (b.querySelector("figure " + PENDING_MEDIA)) return;
+      watch.disconnect();
+      var media = figureMedia(b);
+      if (!media) return;
+      q.classList.add("rv-card-quote-figure");
+      q.insertBefore(media, q.firstChild);
+    });
+    watch.observe(b, { childList: true, subtree: true });
   }
 
   // ---- Math in quotes ---------------------------------------------------------
@@ -2991,7 +3096,6 @@
     setText(form.discard, revert ? S.discardChanges : S.discard);
     form.discard.hidden = reviewLocked || (revert ? sameValues(v, d.posted) : (valuesEmpty(v) && commentCount === 0));
     updateModeCounts();
-    updateEdgeToggle();
   }
 
   // Protected or named is chosen once: after posting, the review keeps its kind.
@@ -4065,13 +4169,13 @@
     for (var i = 0; i < links.length; i++) {
       config[links[i].getAttribute("data-opr-link")] = links[i].getAttribute("href");
     }
+    unmarkHeadingCopies();
     labelFloats();
     S = {};
     for (var k in STRINGS) S[k] = STRINGS[k];
     for (k in config.strings || {}) S[k] = config.strings[k];
     var signingIn = completeSignIn();
     toggleLinks();
-    ensureEdgeToggle();
     fetchReviews();
     signingIn.then(function (fresh) {
       var startMode = initialMode(fresh || !!signInError);

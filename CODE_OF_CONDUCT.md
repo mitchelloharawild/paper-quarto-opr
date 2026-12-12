@@ -1,6 +1,6 @@
 # Code of conduct for reviews
 
-This repository hosts a demonstration of open peer review. Reviews are public
+This repository hosts a paper that is open for peer review. Reviews are public
 and posted under your name (or a pseudonym, if you choose "Protect my identity").
 
 - **Review the work, not the people.** Critique the paper and the software as
@@ -11,8 +11,8 @@ and posted under your name (or a pseudonym, if you choose "Protect my identity")
   authors, say so in the form.
 - **No harassment, discrimination, spam or advertising.**
 
-Reviews that break this code may be hidden by the authors. Because this is a
-demonstration, we also periodically hide quick or informal test reviews, so
+Reviews that break this code may be hidden by the authors. Because the paper also
+serves as a demo of quarto-opr, we also periodically hide quick or informal test reviews, so
 that the reviews shown to future readers are the thoughtful ones. Hidden reviews are
 still counted on the paper's banner, with the reason, and readers can still
 open them (except spam).

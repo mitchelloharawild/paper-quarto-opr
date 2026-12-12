@@ -1,6 +1,6 @@
 # Narrative map
 
-Section-by-section map of what the demo paper's argument needs to do. See
+Section-by-section map of what the paper's argument needs to do. See
 also [STYLE.md](STYLE.md) for the prose voice, [GLOSSARY.md](GLOSSARY.md) for
 terms, and [NUGGETS.md](NUGGETS.md) for the ideas the sections carry.
 
@@ -13,7 +13,7 @@ appear earlier, and vice versa.
 
 | § | Section | Purpose |
 |---|---|---|
-| -- | Callout and @sec-try | Get readers to review the demo paper: how to do it, what is public, what will be moderated |
+| -- | Callout and @sec-try | Get readers to review the paper: how to do it, what is public, what will be moderated |
 | 1 | @sec-intro | The problem (research outside journals has no review; journal review is losing trust), prior work, inspiration, contribution and roadmap |
 | 2 | @sec-opr | Why openness helps, the design principles, and where the design sits in the open peer review literature |
 | 3 | @sec-how | How reviews are written, stored and shown: architecture, one review per person, the banner, passage comments |
@@ -23,7 +23,7 @@ appear earlier, and vice versa.
 
 Rules that follow:
 
-- **The demo paper is itself the demonstration.** Every feature described is
+- **The paper is itself the demonstration.** Every feature described is
   live on the page, and the text asks readers to try it. Claims about
   behaviour must match the extension as deployed.
 - **Problem before solution.** §1 states the problem and the contribution;
@@ -50,7 +50,7 @@ Rules that follow:
 ## §1 sec-intro
 
 **Intent:** Explain why open review for papers made with Quarto is needed,
-and what this demo paper contributes.
+and what this paper contributes.
 
 - *Need:* a growing share of research is published outside journals
   (preprints, reports, vignettes, blogs) without review.
@@ -95,7 +95,7 @@ how it maps onto the literature.
 
 - Independent scales with defined terms; defaults *soundness* and
   *contribution*, after eLife's assessments and the NIH simplified framework.
-- This demo paper's three scales (@tbl-scales), including a custom one.
+- This paper's three scales (@tbl-scales), including a custom one.
 - Recommendation shown as advice only.
 
 ## §5 sec-identity
@@ -116,4 +116,4 @@ how it maps onto the literature.
 ## Overall arc
 
 Problem (§1) → principles and positioning (§2) → mechanisms (§3--5) →
-what remains (§6), wrapped in an invitation to review the demo paper itself.
+what remains (§6), wrapped in an invitation to review the paper itself.

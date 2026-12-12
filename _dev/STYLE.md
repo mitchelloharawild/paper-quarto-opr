@@ -9,7 +9,7 @@ adapted from the mixtime paper's `_dev/STYLE.md`
 
 ## Voice
 
-Plain, declarative and economical. The demo paper is a short tech demo that
+Plain, declarative and economical. The paper also serves as a demo that
 readers are asked to review, so it explains what the extension does and why,
 without arguing at length. Claims are stated and limited by scope
 ("typically", "most"), not hedged ("may", "arguably"). Trade-offs are stated
@@ -17,9 +17,8 @@ plainly, with both sides.
 
 ## Naming
 
-- Call the document the **demo paper** ("this demo paper", "the demo paper's
-  repository"). Use "paper" alone only for papers in general that use the
-  extension.
+- Call the document **this paper** ("the paper's repository"). Do not call
+  it a "demo paper"; say instead that it also serves as a demo.
 - Call the software **the extension** or quarto-opr. The server is **the
   service**.
 - People: **reviewers** write reviews; **authors** own the paper and its
@@ -38,7 +37,7 @@ plainly, with both sides.
 ## Sentences
 
 - **Never start a sentence with a tool name** (quarto-opr, Quarto,
-  R Markdown, GitHub, Zenodo). Rephrase: "This demo paper presents
+  R Markdown, GitHub, Zenodo). Rephrase: "This paper presents
   quarto-opr ...", "Since then, R Markdown and Quarto have ...".
 - **No comma chains.** A sentence with three or more comma-separated parts
   is split or reworked. Fold appositives into the clause and drop commas
@@ -96,7 +95,7 @@ plainly, with both sides.
 
 ## Checklist
 
-1. The document is called the demo paper.
+1. The document is called the paper.
 2. No sentence starts with a tool name; no paragraph starts with `@sec`.
 3. No comma chains, idioms, em-dashes, or bridge openers.
 4. Terms match the glossary and are used verbatim.

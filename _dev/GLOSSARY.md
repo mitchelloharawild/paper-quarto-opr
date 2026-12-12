@@ -1,8 +1,8 @@
 ## Glossary {#sec-glossary}
 
-Terms used in the demo paper, with the wording used by the open science and
+Terms used in the paper, with the wording used by the open science and
 open peer review literature. Where the literature offers a standard term, the
-demo paper uses it. Terms that only exist in quarto-opr are listed last.
+paper uses it. Terms that only exist in quarto-opr are listed last.
 Main sources:
 
 - **Ross-Hellauer (2017)**, "What is open peer review? A systematic review"
@@ -10,14 +10,14 @@ Main sources:
   distilled from 122 definitions.
 - **NISO (2023)**, ANSI/NISO Z39.106-2023 *Standard Terminology for Peer
   Review*: four elements of a review model, for journal articles. It uses US
-  spelling ("anonymized"); the demo paper uses Australian spelling
+  spelling ("anonymized"); the paper uses Australian spelling
   ("anonymised") in prose but the standard's terms otherwise.
   <https://www.niso.org/publications/z39106-2023-peerreview>
 - **NASEM (2019)**, *Reproducibility and Replicability in Science*
   (National Academies). <https://doi.org/10.17226/25303>
 - **UNESCO (2021)**, *Recommendation on Open Science*, Section III:
   four core values (paragraph 13) and six guiding principles (paragraph 14).
-  The demo paper's principles (@sec-principles) are these six.
+  The paper's principles (@sec-principles) are these six.
   <https://doi.org/10.54677/MNMH8546>
 - **eLife's Publish, Review, Curate model** (2023): reviewed preprints,
   public reviews and eLife assessments.
@@ -31,11 +31,11 @@ added through the Zotero picker before the paper uses them.
 **Peer review**
 : Evaluation of a research work by experts in its field (peers) who are
 independent of its authors. NISO's scope is *external* peer review, as opposed
-to review by an editorial board or publisher staff. In the demo paper, peer
+to review by an editorial board or publisher staff. In the paper, peer
 review is the whole process; a *review* is one reviewer's contribution to it.
 
 **Reviewer** (also *referee*)
-: A person who evaluates the work and reports on it. The demo paper uses
+: A person who evaluates the work and reports on it. The paper uses
 *reviewer* throughout and avoids *referee* except when quoting
 (e.g. "8.1% of referees", @bravoEffectPublishingPeer2019).
 
@@ -61,13 +61,13 @@ reports reviews rather than a verdict.
 **Closed peer review** (also *traditional peer review*)
 : Review in which reports and reviewer identities are not published
 (NISO: review information published is "none"). Typically single or double
-anonymised. The demo paper uses "closed review" for this model.
+anonymised. The paper uses "closed review" for this model.
 
 **Open peer review (OPR)**
 : An umbrella term for review models that open one or more parts of the
 process. Ross-Hellauer found 122 definitions and reduced them to seven traits
 (see "Traits of open peer review"). The literature treats it as a family of
-models, so the demo paper says which traits it provides rather than claiming
+models, so the paper says which traits it provides rather than claiming
 openness in general.
 
 **Transparent peer review**
@@ -125,7 +125,7 @@ Open reports make reviews part of a work's record.
 
 ### Traits of open peer review
 
-The seven traits from Ross-Hellauer (2017), paraphrased. The demo paper's
+The seven traits from Ross-Hellauer (2017), paraphrased. The paper's
 @tbl-traits maps quarto-opr onto each.
 
 **Open identities**
@@ -165,7 +165,7 @@ Four levels:
 other); *single anonymised* (reviewer hidden from author); *double
 anonymised* (reviewer and author hidden from each other); *triple
 anonymised* (also hidden from the decision-making editor). NISO replaced
-"blind" with "anonymised" to avoid ableist terms, so the demo paper never
+"blind" with "anonymised" to avoid ableist terms, so the paper never
 uses "blind".
 
 **Reviewer interacts with**
@@ -197,13 +197,13 @@ platform. quarto-opr does not offer this (see *pseudonymous review*).
 : A review published under a stable pseudonym, whose real author is known to
 the platform but not to readers or authors. quarto-opr's "protected" reviews
 are pseudonymous: the service could identify the reviewer. "Protect my
-identity" is the interface label, not a term the demo paper should use in
+identity" is the interface label, not a term the paper should use in
 prose.
 
 **Competing interests** (also *conflicts of interest*)
 : Financial or non-financial relationships that could influence, or appear
 to influence, a reviewer's judgement. COPE uses "competing interests";
-ICMJE uses "conflicts of interest". The demo paper uses *competing interests*
+ICMJE uses "conflicts of interest". The paper uses *competing interests*
 and *competing-interests statement*.
 
 **Code of conduct**
@@ -354,7 +354,7 @@ and posts pseudonymous reviews.
 
 ### How this audit was conducted
 
-The demo paper's terms were compared on 2026-12-11 against the sources above.
+The paper's terms were compared on 2026-12-11 against the sources above.
 Line numbers refer to `index.qmd` at commit `94663f3` and will drift.
 
 ### Outstanding issues
@@ -380,7 +380,7 @@ Fixed on 2026-12-11 (commits `4d886fa`..`94b813e`):
 **"Decentralised" is close to, but not the same as, "open platforms"**
 Ross-Hellauer's *open platforms* (or *decoupled review*) means review run by
 someone other than the publisher. "Decentralised" (Xie's term) means storage
-in the paper's own repository rather than a central platform. The demo paper
+in the paper's own repository rather than a central platform. The paper
 lists it among Xie's goals and leaves "decoupled" for
 @tbl-traits.
 
@@ -394,7 +394,7 @@ versions are described as *versioning*.
 **Reproducible matches NASEM**
 Consistent with NASEM 2019. Never use "replicable" for the same idea.
 
-### Additional terms to potentially add to the demo paper
+### Additional terms to potentially add to the paper
 
 * Transparent peer review: a useful contrast for @sec-opr, since many
   journals now publish reports without identities.

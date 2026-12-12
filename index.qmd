@@ -1,6 +1,6 @@
 ---
 title: "Open peer review for Quarto papers"
-subtitle: "A demo paper for quarto-opr. Please review it."
+subtitle: "Please review this paper, and test the extension as you do."
 author: "Mitchell O'Hara-Wild"
 date: 2026-12-11
 version: "1.0"
@@ -14,8 +14,9 @@ abstract: |
   repository. A banner reports who has reviewed the current and previous
   versions of the paper and how they assessed them, without averaging or
   issuing a verdict. This
-  demo paper describes the extension's design and is itself configured for
-  review: we ask you to test every feature described here by reviewing it.
+  paper describes the extension's design and is itself configured for
+  review, so it also serves as a demonstration of the extension. We ask you
+  to test every feature described here by reviewing it.
 format:
   html:
     toc: true
@@ -27,32 +28,35 @@ format:
 ---
 
 ::: {.callout-tip}
-## This demo paper is made to be reviewed!
+## This paper is also a demonstration
 
-Everything described below is running on this page. The quickest way to
-understand quarto-opr is to use it through the banner above, where you can
-start a review or read reviews from others. @sec-try explains how.
+Everything described below is running on this page. Reviewing the paper is
+the quickest way to understand quarto-opr and to test its features. The
+banner above lets you start a review or read reviews from others, and the
+next section explains how (@sec-try).
 :::
 
-# Reviewing this demo paper {#sec-try}
+# Reviewing this paper {#sec-try}
 
-A review can be as short or as casual as you like. It might be a quick test
+This paper presents the design of quarto-opr, and it also serves as a demo
+for testing the review features it describes. We welcome reviews of the
+argument and reviews of the software. A review can be as short or as casual as you like. It might be a quick test
 of the buttons, a comment on one paragraph or a full assessment of the
 argument in Sections [-@sec-intro] to [-@sec-discussion]. Every review tells
 us something about whether the extension works.
 
-1. Press **Write a review** in the banner at the top.
-2. Sign in with GitHub when asked. The token you grant is limited to this
-   demo paper's repository.
-3. Click any passage to attach a comment to it. Tables, the figure and the
+1. Press **Write a review** in the banner at the top. You don't need an
+   account to start: your draft is kept in your browser.
+2. Click any passage to attach a comment to it. Tables, the figure and the
    equation take comments too.
-4. Write an overall summary in the **Summary** tab. On whichever of
+3. Write an overall summary in the **Summary** tab. On whichever of
    the three scales you have an opinion about, choose the term that fits,
    even a low one. Then give a recommendation and declare any competing interests.
    **Preview** shows the review as it will be posted.
-5. Confirm the code of conduct and submit. Your review appears as a
+4. Confirm the code of conduct, sign in with GitHub and submit. The token
+   you grant is limited to this paper's repository. Your review appears as a
    discussion in
-   [mitchelloharawild/quarto-opr-demo](https://github.com/mitchelloharawild/quarto-opr-demo/discussions)
+   [mitchelloharawild/paper-quarto-opr](https://github.com/mitchelloharawild/paper-quarto-opr/discussions)
    and on the banner within a few minutes.
 
 You can leave halfway and come back to your draft, or revise your review
@@ -61,7 +65,7 @@ an issue on [quarto-opr](https://github.com/mitchelloharawild/quarto-opr/issues)
 
 Quick and informal reviews are welcome, but we will periodically hide them so
 that the banner stays useful to future readers. Thoughtful reviews of the
-demo paper or the software will stay on the banner, and will remain there as
+paper or the software will stay on the banner, and will remain there as
 reviews of version 1.0 once we publish version 1.1. You are welcome to come
 back and review the new version too. Hiding uses the extension's own
 moderation tools (@sec-moderation), so hidden reviews can still be read in the
@@ -72,9 +76,9 @@ repository's discussions.
 
 Your review, passage comments and competing-interests statement are posted
 publicly on GitHub. They appear under your account unless you choose
-**Protect my identity**. Please review this demo paper's content and software
+**Protect my identity**. Please review this paper's content and software
 (not the people) as the
-[code of conduct](https://github.com/mitchelloharawild/quarto-opr-demo/blob/main/CODE_OF_CONDUCT.md)
+[code of conduct](https://github.com/mitchelloharawild/paper-quarto-opr/blob/main/CODE_OF_CONDUCT.md)
 describes.
 :::
 
@@ -121,7 +125,7 @@ like software as living documents with a version history. In contrast, most
 journal papers become abandonware once published and are rarely revised.
 Reviewing these papers still depends on the platforms above.
 
-This demo paper presents
+This paper presents
 [quarto-opr](https://github.com/mitchelloharawild/quarto-opr), an extension
 that adds free, open, post-publication peer review to any HTML paper made with
 Quarto. It was proposed by Mitchell O'Hara-Wild
@@ -136,10 +140,10 @@ GitHub Discussion in the paper's repository. A banner reports who has
 reviewed the current and previous versions of the paper and how they assessed
 them, without averaging the assessments or issuing a verdict.
 
-The rest of this demo paper first places the design within open peer review
+The rest of this paper first places the design within open peer review
 and sets out its principles (@sec-opr). It then describes how authors,
 reviewers and readers use the extension (@sec-system), and explains the
-technical design that supports it (@sec-design). The demo paper closes by
+technical design that supports it (@sec-design). The paper closes by
 discussing the problems the extension does not yet solve and the work
 planned to address them (@sec-discussion).
 
@@ -299,9 +303,10 @@ same file decides whether pseudonymous reviews are allowed (@sec-identity).
 
 ## Writing a review {#sec-writing}
 
-A reviewer starts by pressing **Write a review** in the banner and signing in with
-GitHub. The page then switches to review mode, with the review form in a
-sidebar beside the text. A review has five parts:
+A reviewer starts by pressing **Write a review** in the banner. The page
+switches to review mode, with the review form in a sidebar beside the text.
+No account is needed to write: the reviewer signs in with GitHub only to
+submit. A review has five parts:
 
 - a **summary** of the reviewer's overall view of the paper;
 - **comments** on individual passages;
@@ -332,9 +337,9 @@ which settled on a similar pair. An eLife assessment is one statement agreed
 by the editor and reviewers, whereas quarto-opr shows each reviewer's terms
 separately (@sec-ppr).
 
-This demo paper asks three questions (@tbl-scales). It describes a design rather
+This paper asks three questions (@tbl-scales). It describes a design rather
 than an analysis, so it swaps *soundness* for the built-in *clarity* scale.
-The third, *ease of trying it*, is a custom scale defined in this demo paper's
+The third, *ease of trying it*, is a custom scale defined in this paper's
 `_quarto.yml`, to show how authors can ask about what matters for their own
 work. Fewer scales mean less work for reviewers and less noise for readers.
 
@@ -344,7 +349,7 @@ work. Fewer scales mean less work for reviewers and less noise for readers.
 | Clarity | Can a reader in the field follow it and apply it? | Exemplary, Clear, Adequate, Hard to follow, Unclear |
 | Ease of trying it (custom) | How easily could you sign in, write and submit a review on this page? | Effortless, Smooth, Bumpy, Blocked |
 
-: The assessment scales on this demo paper. {#tbl-scales}
+: The assessment scales on this paper. {#tbl-scales}
 
 A custom scale needs an `id`, a single question, and three to six terms with
 a real negative end, each with a one-line definition shown on the review form
@@ -358,14 +363,14 @@ never rewrites old reviews.
 <div class="opr-mock-form" aria-label="Mock-up of the assessment part of the review form"><div class="rv-field rv-scales"><p class="rv-field-label">Assessment</p><p class="rv-field-hint">Optional. Choose a term for each question you can judge.</p><fieldset class="rv-scale" data-scale="clarity" aria-describedby="opr-form-clarity-q opr-form-clarity-means"><legend class="rv-scale-label">Clarity</legend><p class="rv-scale-question" id="opr-form-clarity-q">Can a reader in the field follow it and apply it?</p><div class="rv-scale-options"><label class="rv-scale-option" title="A model of clear writing and presentation." data-means="A model of clear writing and presentation."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Exemplary"><span class="rv-scale-term">Exemplary</span></label><label class="rv-scale-option" title="Easy to follow; figures support the text." data-means="Easy to follow; figures support the text."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Clear" checked><span class="rv-scale-term">Clear</span></label><label class="rv-scale-option" title="Followable with some effort." data-means="Followable with some effort."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Adequate"><span class="rv-scale-term">Adequate</span></label><label class="rv-scale-option" title="Key steps or definitions are missing or confusing." data-means="Key steps or definitions are missing or confusing."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Hard to follow"><span class="rv-scale-term">Hard to follow</span></label><label class="rv-scale-option" title="The main argument cannot be followed." data-means="The main argument cannot be followed."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Unclear"><span class="rv-scale-term">Unclear</span></label><label class="rv-scale-option rv-scale-none"><input type="radio" class="rv-scale-input" name="opr-form-clarity" value=""><span class="rv-scale-term">Not assessed</span></label></div><p class="rv-scale-means" id="opr-form-clarity-means" aria-live="polite">Easy to follow; figures support the text.</p></fieldset><fieldset class="rv-scale" data-scale="try-it" aria-describedby="opr-form-try-it-q opr-form-try-it-means"><legend class="rv-scale-label">Ease of trying it</legend><p class="rv-scale-question" id="opr-form-try-it-q">How easily could you sign in, write and submit a review on this page?</p><div class="rv-scale-options"><label class="rv-scale-option" title="Every step worked first time, without reading any instructions." data-means="Every step worked first time, without reading any instructions."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Effortless"><span class="rv-scale-term">Effortless</span></label><label class="rv-scale-option" title="Worked, with a moment of hesitation or a glance at the guidance." data-means="Worked, with a moment of hesitation or a glance at the guidance."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Smooth" checked><span class="rv-scale-term">Smooth</span></label><label class="rv-scale-option" title="Worked in the end, but something was confusing or broke along the way." data-means="Worked in the end, but something was confusing or broke along the way."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Bumpy"><span class="rv-scale-term">Bumpy</span></label><label class="rv-scale-option" title="I could not post a review; I&#x27;ve described what stopped me." data-means="I could not post a review; I&#x27;ve described what stopped me."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Blocked"><span class="rv-scale-term">Blocked</span></label><label class="rv-scale-option rv-scale-none"><input type="radio" class="rv-scale-input" name="opr-form-try-it" value=""><span class="rv-scale-term">Not assessed</span></label></div><p class="rv-scale-means" id="opr-form-try-it-means" aria-live="polite">Worked, with a moment of hesitation or a glance at the guidance.</p></fieldset></div></div>
 ```
 
-Two of this demo paper's scales on the review form. The definition of the
+Two of this paper's scales on the review form. The definition of the
 chosen term appears beneath each scale, and "Not assessed" leaves the scale
 out of the review.
 
 :::
 
 Reviewers also give a recommendation to the authors (*accept*, *minor
-revision*, *major revision* or *reject*). It is shown under **Details** in the banner
+revision*, *major revision* or *reject*). It is shown under **Who reviewed** in the banner
 (@sec-banner) as advice, not as the paper's status.
 
 ## Reviewing a living document {#sec-versions}
@@ -378,7 +383,7 @@ the page that the reviewer read. When the paper changes, its reviews stay
 attached to the version they assessed, and the banner reports them as reviews
 of an earlier version (@sec-banner).
 
-This demo paper is version 1.0. When we publish version 1.1, the banner will
+This paper is version 1.0. When we publish version 1.1, the banner will
 switch to the "Previous version reviewed" state (@fig-states), shown in amber, until someone
 reviews the new text. Reviewers who revise their review after
 that point will be assessing version 1.1.
@@ -395,21 +400,22 @@ The banner at the top of the paper summarises its reviews for readers
 (@fig-banner), and @fig-states shows the states it can report. Below the state, it names the
 reviewers and whether they reviewed this version, then shows each assessment
 scale with a dot for every reviewer's answer. Reviewers of an earlier version
-appear desaturated. **Details** lists each reviewer's version, competing
-interests and recommendation, and each review can be opened in full from the
-banner.
+appear desaturated. **Who reviewed** lists each reviewer's version, competing
+interests and recommendation. Two buttons lead into the sidebar: **Read
+reviews**, which leads when there are reviews to read, and **Write a review**,
+which leads when there are none.
 
 ::: {#fig-banner}
 
 ```{=html}
-<section class="opr-mock" data-state="revisions" aria-label="Mock-up of the peer review banner"><div class="rv-banner-main"><div class="rv-banner-head"><svg class="rv-banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="m9 15 2 2 4-4"/></svg><span class="rv-banner-title">Open peer review</span><span class="rv-banner-state" data-state="revisions">Revisions requested · v1.1</span></div><p class="rv-banner-lede">This version has been reviewed by <a>@octocat</a>, <a>@mitchelloharawild</a> and <a>a pseudonymous reviewer</a>, and a previous version by <a>@ghost</a>. Recommendations: 2 minor revisions, 1 accept.</p><div class="rv-banner-scales"><div class="rv-scale-row"><div class="rv-scale-name"><strong>Contribution</strong><span class="rv-scale-q">What does it add, relative to existing work and to its own stated aims?</span></div><div class="rv-scale-axis"><div class="rv-scale-track" aria-hidden="true"><span class="rv-scale-tick" style="left:0%"></span><span class="rv-scale-tick" style="left:25%"></span><span class="rv-scale-tick" style="left:50%"></span><span class="rv-scale-tick" style="left:75%"></span><span class="rv-scale-tick" style="left:100%"></span><span class="rv-scale-dot rv-earlier" title="@ghost: Clear, on v1.0" style="left:75%;transform:translateX(-8px)"><img class="rv-face opr-avatar rv-earlier" src="https://github.com/ghost.png?size=48" width="24" height="24" alt="" data-login="ghost"></span><span class="rv-scale-dot" title="@octocat: Clear" style="left:75%;transform:translateX(8px)"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=48" width="24" height="24" alt="" data-login="octocat"></span><span class="rv-scale-dot" title="@mitchelloharawild: Useful" style="left:50%;transform:translateX(0px)"><img class="rv-face opr-avatar" src="https://github.com/mitchelloharawild.png?size=48" width="24" height="24" alt="" data-login="mitchelloharawild"></span><span class="rv-scale-dot" title="Pseudonymous reviewer · a3f9c2: Substantial" style="left:100%;transform:translateX(0px)"><span class="rv-face rv-avatar-protected" style="width:24px;height:24px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.4 8.2-7.4s7.6 2.8 8.2 7.4z"/></svg></span></span></div><div class="rv-scale-ends" aria-hidden="true"><span>Not evident</span><span>Substantial</span></div><span class="rv-sr-only">Contribution: @octocat: Clear; @mitchelloharawild: Useful; Pseudonymous reviewer · a3f9c2: Substantial; @ghost: Clear, on v1.0.</span></div><p class="rv-scale-count"><strong>1</strong> substantial, <strong>1</strong> clear, <strong>1</strong> useful; 1 on v1.0</p></div><div class="rv-scale-row"><div class="rv-scale-name"><strong>Clarity</strong><span class="rv-scale-q">Can a reader in the field follow it and apply it?</span></div><div class="rv-scale-axis"><div class="rv-scale-track" aria-hidden="true"><span class="rv-scale-tick" style="left:0%"></span><span class="rv-scale-tick" style="left:25%"></span><span class="rv-scale-tick" style="left:50%"></span><span class="rv-scale-tick" style="left:75%"></span><span class="rv-scale-tick" style="left:100%"></span><span class="rv-scale-dot" title="@octocat: Clear" style="left:75%;transform:translateX(-8px)"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=48" width="24" height="24" alt="" data-login="octocat"></span><span class="rv-scale-dot" title="Pseudonymous reviewer · a3f9c2: Clear" style="left:75%;transform:translateX(8px)"><span class="rv-face rv-avatar-protected" style="width:24px;height:24px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.4 8.2-7.4s7.6 2.8 8.2 7.4z"/></svg></span></span><span class="rv-scale-dot" title="@mitchelloharawild: Exemplary" style="left:100%;transform:translateX(0px)"><img class="rv-face opr-avatar" src="https://github.com/mitchelloharawild.png?size=48" width="24" height="24" alt="" data-login="mitchelloharawild"></span><span class="rv-scale-dot rv-earlier" title="@ghost: Adequate, on v1.0" style="left:50%;transform:translateX(0px)"><img class="rv-face opr-avatar rv-earlier" src="https://github.com/ghost.png?size=48" width="24" height="24" alt="" data-login="ghost"></span></div><div class="rv-scale-ends" aria-hidden="true"><span>Unclear</span><span>Exemplary</span></div><span class="rv-sr-only">Clarity: @octocat: Clear; @mitchelloharawild: Exemplary; Pseudonymous reviewer · a3f9c2: Clear; @ghost: Adequate, on v1.0.</span></div><p class="rv-scale-count"><strong>1</strong> exemplary, <strong>2</strong> clear; 1 on v1.0</p></div><div class="rv-scale-row"><div class="rv-scale-name"><strong>Ease of trying it</strong><span class="rv-scale-q">How easily could you sign in, write and submit a review on this page?</span></div><div class="rv-scale-axis"><div class="rv-scale-track" aria-hidden="true"><span class="rv-scale-tick" style="left:0%"></span><span class="rv-scale-tick" style="left:33.33%"></span><span class="rv-scale-tick" style="left:66.67%"></span><span class="rv-scale-tick" style="left:100%"></span><span class="rv-scale-dot" title="@octocat: Smooth" style="left:66.67%;transform:translateX(0px)"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=48" width="24" height="24" alt="" data-login="octocat"></span><span class="rv-scale-dot" title="@mitchelloharawild: Effortless" style="left:100%;transform:translateX(0px)"><img class="rv-face opr-avatar" src="https://github.com/mitchelloharawild.png?size=48" width="24" height="24" alt="" data-login="mitchelloharawild"></span><span class="rv-scale-dot rv-earlier" title="@ghost: Bumpy, on v1.0" style="left:33.33%;transform:translateX(0px)"><img class="rv-face opr-avatar rv-earlier" src="https://github.com/ghost.png?size=48" width="24" height="24" alt="" data-login="ghost"></span></div><div class="rv-scale-ends" aria-hidden="true"><span>Blocked</span><span>Effortless</span></div><span class="rv-sr-only">Ease of trying it: @octocat: Smooth; @mitchelloharawild: Effortless; @ghost: Bumpy, on v1.0.</span></div><p class="rv-scale-count"><strong>1</strong> effortless, <strong>1</strong> smooth; 1 on v1.0</p></div><p class="rv-scale-legend"><span><i class="rv-legend-dot" aria-hidden="true"></i>Assessed this version</span><span><i class="rv-legend-dot rv-earlier" aria-hidden="true"></i>Assessed another version</span></p></div><div class="opr-mock-details" id="opr-details-banner" hidden><ul class="rv-banner-people"><li class="rv-banner-person"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=56" width="28" height="28" alt="" data-login="octocat"><div class="rv-banner-person-text"><a class="rv-banner-person-name">@octocat</a><span class="rv-banner-person-meta">Reviewed v1.1 · No competing interests</span><span class="rv-banner-person-rec">Recommendation: Minor revision</span></div></li><li class="rv-banner-person"><img class="rv-face opr-avatar" src="https://github.com/mitchelloharawild.png?size=56" width="28" height="28" alt="" data-login="mitchelloharawild"><div class="rv-banner-person-text"><a class="rv-banner-person-name">@mitchelloharawild</a><span class="rv-banner-person-meta">Reviewed v1.1 · No competing interests</span><span class="rv-banner-person-rec">Recommendation: Accept</span></div></li><li class="rv-banner-person"><span class="rv-face rv-avatar-protected" style="width:28px;height:28px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.4 8.2-7.4s7.6 2.8 8.2 7.4z"/></svg></span><div class="rv-banner-person-text"><a class="rv-banner-person-name">Pseudonymous reviewer · a3f9c2</a><span class="rv-banner-person-meta">Reviewed v1.1 · No competing interests</span><span class="rv-banner-person-rec">Recommendation: Minor revision</span></div></li><li class="rv-banner-person rv-earlier"><img class="rv-face opr-avatar rv-earlier" src="https://github.com/ghost.png?size=56" width="28" height="28" alt="" data-login="ghost"><div class="rv-banner-person-text"><a class="rv-banner-person-name">@ghost</a><span class="rv-banner-person-meta">Reviewed v1.0, not this version · Competing interests: Former colleague of the author</span><span class="rv-banner-person-rec">Recommendation: Major revision</span></div></li></ul><p class="rv-banner-disclosure">Open identities · reviews are public · managed by the authors, with no independent editor · pseudonymous reviews allowed</p></div><div class="rv-banner-actions"><span class="rv-banner-read">Read the reviews</span><span class="rv-banner-history">Review history</span><span class="rv-banner-spacer"></span><button type="button" class="opr-mock-more" aria-expanded="false" aria-controls="opr-details-banner">Details</button><span class="opr-mock-write"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Write a review</span></span></div></div></section>
+<section class="opr-mock" data-state="revisions" aria-label="Mock-up of the peer review banner"><div class="rv-banner-main"><div class="rv-banner-head"><svg class="rv-banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="m9 15 2 2 4-4"/></svg><span class="rv-banner-title">Open peer review</span><span class="rv-banner-state" data-state="revisions">Revisions requested · v1.1</span></div><p class="rv-banner-lede">This version has been reviewed by <a>@octocat</a>, <a>@mitchelloharawild</a> and <a>a pseudonymous reviewer</a>, and a previous version by <a>@ghost</a>. Recommendations: 2 minor revisions, 1 accept.</p><div class="rv-banner-scales"><div class="rv-scale-row"><div class="rv-scale-name"><strong>Contribution</strong><span class="rv-scale-q">What does it add, relative to existing work and to its own stated aims?</span></div><div class="rv-scale-axis"><div class="rv-scale-track" aria-hidden="true"><span class="rv-scale-tick" style="left:0%"></span><span class="rv-scale-tick" style="left:25%"></span><span class="rv-scale-tick" style="left:50%"></span><span class="rv-scale-tick" style="left:75%"></span><span class="rv-scale-tick" style="left:100%"></span><span class="rv-scale-dot rv-earlier" title="@ghost: Clear, on v1.0" style="left:75%;transform:translateX(-8px)"><img class="rv-face opr-avatar rv-earlier" src="https://github.com/ghost.png?size=48" width="24" height="24" alt="" data-login="ghost"></span><span class="rv-scale-dot" title="@octocat: Clear" style="left:75%;transform:translateX(8px)"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=48" width="24" height="24" alt="" data-login="octocat"></span><span class="rv-scale-dot" title="@mitchelloharawild: Useful" style="left:50%;transform:translateX(0px)"><img class="rv-face opr-avatar" src="https://github.com/mitchelloharawild.png?size=48" width="24" height="24" alt="" data-login="mitchelloharawild"></span><span class="rv-scale-dot" title="Pseudonymous reviewer · a3f9c2: Substantial" style="left:100%;transform:translateX(0px)"><span class="rv-face rv-avatar-protected" style="width:24px;height:24px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.4 8.2-7.4s7.6 2.8 8.2 7.4z"/></svg></span></span></div><div class="rv-scale-ends" aria-hidden="true"><span>Not evident</span><span>Substantial</span></div><span class="rv-sr-only">Contribution: @octocat: Clear; @mitchelloharawild: Useful; Pseudonymous reviewer · a3f9c2: Substantial; @ghost: Clear, on v1.0.</span></div><p class="rv-scale-count"><strong>1</strong> substantial, <strong>1</strong> clear, <strong>1</strong> useful; 1 on v1.0</p></div><div class="rv-scale-row"><div class="rv-scale-name"><strong>Clarity</strong><span class="rv-scale-q">Can a reader in the field follow it and apply it?</span></div><div class="rv-scale-axis"><div class="rv-scale-track" aria-hidden="true"><span class="rv-scale-tick" style="left:0%"></span><span class="rv-scale-tick" style="left:25%"></span><span class="rv-scale-tick" style="left:50%"></span><span class="rv-scale-tick" style="left:75%"></span><span class="rv-scale-tick" style="left:100%"></span><span class="rv-scale-dot" title="@octocat: Clear" style="left:75%;transform:translateX(-8px)"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=48" width="24" height="24" alt="" data-login="octocat"></span><span class="rv-scale-dot" title="Pseudonymous reviewer · a3f9c2: Clear" style="left:75%;transform:translateX(8px)"><span class="rv-face rv-avatar-protected" style="width:24px;height:24px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.4 8.2-7.4s7.6 2.8 8.2 7.4z"/></svg></span></span><span class="rv-scale-dot" title="@mitchelloharawild: Exemplary" style="left:100%;transform:translateX(0px)"><img class="rv-face opr-avatar" src="https://github.com/mitchelloharawild.png?size=48" width="24" height="24" alt="" data-login="mitchelloharawild"></span><span class="rv-scale-dot rv-earlier" title="@ghost: Adequate, on v1.0" style="left:50%;transform:translateX(0px)"><img class="rv-face opr-avatar rv-earlier" src="https://github.com/ghost.png?size=48" width="24" height="24" alt="" data-login="ghost"></span></div><div class="rv-scale-ends" aria-hidden="true"><span>Unclear</span><span>Exemplary</span></div><span class="rv-sr-only">Clarity: @octocat: Clear; @mitchelloharawild: Exemplary; Pseudonymous reviewer · a3f9c2: Clear; @ghost: Adequate, on v1.0.</span></div><p class="rv-scale-count"><strong>1</strong> exemplary, <strong>2</strong> clear; 1 on v1.0</p></div><div class="rv-scale-row"><div class="rv-scale-name"><strong>Ease of trying it</strong><span class="rv-scale-q">How easily could you sign in, write and submit a review on this page?</span></div><div class="rv-scale-axis"><div class="rv-scale-track" aria-hidden="true"><span class="rv-scale-tick" style="left:0%"></span><span class="rv-scale-tick" style="left:33.33%"></span><span class="rv-scale-tick" style="left:66.67%"></span><span class="rv-scale-tick" style="left:100%"></span><span class="rv-scale-dot" title="@octocat: Smooth" style="left:66.67%;transform:translateX(0px)"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=48" width="24" height="24" alt="" data-login="octocat"></span><span class="rv-scale-dot" title="@mitchelloharawild: Effortless" style="left:100%;transform:translateX(0px)"><img class="rv-face opr-avatar" src="https://github.com/mitchelloharawild.png?size=48" width="24" height="24" alt="" data-login="mitchelloharawild"></span><span class="rv-scale-dot rv-earlier" title="@ghost: Bumpy, on v1.0" style="left:33.33%;transform:translateX(0px)"><img class="rv-face opr-avatar rv-earlier" src="https://github.com/ghost.png?size=48" width="24" height="24" alt="" data-login="ghost"></span></div><div class="rv-scale-ends" aria-hidden="true"><span>Blocked</span><span>Effortless</span></div><span class="rv-sr-only">Ease of trying it: @octocat: Smooth; @mitchelloharawild: Effortless; @ghost: Bumpy, on v1.0.</span></div><p class="rv-scale-count"><strong>1</strong> effortless, <strong>1</strong> smooth; 1 on v1.0</p></div><p class="rv-scale-legend"><span><i class="rv-legend-dot" aria-hidden="true"></i>Assessed this version</span><span><i class="rv-legend-dot rv-earlier" aria-hidden="true"></i>Assessed another version</span></p></div><div class="opr-mock-details" id="opr-details-banner" hidden><ul class="rv-banner-people"><li class="rv-banner-person"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=56" width="28" height="28" alt="" data-login="octocat"><div class="rv-banner-person-text"><a class="rv-banner-person-name">@octocat</a><span class="rv-banner-person-meta">Reviewed v1.1 · No competing interests</span><span class="rv-banner-person-rec">Recommendation: Minor revision</span></div></li><li class="rv-banner-person"><img class="rv-face opr-avatar" src="https://github.com/mitchelloharawild.png?size=56" width="28" height="28" alt="" data-login="mitchelloharawild"><div class="rv-banner-person-text"><a class="rv-banner-person-name">@mitchelloharawild</a><span class="rv-banner-person-meta">Reviewed v1.1 · No competing interests</span><span class="rv-banner-person-rec">Recommendation: Accept</span></div></li><li class="rv-banner-person"><span class="rv-face rv-avatar-protected" style="width:28px;height:28px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.4 8.2-7.4s7.6 2.8 8.2 7.4z"/></svg></span><div class="rv-banner-person-text"><a class="rv-banner-person-name">Pseudonymous reviewer · a3f9c2</a><span class="rv-banner-person-meta">Reviewed v1.1 · No competing interests</span><span class="rv-banner-person-rec">Recommendation: Minor revision</span></div></li><li class="rv-banner-person rv-earlier"><img class="rv-face opr-avatar rv-earlier" src="https://github.com/ghost.png?size=56" width="28" height="28" alt="" data-login="ghost"><div class="rv-banner-person-text"><a class="rv-banner-person-name">@ghost</a><span class="rv-banner-person-meta">Reviewed v1.0, not this version · Competing interests: Former colleague of the author</span><span class="rv-banner-person-rec">Recommendation: Major revision</span></div></li></ul><p class="rv-banner-disclosure">Open identities · reviews are public · managed by the authors, with no independent editor · pseudonymous reviews allowed</p></div><div class="rv-banner-actions"><span class="opr-mock-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Read reviews</span><span class="rv-banner-count">4</span></span><span class="opr-mock-btn opr-mock-secondary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Write a review</span></span><span class="rv-banner-spacer"></span><span class="rv-banner-quiet"><button type="button" class="opr-mock-more" aria-expanded="false" aria-controls="opr-details-banner">Who reviewed</button><span class="rv-banner-history">History on GitHub<svg class="rv-ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></div></div></section>
 ```
 
-The banner of a hypothetical version 1.1 of this demo paper. Three reviewers
+The banner of a hypothetical version 1.1 of this paper. Three reviewers
 assessed version 1.1. The pseudonymous reviewer is shown as a silhouette, and
 has no dot on the ease of trying it scale because they did not assess it. The
 fourth reviewer assessed version 1.0, so their avatar is grey.
-Press **Details** to see each reviewer's version, competing interests and
+Press **Who reviewed** to see each reviewer's version, competing interests and
 recommendation. The reviews are fictional.
 
 :::
@@ -433,19 +439,19 @@ has not been reviewed.
 ::: {#fig-journal}
 
 ```{=html}
-<section class="opr-mock" data-state="revisions" aria-label="Mock-up of the banner for a paper published by a journal"><div class="rv-banner-main"><div class="rv-banner-head"><svg class="rv-banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="m9 15 2 2 4-4"/></svg><span class="rv-banner-title">Open peer review</span><span class="rv-banner-state" data-state="revisions">Revisions requested · v1.1</span></div><div class="rv-banner-pub" data-status="changed"><svg class="rv-pub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/><path d="M8 7h7"/><path d="M8 11h5"/></svg><p>Published in <cite>Journal of Example Studies</cite> (2027) · <a>doi:10.0000/example</a> <span class="rv-pub-item"><span class="rv-pub-chip">Accepted v1.0</span></span> <span class="rv-pub-item">· <a class="rv-pub-link">Journal’s reviews</a></span> <span class="rv-pub-item">· <a class="rv-pub-link">Changes since v1.0</a></span></p></div><p class="rv-banner-lede">This version has been reviewed by <a>@octocat</a>. Recommendations: 1 minor revision.</p><div class="opr-mock-details" id="opr-details-journal" hidden><ul class="rv-banner-people"><li class="rv-banner-person rv-banner-journal rv-earlier"><span class="rv-face rv-journal-face rv-earlier" aria-hidden="true" style="width:28px;height:28px"><svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/><path d="M8 7h7"/><path d="M8 11h5"/></svg></span><div class="rv-banner-person-text"><a class="rv-banner-person-name"><cite>Journal of Example Studies</cite></a><span class="rv-banner-person-meta">Journal review · accepted v1.0 · 3 March 2027</span><span class="rv-banner-person-rec">Via Crossref · the journal published its reviews</span></div></li><li class="rv-banner-person"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=56" width="28" height="28" alt="" data-login="octocat"><div class="rv-banner-person-text"><a class="rv-banner-person-name">@octocat</a><span class="rv-banner-person-meta">Reviewed v1.1 · No competing interests</span><span class="rv-banner-person-rec">Recommendation: Minor revision</span></div></li></ul><p class="rv-banner-disclosure">Open identities · reviews are public · managed by the authors, with no independent editor</p></div><div class="rv-banner-actions"><span class="rv-banner-read">Read the reviews</span><span class="rv-banner-history">Review history</span><span class="rv-banner-spacer"></span><button type="button" class="opr-mock-more" aria-expanded="false" aria-controls="opr-details-journal">Details</button><span class="opr-mock-write"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Write a review</span></span></div></div></section>
+<section class="opr-mock" data-state="revisions" aria-label="Mock-up of the banner for a paper published by a journal"><div class="rv-banner-main"><div class="rv-banner-head"><svg class="rv-banner-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="m9 15 2 2 4-4"/></svg><span class="rv-banner-title">Open peer review</span><span class="rv-banner-state" data-state="revisions">Revisions requested · v1.1</span></div><div class="rv-banner-pub" data-status="changed"><svg class="rv-pub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/><path d="M8 7h7"/><path d="M8 11h5"/></svg><p>Published in <cite>Journal of Example Studies</cite> (2027) · <a>doi:10.0000/example</a> <span class="rv-pub-item"><span class="rv-pub-chip">Accepted v1.0</span></span> <span class="rv-pub-item">· <a class="rv-pub-link">Journal’s reviews</a></span> <span class="rv-pub-item">· <a class="rv-pub-link">Changes since v1.0</a></span></p></div><p class="rv-banner-lede">This version has been reviewed by <a>@octocat</a>. Recommendations: 1 minor revision.</p><div class="opr-mock-details" id="opr-details-journal" hidden><ul class="rv-banner-people"><li class="rv-banner-person rv-banner-journal rv-earlier"><span class="rv-face rv-journal-face rv-earlier" aria-hidden="true" style="width:28px;height:28px"><svg class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/><path d="M8 7h7"/><path d="M8 11h5"/></svg></span><div class="rv-banner-person-text"><a class="rv-banner-person-name"><cite>Journal of Example Studies</cite></a><span class="rv-banner-person-meta">Journal review · accepted v1.0 · 3 March 2027</span><span class="rv-banner-person-rec">Via Crossref · the journal published its reviews</span></div></li><li class="rv-banner-person"><img class="rv-face opr-avatar" src="https://github.com/octocat.png?size=56" width="28" height="28" alt="" data-login="octocat"><div class="rv-banner-person-text"><a class="rv-banner-person-name">@octocat</a><span class="rv-banner-person-meta">Reviewed v1.1 · No competing interests</span><span class="rv-banner-person-rec">Recommendation: Minor revision</span></div></li></ul><p class="rv-banner-disclosure">Open identities · reviews are public · managed by the authors, with no independent editor</p></div><div class="rv-banner-actions"><span class="opr-mock-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Read reviews</span><span class="rv-banner-count">1</span></span><span class="opr-mock-btn opr-mock-secondary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Write a review</span></span><span class="rv-banner-spacer"></span><span class="rv-banner-quiet"><button type="button" class="opr-mock-more" aria-expanded="false" aria-controls="opr-details-journal">Who reviewed</button><span class="rv-banner-history">History on GitHub<svg class="rv-ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span></span></div></div></section>
 ```
 
-The banner of a hypothetical version 1.1 of this demo paper after a journal
+The banner of a hypothetical version 1.1 of this paper after a journal
 published version 1.0. The journal's box is grey because the text on screen
 has changed since the journal accepted it, and it links to those changes.
-**Details** lists the journal's review beside the open reviews. The journal and
+**Who reviewed** lists the journal's review beside the open reviews. The journal and
 the review are fictional.
 
 :::
 
-Readers who want more than the summary can open the review sidebar from the
-banner. Its first view lists every review in full, with the reviewer's terms
+Readers who want more than the summary press **Read reviews** in the
+banner to open the review sidebar. Its first view lists every review in full, with the reviewer's terms
 and competing interests and the number of replies in its discussion. Its
 second view groups the passage comments by the passage they discuss and
 follows the section being read. A pin marks each passage that has comments,
@@ -472,7 +478,7 @@ GitHub, each account still gets one review per paper, and accounts must be
 old enough to make throwaway reviewers costly. Pseudonyms differ between
 repositories, so reviews cannot be linked across projects. Such a review is
 pseudonymous rather than anonymous, because whoever runs the service could
-find out who wrote it. This demo paper allows pseudonymous reviews, so you
+find out who wrote it. This paper allows pseudonymous reviews, so you
 can post one.
 
 ## Conduct and moderation {#sec-moderation}
@@ -634,7 +640,7 @@ explains how to create the App and configure the service.
 
 # Discussion {#sec-discussion}
 
-This demo paper has shown that open, post-publication review can be added
+This paper has shown that open, post-publication review can be added
 to a paper made with Quarto without a journal and without a database or
 server run by its authors. The reviews are kept as GitHub Discussions in the
 paper's own repository, and the banner reports them for the version on

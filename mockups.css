@@ -28,26 +28,26 @@
 /* Details and the buttons, as review.css draws them, without the live classes */
 .opr-mock-details { margin-top: 0.6rem; }
 .opr-mock-details[hidden] { display: none; }
-.opr-mock-more, .opr-mock-write {
-  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; box-sizing: border-box;
-  padding: 0 0.8rem; border-radius: 8px; font-size: 0.8125rem; font-weight: 600; white-space: nowrap;
-}
 .opr-mock-more {
-  border: 1px solid var(--rv-gh-quiet-border); background: var(--rv-banner-cta-bg); color: var(--rv-banner-text);
-  font-family: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0;
+  border: 0; background: none; color: var(--rv-accent); font: inherit; font-size: 0.8125rem;
+  white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
 }
 .opr-mock-more::after {
   content: ""; width: 0.4em; height: 0.4em; margin-top: -0.2em;
   border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
 }
 .opr-mock-more[aria-expanded="true"]::after { margin-top: 0.2em; transform: rotate(-135deg); }
-.opr-mock-more:hover { border-color: var(--rv-accent); color: var(--rv-accent); }
-.opr-mock-more:focus-visible { outline: 2px solid var(--rv-accent); outline-offset: 2px; }
-.opr-mock-write {
-  gap: 0.55rem; padding: 0 1rem; font-size: inherit;
-  background: var(--rv-gh-bg); color: var(--rv-gh-fg); border: 1px solid var(--rv-gh-bg);
+.opr-mock-more:focus-visible { outline: 2px solid var(--rv-accent); outline-offset: 2px; border-radius: 3px; }
+/* Read is the primary door when there are reviews; Write the outlined second */
+.opr-mock-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 40px; box-sizing: border-box; padding: 0 1rem; border-radius: 8px; white-space: nowrap;
+  font-weight: 600; background: var(--rv-accent); color: var(--rv-accent-fg); border: 1px solid var(--rv-accent);
 }
-.opr-mock .rv-banner-read, .opr-mock .rv-banner-history { cursor: default; }
+.opr-mock-btn.opr-mock-secondary { background: var(--rv-banner-cta-bg); color: var(--rv-accent); }
+@media (max-width: 575.98px) { .opr-mock .opr-mock-btn { flex: 1 1 auto; } }
+.opr-mock .rv-banner-history { cursor: default; }
 .opr-mock .rv-journal-face svg { width: 16px; height: 16px; }
 
 /* The states as a workflow: only the pills, joined by labelled arrows */

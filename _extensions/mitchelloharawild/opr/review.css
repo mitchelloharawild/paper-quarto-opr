@@ -3,6 +3,8 @@
 
 :root {
   --rv-accent: #2563eb;
+  --rv-accent-fg: #ffffff;
+  --rv-accent-soft: #dbeafe;
   --rv-machine: #94a3b8;
   --rv-reviewed: #0d9488;
   --rv-full: #15803d;
@@ -61,6 +63,8 @@
 
 body.quarto-dark {
   --rv-accent: #60a5fa;
+  --rv-accent-fg: #0f172a;
+  --rv-accent-soft: #1e3a5f;
   --rv-machine: #64748b;
   --rv-reviewed: #2dd4bf;
   --rv-full: #4ade80;
@@ -242,32 +246,32 @@ body.quarto-dark {
 .rv-banner-person.rv-earlier .rv-banner-person-name { color: var(--rv-banner-muted); }
 .rv-banner-disclosure { margin-top: 0.5rem !important; font-size: 0.78rem; color: var(--rv-banner-faint); }
 
-/* Actions: read and history links on the left; Details and write on the right */
+/* Actions: Read and Write on the left; Details and history, quiet, on the right */
 .rv-banner-actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem;
   margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--rv-banner-line);
 }
 .rv-banner-actions[hidden] { display: none; }
 .rv-banner-spacer { flex: 1 1 0; }
-.rv-banner-read, .rv-banner-history {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0;
+/* Who reviewed and the history link wrap together */
+.rv-banner-quiet { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.9rem; }
+.rv-banner-history {
+  display: inline-flex; align-items: center; gap: 0.25rem; min-height: 40px; padding: 0;
   border: 0; background: none; font: inherit; font-size: 0.8125rem;
   color: var(--rv-accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
 }
-.rv-banner-read[aria-pressed="true"] { font-weight: 600; }
 .rv-banner-more-btn {
-  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; box-sizing: border-box;
-  padding: 0 0.8rem; border-radius: 8px; border: 1px solid var(--rv-gh-quiet-border);
-  background: var(--rv-banner-cta-bg); color: var(--rv-banner-text);
-  font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0;
+  border: 0; background: none; color: var(--rv-accent);
+  font: inherit; font-size: 0.8125rem; cursor: pointer; white-space: nowrap;
+  text-decoration: underline; text-underline-offset: 2px;
 }
 .rv-banner-more-btn::after {
   content: ""; width: 0.4em; height: 0.4em; margin-top: -0.2em;
   border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
 }
 .rv-banner-more-btn[aria-expanded="true"]::after { margin-top: 0.2em; transform: rotate(-135deg); }
-.rv-banner-more-btn:hover { border-color: var(--rv-accent); color: var(--rv-accent); }
-.rv-banner-read:focus-visible, .rv-banner-history:focus-visible, .rv-banner-more-btn:focus-visible,
+.rv-banner-history:focus-visible, .rv-banner-more-btn:focus-visible,
 .rv-banner-lede a:focus-visible, .rv-banner-person-name:focus-visible, .rv-banner-pub a:focus-visible {
   outline: 2px solid var(--rv-accent); outline-offset: 2px; border-radius: 3px;
 }
@@ -278,6 +282,8 @@ body.quarto-dark {
   padding: 0.9rem 1.1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
 }
 .rv-banner-me { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; background: var(--rv-banner-line); }
+.rv-banner-me-pen { display: inline-flex; align-items: center; justify-content: center; background: var(--rv-accent-soft); color: var(--rv-accent); }
+.rv-banner-me-pen svg { width: 18px; height: 18px; }
 .rv-banner-reviewing .rv-banner-cta-text a { white-space: nowrap; }
 .rv-banner-signed { margin-top: 0.2rem; }
 .rv-banner-signout { border: 0; background: none; padding: 0; color: var(--rv-accent); font: inherit; text-decoration: underline; cursor: pointer; }
@@ -286,11 +292,19 @@ body.quarto-dark {
 .rv-banner .rv-banner-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
   min-height: 40px; box-sizing: border-box; padding: 0 1rem; border-radius: 8px;
-  background: var(--rv-gh-bg); color: var(--rv-gh-fg); border: 1px solid var(--rv-gh-bg);
-  font-weight: 600; text-decoration: none; white-space: nowrap;
+  background: var(--rv-accent); color: var(--rv-accent-fg); border: 1px solid var(--rv-accent);
+  font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
   transition: filter 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .rv-banner .rv-banner-button:hover { filter: brightness(1.12); }
+.rv-banner .rv-banner-button.rv-banner-button-secondary { background: var(--rv-banner-cta-bg); color: var(--rv-accent); border-color: var(--rv-accent); }
+/* Read while the sidebar shows reviews: tinted, whichever style it had */
+.rv-banner .rv-banner-button.rv-banner-read[aria-pressed="true"] { background: var(--rv-accent-soft); color: var(--rv-accent); border-color: var(--rv-accent); }
+.rv-banner-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.25rem; height: 1.25rem;
+  padding: 0 0.35rem; border-radius: 999px; font-size: 0.75rem; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
 .rv-banner .rv-banner-button.rv-banner-button-quiet { background: transparent; color: var(--rv-banner-text); border-color: var(--rv-gh-quiet-border); }
 /* Reviews closed (`open: false`): the write button's place, inactive */
 .rv-banner .rv-banner-button.rv-banner-closed {
@@ -298,60 +312,17 @@ body.quarto-dark {
   cursor: default; filter: none;
 }
 .rv-banner .rv-banner-button:focus-visible { outline: 2px solid var(--rv-accent); outline-offset: 2px; }
+/* Under the actions with no reviews yet: drafting needs no account */
+.rv-banner-hint { margin-top: 0.35rem !important; font-size: 0.78rem; color: var(--rv-banner-faint); }
 @media (max-width: 620px) {
   .rv-scale-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 575.98px) {
   .rv-banner-main, .rv-banner-cta { padding-left: 0.9rem; padding-right: 0.9rem; }
   .rv-banner-spacer { display: none; }
-  .rv-banner .rv-banner-button { flex-basis: 100%; }
+  /* Read and Write fill the width: one row if they fit, else one each */
+  .rv-banner .rv-banner-actions > .rv-banner-button { flex: 1 1 auto; }
 }
-
-/* ---- Floating Edge Toggle (Open Review Sidebar) --------------------------- */
-.rv-edge-toggle {
-  position: fixed;
-  top: 1.25rem;
-  right: 1.25rem;
-  z-index: 1030;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 40px;
-  padding: 0 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--bs-border-color, var(--rv-border));
-  background: var(--bs-body-bg, var(--rv-pop-bg));
-  color: var(--bs-body-color, var(--rv-text));
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(15, 23, 42, 0.06);
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.rv-edge-toggle[hidden] { display: none; }
-.rv-edge-toggle:hover {
-  border-color: var(--bs-primary, var(--rv-accent));
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
-  transform: translateY(-1px);
-}
-.rv-edge-toggle:focus-visible { outline: 2px solid var(--bs-primary, var(--rv-accent)); outline-offset: 2px; }
-.rv-edge-toggle .rv-icon { display: inline-flex; color: var(--bs-primary, var(--rv-accent)); }
-.rv-edge-toggle-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.3rem;
-  height: 1.3rem;
-  padding: 0 0.35rem;
-  border-radius: 999px;
-  background: var(--bs-primary, var(--rv-accent));
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.rv-edge-toggle-count[hidden] { display: none; }
 
 /* ---- Side-by-Side Split Layout (Desktop >= 992px) ------------------------- */
 @media (min-width: 992px) {
@@ -1282,14 +1253,35 @@ a.rv-thread-author:hover { color: var(--rv-p-accent); text-decoration: underline
   border-radius: 3px;
   background: var(--bs-body-bg, #fff);
   overflow: hidden;
+  /* The copy keeps the paper's classes, so the paper's CSS may place it:
+     hold it in this box whatever that CSS says. */
+  position: relative;
+  contain: layout paint;
 }
 .rv-card-quote-media > img,
 .rv-card-quote-media > svg {
+  position: static !important;
+  inset: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  overflow: hidden !important;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
+}
+/* A whole figure, laid out at its size in the paper and scaled to the box
+   by review.js; in an open quote, the box takes the figure's shape. */
+.rv-card-quote-scene > .rv-card-quote-scene-root {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  margin: 0 !important;
+  max-width: none !important;
+  transform-origin: 0 0;
+  pointer-events: none;
+  user-select: none;
 }
 .rv-card-quote-figure.rv-card-quote-open { flex-direction: column; }
 .rv-card-quote-figure.rv-card-quote-open .rv-card-quote-media {
@@ -1297,6 +1289,7 @@ a.rv-thread-author:hover { color: var(--rv-p-accent); text-decoration: underline
   height: auto;
   max-height: 16rem;
 }
+.rv-card-quote-figure.rv-card-quote-open .rv-card-quote-scene { aspect-ratio: var(--rv-scene-ratio); }
 .rv-card-quote-figure.rv-card-quote-open .rv-card-quote-media > img,
 .rv-card-quote-figure.rv-card-quote-open .rv-card-quote-media > svg { max-height: 16rem; }
 
@@ -1756,11 +1749,6 @@ body.rv-view-on .rv-ref.rv-ref-pulse {
 
 /* ---- Narrow Screens (< 992px): Resizable Bottom Sheet --------------------- */
 @media (max-width: 991.98px) {
-  .rv-edge-toggle {
-    top: auto;
-    bottom: 1rem;
-    right: 1rem;
-  }
   .rv-panel {
     top: auto;
     left: 0;
@@ -1793,7 +1781,6 @@ body.rv-view-on .rv-ref.rv-ref-pulse {
   body.rv-review-on .rv-ref,
   body.rv-view-on .rv-ref,
   .rv-card,
-  .rv-edge-toggle,
   .rv-icon-btn,
   .rv-mode-btn,
   .rv-nav-tab,

@@ -1,6 +1,6 @@
 # Nuggets
 
-Ideas and contributions the demo paper carries, organised by concept rather
+Ideas and contributions the paper carries, organised by concept rather
 than by section. Terms in bold are in [GLOSSARY.md](GLOSSARY.md).
 
 Legend: 🟩 in paper · 🟨 partially in paper · 🟥 not in paper.

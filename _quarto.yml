@@ -8,7 +8,7 @@ filters:
   - opr
 
 opr:
-  repo: mitchelloharawild/quarto-opr-demo
+  repo: mitchelloharawild/paper-quarto-opr
   scales:
     - contribution
     - clarity
@@ -24,5 +24,5 @@ opr:
           means: Worked in the end, but something was confusing or broke along the way.
         - term: Blocked
           means: I could not post a review; I've described what stopped me.
-  conduct: https://github.com/mitchelloharawild/quarto-opr-demo/blob/main/CODE_OF_CONDUCT.md
-  guide: https://mitchelloharawild.github.io/quarto-opr-demo/#sec-try
+  conduct: https://github.com/mitchelloharawild/paper-quarto-opr/blob/main/CODE_OF_CONDUCT.md
+  guide: https://mitchelloharawild.github.io/paper-quarto-opr/#sec-try

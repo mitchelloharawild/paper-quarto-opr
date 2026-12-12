@@ -14,7 +14,7 @@ local S = {
   bannerLabel = "Peer review",
   bannerTitle = "Open peer review",
   stateChecking = "Checking reviews…",
-  historyLink = "Review history",
+  historyLink = "History on GitHub",
   writeReview = "Write a review",
   -- In place of the write button when `open: false`.
   writeClosed = "Not taking new reviews",
@@ -31,7 +31,8 @@ local ICON_REVIEW = '<svg class="rv-banner-icon" width="18" height="18" viewBox=
 local ICON_JOURNAL = '<svg class="rv-pub-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
   .. '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19"/><path d="M8 7h7"/><path d="M8 11h5"/></svg>'
 local ICON_LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
-local ICON_GITHUB = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+local ICON_EXTERNAL = '<svg class="rv-ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>'
+local ICON_PEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
 
 local str = pandoc.utils.stringify
 
@@ -435,7 +436,7 @@ local function config(meta)
   }
 end
 
--- The neutral banner: status line, "Review history" and the write button.
+-- The neutral banner: status line, the write button and "History on GitHub".
 -- It claims nothing about the reviews; review.js fills in the state once the
 -- index answers. Without JavaScript the links still work.
 local function banner(c)
@@ -472,16 +473,19 @@ local function banner(c)
   end
   local write
   if c.open then
-    write = '<a class="rv-review-toggle rv-banner-button" href="?review=1">' .. ICON_GITHUB
+    write = '<a class="rv-review-toggle rv-banner-button" href="?review=1">' .. ICON_PEN
       .. '<span class="rv-toggle-text">' .. esc(s("writeReview")) .. "</span></a>"
   else
     -- Closed: the button stays, inactive, and says so; the state pill is unchanged.
     write = '<span class="rv-banner-button rv-banner-closed">' .. ICON_LOCK
       .. "<span>" .. esc(s("writeClosed")) .. "</span></span>"
   end
-  local actions = '<div class="rv-banner-actions">'
-    .. '<a class="rv-banner-history" href="' .. esc(link) .. '">' .. esc(s("historyLink")) .. "</a>"
-    .. '<span class="rv-banner-spacer"></span>' .. write .. "</div>"
+  -- The doors into the sidebar on the left (review.js puts Read before Write);
+  -- quiet controls on the right.
+  local actions = '<div class="rv-banner-actions">' .. write
+    .. '<span class="rv-banner-spacer"></span>'
+    .. '<span class="rv-banner-quiet"><a class="rv-banner-history" href="' .. esc(link) .. '">'
+    .. esc(s("historyLink")) .. ICON_EXTERNAL .. "</a></span></div>"
   return '<section class="rv-banner" data-state="loading" aria-label="' .. esc(s("bannerLabel")) .. '">'
     .. '<div class="rv-banner-main">' .. head .. pub .. actions .. "</div></section>"
 end
@@ -609,7 +613,7 @@ return {
       if not c then return nil end
       quarto.doc.add_html_dependency({
         name = "quarto-opr",
-        version = "0.2.0",
+        version = "0.3.0",
         scripts = { "review.js" },
         stylesheets = { "review.css" },
       })

@@ -1,12 +1,13 @@
-# quarto-opr demo
+# Open peer review for Quarto papers
 
-A demonstration paper for [quarto-opr](https://github.com/mitchelloharawild/quarto-opr),
-open peer review for Quarto papers. The paper describes the extension and asks
-readers to test it by reviewing the paper itself.
+A paper describing [quarto-opr](https://github.com/mitchelloharawild/quarto-opr),
+open peer review for Quarto papers. The paper also serves as a demo of the
+extension, and asks readers to test its review features by reviewing the
+paper itself.
 
-Read and review it at <https://mitchelloharawild.github.io/quarto-opr-demo/>.
+Read and review it at <https://mitchelloharawild.github.io/paper-quarto-opr/>.
 Reviews are posted to this repository's
-[Discussions](https://github.com/mitchelloharawild/quarto-opr-demo/discussions).
+[Discussions](https://github.com/mitchelloharawild/paper-quarto-opr/discussions).
 
 ## Render locally
 
