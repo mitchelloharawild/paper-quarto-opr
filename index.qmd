@@ -6,8 +6,8 @@ date: 2026-12-11
 version: "1.0"
 bibliography: references.yaml
 abstract: |
-  Peer review is central to trust in research, but it mostly happens out of
-  sight. The quarto-opr extension adds free, open, post-publication peer
+  Peer review is central to trust in research, but readers rarely see
+  it. The quarto-opr extension adds free, open, post-publication peer
   review to any HTML paper made with Quarto. Readers sign in with GitHub and review the paper on its own page,
   commenting on individual passages and assessing it on a few independent
   scales. Each review is posted as a GitHub Discussion in the paper's
@@ -143,10 +143,7 @@ planned to address them (@sec-discussion).
 
 # Open peer review {#sec-opr}
 
-Peer review gives readers a reason to trust research they cannot check
-themselves. When review is closed, that reason rests on the journal alone.
-Readers cannot see whether the reviewers had relevant expertise or competing
-interests, or what they checked. Open peer review makes some or all of the
+Open peer review makes some or all of the
 review process public [@ross-hellauerWhatOpenPeer2017]. The reviews then
 become part of the paper's record, so readers can examine the reviewers'
 reasoning and judge it for themselves. A signed review is publicly attributed
@@ -179,7 +176,8 @@ The design takes three goals from the model of publishing that
 - **Decentralised**: each paper and its reviews are stored in the paper's own
   repository rather than on a central platform.
 - **Reproducible**: the paper is rendered from source in a public repository,
-  so reviewers can rerun its code and check that the results follow from it.
+  so reviewers can rerun its code and record on the *openness* scale whether
+  the results follow from it (@sec-choosing).
 
 The Recommendation on Open Science by @unescoUNESCORecommendationOpen2021
 sets out six broader principles. They overlap with Xie's goals and add who
@@ -192,15 +190,14 @@ discussed in @sec-limits.
   records the version and commit of the paper it refers to, so its comments
   can be checked against the source of that version.
 - **Equality of opportunities**: reviewing a paper and having one reviewed
-  both cost nothing. Anyone with a GitHub account can review a paper from its
-  own web page without an invitation or a journal account.
+  both cost nothing and need no invitation or journal account.
 - **Responsibility, respect and accountability**: reviews are signed by
   default and reviewers confirm a code of conduct. A review that the authors
   hide is shown with their reason and stays readable unless it is spam
   (@sec-moderation).
-- **Collaboration, participation and inclusion**: authors, reviewers, and readers can
-  reply in each review's discussion thread. Reviewers who would rather not be
-  identified can post a pseudonymous review.
+- **Collaboration, participation and inclusion**: anyone can reply to a
+  review (@tbl-traits), and reviewers who would rather not be identified can
+  post a pseudonymous review.
 - **Flexibility**: authors choose the assessment scales and whether
   pseudonymous reviews are allowed. Any HTML paper made with Quarto can use
   the extension.
@@ -287,10 +284,8 @@ current text.
 
 ### The banner
 
-The banner lets readers judge at a glance how well the version they are
-reading has been reviewed, before they open a single review (@fig-banner). It
-has to be readable on its own without pushing the paper down the page, so it
-runs from the broadest judgement to the finest and folds the detail away. A
+The banner has to be readable on its own without pushing the paper down the
+page (@fig-banner), so it runs from the broadest judgement to the finest and folds the detail away. A
 coloured state comes first and is the one thing to read at a glance. A
 sentence below names the reviewers of this version and of earlier ones, and
 counts what this version's reviewers ask of the authors, most serious first.
@@ -341,16 +336,14 @@ this version's reviewers and another for earlier versions. Each row gives a
 reviewer's request to the authors, their term on each scale and their
 competing interests, with links to their review.
 
-The banner is also the way into every other review tool. "Read reviews"
-opens the sidebar and "Write a review" opens the review form, so the tools
-stay out of the way until a reader wants them.
-
 ### The review sidebar
 
-The sidebar holds the reviews in full beside the text they discuss, so a
-comment and its passage are read together. The paper reflows beside it rather
+The banner's "Read reviews" button opens a sidebar that holds the reviews in
+full beside the text they discuss, so a comment and its passage are read
+together. The paper reflows beside it rather
 than being covered, and readers can resize or hide the sidebar to give the
-paper more room. Readers come to the reviews with two questions: what does one
+paper more room. On a narrow screen such as a phone, the sidebar opens as a
+resizable panel below the text instead. Readers come to the reviews with two questions: what does one
 reviewer think of the paper, and what did reviewers say about the passage in
 front of them? The sidebar has a view for each (@fig-sidebar).
 
@@ -473,8 +466,8 @@ statements about the reviewer. The first declares any competing interests,
 such as a financial, professional or personal relationship relevant to the
 paper. Competition between peers can bias their reviews
 [@baliettiPeerReviewCompetition2016],
-and a declared relationship lets readers allow for it. Declared interests are shown with the review and under **Who
-reviewed** in the banner. The second chooses whether the review is signed or
+and a declared relationship lets readers allow for it. Declared interests are shown with the review and under "Who
+reviewed" in the banner. The second chooses whether the review is signed or
 pseudonymous.
 
 A signed review is posted from the
@@ -514,16 +507,12 @@ reviewer's computer. A posted review can be revised while the paper takes
 reviews (@sec-setup).
 A revision updates the review in place, and its earlier text stays in the
 discussion's history (@sec-storage). A returning reviewer who signs in finds their
-posted review in the form, and the banner's write button reads **Edit your
-review**. The banner also says which version the posted review assessed, and a
+posted review in the form, and the banner's write button reads "Edit your
+review". The banner also says which version the posted review assessed, and a
 revision made after the paper has changed assesses the new version
 (@sec-versions). If the reviewer started a new draft before signing in, the
 banner asks whether to continue the posted review or replace it with the draft,
 so a review is never overwritten by accident.
-
-The posted review now passes to the paper's authors. They can act on it in
-their next revision and reply to it in its discussion, and they can hide it if
-it breaks the code of conduct (@sec-receiving).
 
 ## Receiving reviews {#sec-receiving}
 
@@ -583,13 +572,15 @@ list holds the pseudonymous reviewers that the authors have stopped from
 posting (@sec-moderation). The policy lives in the repository rather than in
 `_quarto.yml`, because the review service enforces it (@sec-service).
 
-### Choosing the scales
+### Choosing the scales {#sec-choosing}
 
 Earlier proposals let each journal choose its own rating criteria to suit its
 focus [@helbingHowCreateInnovation2011]. What matters in an assessment also
 differs between papers, so here the authors choose the scales for their own.
 Built-in scales mean the same thing on every paper, which helps readers who
-compare papers, so authors should prefer them. This paper describes a design
+compare papers, so authors should prefer them. The built-in *openness* scale
+records whether a reviewer could check the work, from materials that are not
+shared up to rerunning the analysis and obtaining its results. This paper describes a design
 rather than an analysis, so it swaps *soundness* for the built-in *clarity*
 scale. Its third scale, *ease of trying it*, is a custom scale defined in its
 `_quarto.yml`, and asks about what matters for this paper in particular.
@@ -603,16 +594,12 @@ never rewrites old reviews.
 
 ### Publishing new versions {#sec-versions}
 
-Most research papers become abandonware once they are published. They are
-rarely revised, even when errors are found or later work overtakes them, and
-their review ends with the decision to publish. A paper maintained as a living
-document is instead revised like software, and has no single version of
-record. Version control records each change, so review can continue with the
-paper and every version can be reviewed in turn. Each review records the
-version of the paper it assesses, along with the commit and date of the page
-that the reviewer read. When the paper changes, its reviews stay attached to
-the version they assessed, and the banner reports them as reviews of an
-earlier version (@sec-banner).
+A paper maintained as a living document has no single version of record, so
+its review continues as it changes. Each review records the version of the
+paper it assesses, along with the commit and date of the page that the
+reviewer read. When the paper changes, its reviews stay attached to the
+version they assessed and the banner reports them as reviews of an earlier
+version (@sec-banner).
 
 This paper is version 1.0. When we publish version 1.1, the banner will
 switch to the amber "Previous version reviewed" state (@fig-states) until
@@ -661,10 +648,8 @@ any discussion in their repository, so a review last edited by anyone other
 than its reviewer is marked as such wherever it is shown. Deleting a review leaves
 no trace, which the design does not yet address (@sec-limits).
 
-Moderation falls to whoever maintains the repository that holds the reviews.
-For a self-published paper these are the authors. A journal can keep the
-reviews in a repository of its own, so that its editors moderate them and
-the authors cannot delete them.
+A journal can instead keep the reviews in a repository of its own, so that
+its editors moderate them and the authors cannot delete them.
 
 # Technical design {#sec-design}
 
@@ -740,7 +725,10 @@ respond. Authors can file the reviews in a category of their own
 (@sec-setup), so they stay apart from the repository's other discussions. This design follows
 the [giscus](https://giscus.app) comment system, which adds comments to
 static pages by signing readers in with GitHub and storing their comments as
-discussions. Reviewing on GitHub is already familiar to authors of research
+discussions. Quarto can already add giscus or
+[Hypothesis](https://web.hypothes.is/) comments to a page, but a comment
+carries no assessment or request to the authors and is not tied to a version
+of the paper, so the banner would have nothing to summarise. Reviewing on GitHub is already familiar to authors of research
 software. The Journal of Open Source Software
 [@smithJournalOpenSource2018]
 and [rOpenSci](https://ropensci.org/software-review/) review submissions in
@@ -843,9 +831,7 @@ already posted, so that a returning reviewer revises it rather than starting
 again (@sec-writing). It searches the paper's repository for a signed review
 with the reader's own token. A pseudonymous review was posted by the app, so
 the script asks the service for it, and the service finds it by the reader's
-reviewer id. If the reader started a draft before signing in, the script
-keeps both the draft and the posted review until the reader chooses one in
-the banner.
+reviewer id.
 
 Reviews arrive after the page has been rendered, so the filter cannot know the
 banner's state. The browser script computes it (@fig-states) from the index
