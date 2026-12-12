@@ -6,9 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write   # to push the rendered site to the gh-pages branch
 
 concurrency:
   group: pages
@@ -17,17 +15,13 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # the filter records the commit each review was written against
       - uses: quarto-dev/quarto-actions/setup@v2   # bundles Typst, for the PDF
-      - run: quarto render
-      - uses: actions/upload-pages-artifact@v3
+      - uses: quarto-dev/quarto-actions/publish@v2   # renders, then pushes _site to gh-pages
         with:
-          path: _site
-      - id: deploy
-        uses: actions/deploy-pages@v4
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
