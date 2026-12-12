@@ -461,3 +461,148 @@ references:
   type: article-journal
   URL: http://link.springer.com/10.1140/epjst/e2011-01403-6
   volume: '195'
+- id: liangMappingIncreasingUse2024
+  accessed:
+    - year: 2026
+      month: 12
+      day: 12
+  author:
+    - family: Liang
+      given: Weixin
+    - family: Zhang
+      given: Yaohui
+    - family: Wu
+      given: Zhengxuan
+    - family: Lepp
+      given: Haley
+    - family: Ji
+      given: Wenlong
+    - family: Zhao
+      given: Xuandong
+    - family: Cao
+      given: Hancheng
+    - family: Liu
+      given: Sheng
+    - family: He
+      given: Siyu
+    - family: Huang
+      given: Zhi
+    - family: Yang
+      given: Diyi
+    - family: Potts
+      given: Christopher
+    - family: Manning
+      given: Christopher D
+    - family: Zou
+      given: James Y.
+  citation-key: liangMappingIncreasingUse2024
+  DOI: 10.48550/ARXIV.2404.01268
+  issued:
+    - year: 2024
+  license: Creative Commons Attribution Non Commercial No Derivatives 4.0 International
+  publisher: arXiv
+  source: DOI.org (Datacite)
+  title: Mapping the Increasing Use of LLMs in Scientific Papers
+  type: article
+  URL: https://arxiv.org/abs/2404.01268
+  version: '1'
+- id: smithJournalOpenSource2018
+  accessed:
+    - year: 2026
+      month: 12
+      day: 12
+  author:
+    - family: Smith
+      given: Arfon M.
+    - family: Niemeyer
+      given: Kyle E.
+    - family: Katz
+      given: Daniel S.
+    - family: Barba
+      given: Lorena A.
+    - family: Githinji
+      given: George
+    - family: Gymrek
+      given: Melissa
+    - family: Huff
+      given: Kathryn D.
+    - family: Madan
+      given: Christopher R.
+    - family: Cabunoc Mayes
+      given: Abigail
+    - family: Moerman
+      given: Kevin M.
+    - family: Prins
+      given: Pjotr
+    - family: Ram
+      given: Karthik
+    - family: Rokem
+      given: Ariel
+    - family: Teal
+      given: Tracy K.
+    - family: Valls Guimera
+      given: Roman
+    - family: Vanderplas
+      given: Jacob T.
+  citation-key: smithJournalOpenSource2018
+  container-title: PeerJ Computer Science
+  container-title-short: PeerJ Comput. Sci.
+  DOI: 10.7717/peerj-cs.147
+  ISSN: 2376-5992
+  issued:
+    - year: 2018
+      month: 2
+      day: 12
+  language: en
+  license: http://creativecommons.org/licenses/by/4.0/
+  page: e147
+  source: DOI.org (Crossref)
+  title: 'Journal of Open Source Software (JOSS): design and first-year review'
+  title-short: Journal of Open Source Software (JOSS)
+  type: article-journal
+  URL: https://peerj.com/articles/cs-147
+  volume: '4'
+- id: publonsPublonsGlobalState2018
+  accessed:
+    - year: 2026
+      month: 12
+      day: 12
+  author:
+    - literal: Publons
+  citation-key: publonsPublonsGlobalState2018
+  DOI: 10.14322/publons.GSPR2018
+  edition: '0'
+  issued:
+    - year: 2018
+      month: 9
+      day: 7
+  language: en
+  publisher: Publons
+  publisher-place: London, UK
+  source: DOI.org (Crossref)
+  title: Publons' Global State Of Peer Review 2018
+  type: report
+  URL: https://publons.com/static/Publons-Global-State-Of-Peer-Review-2018.pdf
+- id: dolginPubMedCommonsCloses2018
+  accessed:
+    - year: 2026
+      month: 12
+      day: 12
+  author:
+    - family: Dolgin
+      given: Elie
+  citation-key: dolginPubMedCommonsCloses2018
+  container-title: Nature
+  DOI: 10.1038/d41586-018-01591-4
+  ISSN: 0028-0836, 1476-4687
+  issued:
+    - year: 2018
+      month: 2
+      day: 2
+  language: en
+  license: https://www.springernature.com/gp/researchers/text-and-data-mining
+  page: d41586-018-01591-4
+  source: DOI.org (Crossref)
+  title: PubMed Commons closes its doors to comments
+  type: article-journal
+  URL: https://www.nature.com/articles/d41586-018-01591-4

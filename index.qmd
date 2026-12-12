@@ -40,7 +40,8 @@ We welcome reviews of the argument and of the software. A review can be a
 quick test of the buttons, a comment on one paragraph or a full assessment of
 the argument in Sections [-@sec-intro] to [-@sec-discussion].
 
-1. Press "Write a review" in the banner at the top. You don't need an
+1. Press "Write a review" in the banner at the top, which reads "Write the
+   first review" until someone has reviewed the paper. You don't need an
    account to start: your draft is kept in your browser.
 2. Click any passage to attach a comment to it. The table, the figures and
    the equation take comments too. This paper contains all three partly so
@@ -89,7 +90,7 @@ Trust in journal peer review is also declining as the process struggles with
 modern pressures. Editors report increasing difficulty in finding reviewers
 as the number of published articles continues to grow
 [@hansonStrainScientificPublishing2024]. AI tools are now used to write papers
-[<!-- TODO cite DOI 10.48550/arXiv.2404.01268 "Mapping the Increasing Use of LLMs in Scientific Papers" -->]
+[@liangMappingIncreasingUse2024]
 and to review them [@liangMonitoringAIModifiedContent2024]. A journal's acceptance
 may therefore say less about how closely experts have reviewed the work. Closed
 review offers little transparency, so readers must trust a process they
@@ -107,8 +108,8 @@ review of preprints. These platforms keep their reviews apart from the paper
 they assess. The journal [Distill](https://distill.pub/) instead published its
 reviews as GitHub issues in each article's repository. Readers could raise new
 issues after publication and authors could revise the article in response.
-This model depended on a volunteer-run journal that stopped accepting
-submissions in 2021 [@teamDistillHiatus2021].
+This model depended on a volunteer-run journal, which went on hiatus in 2021
+[@teamDistillHiatus2021].
 
 The core inspiration for this extension was the WOMBAT 2017 keynote by
 @xieOpenaccessFastReproducible2017. It proposed a technical design for
@@ -170,9 +171,8 @@ relates to each.
 
 ## Design principles {#sec-principles}
 
-The design starts from the three goals that
-@xieOpenaccessFastReproducible2017 proposed for publishing papers
-(@sec-intro):
+The design takes three goals from the model of publishing that
+@xieOpenaccessFastReproducible2017 proposed (@sec-intro):
 
 - **Open**: reviews are written and read on the paper's own page, beside the
   text they discuss. Anyone can read them without an account.
@@ -195,8 +195,8 @@ discussed in @sec-limits.
   both cost nothing. Anyone with a GitHub account can review a paper from its
   own web page without an invitation or a journal account.
 - **Responsibility, respect and accountability**: reviews are signed by
-  default and reviewers confirm a code of conduct. Authors who hide a review
-  must post the reason, and the review stays readable unless it is spam
+  default and reviewers confirm a code of conduct. A review that the authors
+  hide is shown with their reason and stays readable unless it is spam
   (@sec-moderation).
 - **Collaboration, participation and inclusion**: authors, reviewers, and readers can
   reply in each review's discussion thread. Reviewers who would rather not be
@@ -234,12 +234,9 @@ submitted to a journal
 [@perelmanEntropyFormulaRicci2002; @perelmanRicciFlowSurgery2003; @perelmanFiniteExtinctionTime2003].
 Several groups of mathematicians checked it in detail, and
 @kleinerNotesPerelmansPapers2008 posted their notes publicly as their work
-progressed. The proof gained its
-standing from this open checking. The rules of the Clay Mathematics
-Institute's Millennium Prizes required a solution to be published in a
-refereed mathematics journal. In 2010 the institute still
-[offered Perelman the prize](https://www.claymath.org/wp-content/uploads/2022/06/Poincare-press-release.pdf)
-for the proof, which had never appeared in one.
+progressed. The proof gained its standing from this open checking, and in
+2010 it
+[earned Perelman a Millennium Prize](https://www.claymath.org/wp-content/uploads/2022/06/Poincare-press-release.pdf).
 
 Some publishers already review papers after publishing them.
 [F1000Research](https://f1000research.com/about) publishes an article before
@@ -328,8 +325,8 @@ approval. How many reviews each state should need is still open
 
 How the banner chooses its state. It asks each question in turn, and the
 first answer that settles it sets the state; the states run from most to
-least trusted. Teal means open reviews of this version ask for no changes,
-and sky blue that at least one does. Amber means only an earlier version has
+least trusted. Teal means this version has open reviews and none of them
+requests changes, and sky blue that at least one does. Amber means only an earlier version has
 open reviews, and indigo that a journal accepted this version (if it
 accepted another version, the pill is amber). Red means this version has not
 been reviewed.
@@ -489,9 +486,8 @@ nothing that identifies the reviewer.
 Reviews are signed by default. A signed review carries the reviewer's
 reputation, which is the strongest signal a reader has. Many reviewers are
 still reluctant to sign: in one five-journal pilot, only 8.1% of reviewers
-agreed to reveal their identity, and those who did had mostly recommended
-acceptance or minor revisions
-[@bravoEffectPublishingPeer2019]. Authors can therefore allow
+agreed to reveal their identity, and those who did gave more positive
+recommendations [@bravoEffectPublishingPeer2019]. Authors can therefore allow
 pseudonymous reviews, which reviewers post by choosing "Protect my identity"
 on the review form. The reviewer still signs in with GitHub, and accounts must
 be old enough to make throwaway reviewers costly. Pseudonyms differ between
@@ -502,8 +498,8 @@ find out who wrote it (@sec-service).
 ### Submitting and revising
 
 The form's "Preview" tab shows the review as it will be posted, so
-reviewers can check how readers will see it. Public feedback on a paper
-should be specific and constructive
+reviewers can check that it reads as specific and constructive feedback,
+which is what public comments on a paper should be
 [@francoiborraPromotingConstructiveFeedback2022].
 When the authors link a code of conduct, the reviewer confirms that they have
 read it before posting, which sets expectations for every review and
@@ -514,7 +510,8 @@ repository.
 
 Drafts are kept in the reviewer's browser until they submit, so a review can
 be written over several sittings. An unposted review never leaves the
-reviewer's computer. A posted review can be revised at any time.
+reviewer's computer. A posted review can be revised while the paper takes
+reviews (@sec-setup).
 A revision updates the review in place, and its earlier text stays in the
 discussion's history (@sec-storage). A returning reviewer who signs in finds their
 posted review in the form, and the banner's write button reads **Edit your
@@ -562,10 +559,11 @@ reviews, which is usually the repository that already holds its source. The
 optional `category` key names an existing discussion category to hold the
 reviews in place of the default General category (@sec-storage). The `scales` key chooses the questions
 that reviewers answer (@sec-scales), and `conduct` links the code of conduct
-that reviewers confirm before posting (@sec-moderation). Setting `open: false`
-stops new reviews, for example once the paper has enough reviews or the
-authors are no longer revising it. Earlier reviews stay on the banner, and its
-"Write a review" button reads "Not taking new reviews".
+that reviewers confirm before posting (@sec-moderation). The `guide` key links
+instructions for reviewers from the banner, as this paper links @sec-try.
+Setting `open: false` stops new reviews and revisions, for example once the
+authors are no longer revising the paper. Earlier reviews stay on the banner,
+and its "Write a review" button reads "Not taking new reviews".
 
 The repository must be public and have Discussions enabled. Authors also
 install the Open Peer Review GitHub App on it and add a policy file:
@@ -647,7 +645,8 @@ Authors need a way to deal with abusive reviews, and readers need to see when
 they use it. Authors can hide a review that breaks their code of conduct by
 labelling its discussion and posting the reason, which is one of *conduct*,
 *spam* or *off-topic*. The banner then reports, for example, "1 review hidden by the
-authors: code of conduct". A hidden review no longer counts towards the
+authors: code of conduct", and a review hidden without a reason is reported as
+such. A hidden review no longer counts towards the
 banner's state or scales, but it is not removed. It stays at the end of the
 list of reviews, collapsed, under the reason and the authors' explanation,
 and readers can expand it to read it in full. A review hidden as spam is
@@ -743,7 +742,7 @@ the [giscus](https://giscus.app) comment system, which adds comments to
 static pages by signing readers in with GitHub and storing their comments as
 discussions. Reviewing on GitHub is already familiar to authors of research
 software. The Journal of Open Source Software
-[<!-- TODO cite DOI 10.7717/peerj-cs.147 "Journal of Open Source Software (JOSS): design and first-year review" -->]
+[@smithJournalOpenSource2018]
 and [rOpenSci](https://ropensci.org/software-review/) review submissions in
 public GitHub issues.
 
@@ -815,7 +814,7 @@ or pseudonymous (@sec-writing). It updates a pseudonymous review with the same
 reviewer id rather than posting a second one. It refuses a pseudonymous review
 from an account that has already posted a signed one, so a reviewer cannot be
 counted twice by switching modes. Signed reviews bypass the service, so the
-review index counts only the most recently updated review from each account.
+review index counts only the most recently edited review from each account.
 
 The service takes these rules from the policy file on the repository's
 default branch (@sec-setup) rather than from the page. Anyone can copy a
@@ -823,9 +822,9 @@ static page and change the settings written into it, but only the paper's
 maintainers can change its repository. The settings in the page therefore
 decide only what the page shows.
 
-Running a service means holding three secrets: the app's private key for
-reading and posting reviews, the client secret for sign-in, and the key that
-derives reviewer ids. With the last key, whoever runs the service can compute
+Running a service means holding the app's private key for reading and posting
+reviews, the client secret for sign-in and, if it posts pseudonymous reviews,
+the key that derives reviewer ids. With that key, whoever runs the service can compute
 the id of any account and compare it with a review (@sec-identity).
 Authors or journals who run their own instance hold that key themselves
 instead of trusting the shared instance with it. The service sees a reader's
@@ -927,18 +926,18 @@ living document while readers see how far each version has been reviewed.
 Peer review relies on researchers giving their time, usually without pay or
 formal credit, and journals already struggle to find enough reviewers
 (@sec-intro). In closed review, an editor's invitation brings much of that
-time forward. Reviewers agree out of duty to their field and in the hope that
-others will review their own work in turn
-[<!-- TODO cite DOI 10.14322/publons.GSPR2018 "Global State of Peer Review 2018" -->].
+time forward. Reviewers agree because they see reviewing as part of their job
+and as a return for the reviews of their own work
+[@publonsPublonsGlobalState2018].
 Open post-publication review keeps these motives but loses the invitation
 that prompts them. PubMed Commons let published researchers comment on any
 paper in PubMed, and closed in 2018 because too few of them did
-[<!-- TODO cite DOI 10.1038/d41586-018-01591-4 "PubMed Commons closes its doors to comments" -->].
+[@dolginPubMedCommonsCloses2018].
 The chance to review a paper does not by itself produce reviews.
 
 Closed review has begun to credit its reviewers as well. Publishers and
-funders can add a review to the reviewer's ORCID record, showing only the
-journal or funder and the year, and the
+funders can add a review to the reviewer's ORCID record, often showing only
+the journal or funder and the year, and the
 [Web of Science Reviewer Recognition Service](https://clarivate.com/academia-government/scientific-and-academic-research/publisher-solutions/web-of-science-reviewer-recognition-service/),
 formerly Publons, records verified reviews in the same way. Such credit shows
 that someone reviewed but not what they wrote. Open review can offer more,
@@ -948,7 +947,8 @@ reviews, yet critical reviewers often prefer not to sign (@sec-identity). Credit
 to recognise a pseudonymous reviewer's work without revealing who they are.
 
 Community review platforms have restored the invitation in other forms. Peer
-Community In assigns each preprint a recommender who invites reviewers, and
+Community In has a recommender take charge of each preprint and invite
+reviewers, and
 PREreview holds live sessions in which a group reviews a preprint together.
 Both depend on knowing which papers need review, and on reviews being found
 after they are written. Reviews are now spread across many platforms and
@@ -1019,8 +1019,8 @@ work.
 
 The extension could contribute to the federated listing proposed in
 @sec-incentives. Each review service would publish a feed of the reviews it
-handles for a shared index to collect, and protocols such as COAR Notify or
-DocMaps could carry the same feeds to aggregators such as Sciety, where
+handles for a shared index to collect. The COAR Notify protocol and the
+DocMaps format could carry the same feeds to aggregators such as Sciety, where
 reviews of preprints are already collected. The index would keep a record of
 each review it collected, so that deleting a review from a paper's repository
 would no longer remove all trace of it.
