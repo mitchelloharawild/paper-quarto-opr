@@ -184,9 +184,31 @@ The design starts from the three goals that
   so reviewers can rerun its code and check that the results follow from it.
 
 The Recommendation on Open Science by @unescoUNESCORecommendationOpen2021
-sets out six broader principles for open science. They overlap with Xie's goals and add who can take part in
-review and how reviewers are held to account. The discussion assesses the
-design against each of them (@sec-limits).
+sets out six broader principles. They overlap with Xie's goals and add who
+can take part in review and how reviewers are held to account. The list below
+says how the extension applies each, and where it still falls short is
+discussed in @sec-limits.
+
+- **Transparency, scrutiny, critique and reproducibility**: reviews are public
+  discussions that state the reviewer's competing interests. Each review
+  records the version and commit of the paper it refers to, so its comments
+  can be checked against the source of that version.
+- **Equality of opportunities**: reviewing a paper and having one reviewed
+  both cost nothing. Anyone with a GitHub account can review a paper from its
+  own web page without an invitation or a journal account.
+- **Responsibility, respect and accountability**: reviews are signed by
+  default and reviewers confirm a code of conduct. Authors who hide a review
+  must post the reason, and the review stays readable unless it is spam
+  (@sec-moderation).
+- **Collaboration, participation and inclusion**: authors, reviewers, and readers can
+  reply in each review's discussion thread. Reviewers who would rather not be
+  identified can post a pseudonymous review.
+- **Flexibility**: authors choose the assessment scales and whether
+  pseudonymous reviews are allowed. Any HTML paper made with Quarto can use
+  the extension.
+- **Sustainability**: the extension and its service are open source, and
+  anyone can run their own service. Reviews are kept as GitHub Discussions, so
+  they remain readable even if the extension stops being maintained.
 
 ## Post-publication peer review {#sec-ppr}
 
@@ -298,7 +320,7 @@ The state is computed from the reviews and is never typed by the authors, so
 it cannot claim more than the reviews support (@fig-states). A version that
 nobody has reviewed says so in red, so that silence is never read as
 approval. How many reviews each state should need is still open
-(@sec-thresholds).
+(@sec-limits).
 
 ::: {#fig-states}
 
@@ -888,141 +910,115 @@ its comments even when its meaning has not changed.
 
 # Discussion {#sec-discussion}
 
+## Contribution {#sec-contribution}
+
 This paper has shown that open, post-publication review can be added
 to a paper made with Quarto without a journal and without a database or
-server run by its authors. The reviews are kept as GitHub Discussions in the
-paper's own repository, and the banner reports them for the version being
-read without reducing them to a verdict. The design still makes choices that
-limit who can take part and how far readers can trust the record. This paper
-is also the design's first test with reviewers, and its third scale asks how
-easily they could take part. Version 1.1 will report what their reviews found.
+server run by its authors. Of the goals set out by
+@xieOpenaccessFastReproducible2017, the design meets the first two directly
+(@sec-principles). Reviews are read beside the text they discuss, and they
+are kept in the paper's own repository rather than on a central platform.
+Reproducibility still depends on authors sharing code that reviewers can run,
+which the extension cannot ensure.
 
-## Principles and limitations {#sec-limits}
+Unlike the platforms that review preprints (@sec-intro), the extension keeps
+reviews attached to the paper across its versions. Each review is shown for
+the version it assessed, and its comments follow their passages into later
+versions. The banner reports the reviews of the version being read without
+reducing them to a verdict. Authors can therefore keep revising a paper as a
+living document while readers see how far each version has been reviewed.
+Whether readers will review papers in this way is not yet known. This paper
+is a first test, and its banner shows how it has been reviewed so far.
 
-UNESCO's six principles (@sec-principles) show both what the design achieves
-and where it falls short. Some of the shortfalls are deliberate trade-offs,
-and we explain why we accept them. We would like reviewers to probe all of
-them.
+## Limitations {#sec-limits}
 
-- **Transparency, scrutiny, critique and reproducibility.** Reviews are
-  public, and each records the version and commit of the paper it assessed
-  (@sec-storage). Readers still learn little about a reviewer's expertise
-  from a GitHub account, and competing interests are declared by reviewers
-  themselves. Reviewers can rerun a paper's code only when its authors share
-  the data and code it needs.
-- **Equality of opportunities.** Reviewing a paper and having one reviewed
-  both cost nothing, and neither needs an invitation or a journal account.
-  Reviewers do need a GitHub account. Authors of papers made with Quarto
-  typically keep their source under version control with git, and many
-  already host it on GitHub. Their readers in computational fields are likely
-  to have an account too. Readers in other fields may not, and creating one
-  is a step that some will not take. Reading the reviews needs no account.
-- **Responsibility, respect and accountability.** Reviews are signed by
-  default and reviewers confirm a code of conduct. Authors must give a reason
-  for hiding a review (@sec-moderation). For a self-published paper the
-  authors who moderate the reviews are also the people being reviewed.
-  Nothing technical stops them deleting a discussion in their own repository,
-  and a deleted review leaves no trace. The design trusts authors not to do
-  so until reviews are recorded outside their repository (@sec-future),
-  unless a journal keeps the reviews in a repository of its own.
-- **Collaboration, participation and inclusion.** Anyone can reply in a
-  review's discussion, and reviewers who would rather not be identified can
-  post a pseudonymous review (@sec-identity). Open participation still needs
-  participants. PubMed Commons let published researchers comment on any paper
-  in PubMed, and closed in 2018 because too few of them did
-  [<!-- TODO cite DOI 10.1038/d41586-018-01591-4 "PubMed Commons closes its doors to comments" -->].
-  A review also earns its reviewer little credit until it is recorded
-  somewhere that counts, such as with a DOI (@sec-future).
-- **Flexibility.** Authors choose the assessment scales and whether
-  pseudonymous reviews are allowed (@sec-setup), and any HTML paper made with
-  Quarto can use the extension. A paper made with Quarto can be rendered from
-  one source to several formats, so the reviews of its HTML version apply to
-  its PDF too. The PDF itself carries no banner, so its readers see the
-  reviews only if it links to the HTML version. Slides and dashboards have
-  not been tested.
-- **Sustainability.** The extension and its service are open source, and the
-  reviews remain readable as discussions even if the extension stops being
-  maintained. Sign-in, the review index and pseudonymous reviews still rely
-  on a hosted service. It is small and stateless, and authors can run their
-  own (@sec-service), but most will use the shared one.
+Some of the limitations below are deliberate trade-offs, and others are open
+questions. We would welcome reviewers' views on all of them.
 
-## Thresholds for the banner's states {#sec-thresholds}
+Self-published papers leave moderation to their authors, who are also the
+people being reviewed. Nothing technical stops authors deleting a discussion
+in their own repository, and a deleted review leaves no trace. The design
+trusts authors not to do so unless a journal keeps the reviews in a
+repository of its own (@sec-moderation).
 
-The banner's state turns on single reviews (@eq-state). One review of a
-version that asks for no changes makes it "Peer reviewed", and one request
-for changes makes it "Changes requested" whatever the other reviews say. The
-first rule lets a single reviewer mark a paper as reviewed. That reviewer
-could be a colleague of the authors, and the banner cannot tell an
-independent review from a friendly one when competing interests are
-self-declared.
+The banner's states rest on single reviews (@eq-state). One review that asks
+for no changes makes a version "Peer reviewed", even when its reviewer is a
+colleague of the authors. Requiring two or three such reviews would make the
+state harder to reach, much as F1000Research counts an article as reviewed
+once two reviewers approve it. "Changes requested" is a warning, so one
+review may rightly be enough to set it. That review then holds the version in
+this state until the next version, because the authors cannot answer it on
+the page.
 
-A threshold would ask for more agreement before the banner makes a claim.
-[F1000Research](https://f1000research.com/about) treats an article as having
-passed review once two reviewers approve it, or once one approves and two
-approve with reservations. The banner could likewise report "Peer reviewed"
-only once two or three reviewers of a version ask for no more than optional
-suggestions. Before then it would report how many reviewers the version has,
-which says less but claims nothing the reviews do not support.
+Reviewers need a GitHub account. Authors of papers made with Quarto
+typically keep their source under version control with git, and many already
+host it on GitHub. Their readers in computational fields are likely to have
+an account too. Readers in other fields may not, and creating one is a step
+that some will not take. Reading the reviews needs no account.
 
-"Changes requested" is a different case, because it warns readers rather
-than reassures them. A single request for changes is worth seeing even when
-other reviewers are satisfied, so one may rightly be enough. That one review
-then holds the version in the state until the authors publish another, and
-the authors have no way to show that they disagree. Responses to reviews
-(@sec-future) would let the state reflect whether the authors have answered
-the request. Requiring a majority instead would weigh reviewers against each
-other, which the banner otherwise avoids (@sec-ppr).
+A GitHub account also tells readers little about a reviewer's expertise, and
+a pseudonymous review tells them nothing about it.
 
-A threshold could be fixed or chosen by the authors. A fixed threshold gives
-the state the same meaning on every paper, as the built-in scales do for
-their terms (@sec-setup). Other questions follow from either choice, such as
-whether pseudonymous reviews and reviews that declare competing interests
-should count towards it. We would welcome reviewers' views on these
-thresholds.
+Open participation needs participants. PubMed Commons let published
+researchers comment on any paper in PubMed, and closed in 2018 because too
+few of them did
+[<!-- TODO cite DOI 10.1038/d41586-018-01591-4 "PubMed Commons closes its doors to comments" -->].
+Reviewers must find papers that need review on their own, and they receive
+no formal credit for the reviews they write.
+
+Sign-in, the review index and pseudonymous reviews rely on a hosted service.
+It is small and stateless, and authors can run their own (@sec-service), but
+most will use the shared one. Reviews are also spread across the repositories
+of the papers they assess, so readers cannot find every review written by
+one reviewer.
+
+Reviews are written on the HTML version of a paper. A PDF rendered from the
+same source has the same content, but it carries no banner, so its readers
+see the reviews only if it links to the HTML version. Slides and dashboards
+have not been tested, and pages made without Quarto cannot use the extension.
+
+Reviewers can check a paper's results against its code only if the authors
+share the data and code and the reviewer can run them. Running them may
+first require installing the software that the paper depends on.
 
 ## Future work {#sec-future}
 
-Several features are planned but not yet built, and we would welcome
-reviewers' views on which of them matter most.
+Archiving each review to Zenodo would give it a DOI and a record that the
+authors cannot delete. The DOI would also let reviewers cite their reviews as
+part of their work. The service could be told when a review is deleted, so
+that the banner counts deleted reviews alongside hidden ones.
 
-- **Responses to reviews**: authors would answer each review comment point
-  by point and say whether and how they revised the paper. Only the reviewer
-  would mark a point as resolved. The banner would report a new version as
-  "revised after review" only when it comes with such a response.
-- **A record outside the authors' repository**: archiving each review to
-  Zenodo would give it a DOI and a peer-review record that the authors cannot
-  delete. The service could also be notified when a review is deleted, so
-  that the banner counts deleted reviews alongside hidden ones.
-- **Federation and a shared index**: each service would publish a signed
-  feed of the reviews it handles, and a separate index would collect these
-  feeds. Readers could then find every review of a paper, or every review by
-  one reviewer, across all papers that use the extension. Existing protocols
-  such as COAR Notify or DocMaps could carry the feeds to aggregators such as
-  Sciety.
-- **Reviewer reputation**: signed reviewers could link their ORCID record, so
-  readers can see their publications beside their review. A pseudonymous
-  reviewer could choose to keep one pseudonym across papers and build a
-  reputation without revealing who they are, as they can on PREreview. Linked
-  reviews make a reviewer easier to identify from their writing, so linking
-  would always be optional.
-- **Reproducing results in the browser**: review mode could run the paper's
-  code in the reader's browser with
-  [webR](https://docs.r-wasm.org/webr/latest/) or
-  [Pyodide](https://pyodide.org/), in a reproducible environment that the
-  authors configure. Reviewers could then check that the results follow from
-  the code without installing anything. Code that is hidden in the paper
-  could be shown in review mode as collapsed blocks, so reviewers can read
-  it beside the results it produces.
-- **Finding reviewers**: an invitation flow would let authors ask specific
-  people to review, and the banner would show which reviewers were invited.
-  Listing papers that need review on discovery services would help reviewers
-  find them.
-- **Use outside Quarto**: only the Lua filter is specific to Quarto, and
-  the browser script and the service are not. Packaging the browser script
-  as a standard web component would let any HTML page accept reviews,
-  including papers made with other tools or written by hand. The component
-  would compute the block identifiers in the browser, and the service could
-  supply the details that the filter now looks up at render time.
+Authors could respond to each review point by point, with only the reviewer
+able to mark a point as resolved. The banner could then show whether a
+request for changes has been addressed. The number of reviews that each state
+needs could also become a setting in the policy file.
+
+Signed reviewers could link their ORCID record, so that readers can see their
+publications beside the review. A pseudonymous reviewer could choose to keep
+one pseudonym across papers and build a reputation without revealing who they
+are, as they can on PREreview. Linked reviews make a reviewer easier to
+identify from their writing, so linking would always be optional.
+
+An invitation flow would let authors ask specific people to review, and the
+banner would show which reviewers were invited. Listing papers that need
+review on discovery services would help reviewers find them.
+
+Each service could publish a signed feed of the reviews it handles for a
+shared index to collect. Readers could then find every review of a paper, or
+every review by one reviewer, across all papers that use the extension.
+Protocols such as COAR Notify or DocMaps could carry the same feeds to
+aggregators such as Sciety.
+
+Only the Lua filter is specific to Quarto, so packaging the browser script as
+a standard web component would let any HTML page accept reviews. The
+component would compute the block identifiers in the browser, and the service
+would supply what the filter now looks up at render time.
+
+Review mode could run a paper's code in the reader's browser with
+[webR](https://docs.r-wasm.org/webr/latest/) or
+[Pyodide](https://pyodide.org/), in an environment that the authors
+configure. Code that the paper hides could then be shown as collapsed blocks
+beside the results it produces.
 
 # Acknowledgements {.unnumbered}
 
