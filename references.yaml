@@ -93,13 +93,16 @@ references:
     - family: Xie
       given: Yihui
   citation-key: xieOpenaccessFastReproducible2017
-  event-title: 'WOMBAT 2017: Reproducible Data Analysis'
+  event-place: Melbourne
+  event-title: WOMBAT MeDaScIn
   genre: Keynote
   issued:
     - year: 2017
+      month: 6
+      day: 2
   title: Towards an open-access, fast, and reproducible journal
   type: speech
-  URL: https://slides.yihui.name/2017-DSM-Journal-Yihui-Xie.html
+  URL: https://slides.yihui.org/2017-DSM-Journal-Yihui-Xie.html
 - id: hansonStrainScientificPublishing2024
   accessed:
     - year: 2026
@@ -162,17 +165,17 @@ references:
     - family: Zou
       given: James Y.
   citation-key: liangMonitoringAIModifiedContent2024
-  DOI: 10.48550/ARXIV.2403.07183
+  collection-title: Proceedings of Machine Learning Research
+  container-title: Proceedings of the 41st International Conference on Machine Learning
   issued:
     - year: 2024
-  license: arXiv.org perpetual, non-exclusive license
-  publisher: arXiv
-  source: DOI.org (Datacite)
+  page: 29575-29620
+  publisher: PMLR
   title: 'Monitoring AI-Modified Content at Scale: A Case Study on the Impact of ChatGPT on AI Conference Peer Reviews'
   title-short: Monitoring AI-Modified Content at Scale
-  type: article
-  URL: https://arxiv.org/abs/2403.07183
-  version: '4'
+  type: paper-conference
+  URL: https://proceedings.mlr.press/v235/liang24b.html
+  volume: 235
 - id: smithOpeningBMJPeer1999
   accessed:
     - year: 2026
