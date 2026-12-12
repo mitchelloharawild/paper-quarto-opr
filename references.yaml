@@ -341,3 +341,30 @@ references:
   type: article-journal
   URL: http://www.msp.org/gt/2008/12-5/p03.xhtml
   volume: '12'
+- id: helbingHowCreateInnovation2011
+  accessed:
+    - year: 2026
+      month: 12
+      day: 12
+  author:
+    - family: Helbing
+      given: D.
+    - family: Balietti
+      given: S.
+  citation-key: helbingHowCreateInnovation2011
+  container-title: The European Physical Journal Special Topics
+  container-title-short: Eur. Phys. J. Spec. Top.
+  DOI: 10.1140/epjst/e2011-01403-6
+  ISSN: 1951-6355, 1951-6401
+  issue: '1'
+  issued:
+    - year: 2011
+      month: 5
+  language: en
+  license: http://www.springer.com/tdm
+  page: 101–136
+  source: DOI.org (Crossref)
+  title: How to create an innovation accelerator
+  type: article-journal
+  URL: http://link.springer.com/10.1140/epjst/e2011-01403-6
+  volume: '195'

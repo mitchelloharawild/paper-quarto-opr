@@ -159,7 +159,7 @@ seven recurring traits, and @tbl-traits shows how quarto-opr
 relates to each.
 
 | Trait | In quarto-opr |
-|---|---|
+|:--|:--------|
 | Open identities | Reviews are signed by default, which means they are posted from the reviewer's own GitHub account. Authors can also allow pseudonymous reviews (@sec-identity). |
 | Open reports | Every review is a public GitHub Discussion that is shown beside the paper. |
 | Open participation | Anyone with a GitHub account can review the paper without an invitation. |
@@ -168,7 +168,7 @@ relates to each.
 | Open final-version commenting | A paper has no final version. Every version can be reviewed, and the banner separates reviews of the current version from reviews of earlier ones. |
 | Open platforms | Partly. Review does not depend on any journal, but it takes place on the paper's own page rather than on a separate review platform. |
 
-: Ross-Hellauer's seven traits of open peer review, and how quarto-opr relates to each. {#tbl-traits}
+: Ross-Hellauer's seven traits of open peer review, and how quarto-opr relates to each. {#tbl-traits tbl-colwidths="[24,76]"}
 
 ## Design principles {#sec-principles}
 
@@ -422,25 +422,17 @@ and the NIH's simplified review framework both settled on a similar pair. An
 eLife assessment is one statement agreed by the editor and reviewers, whereas
 quarto-opr shows each reviewer's terms separately (@sec-ppr).
 
-This paper asks three questions (@tbl-scales). The review form shows each
-question with the definitions of its terms (@fig-form).
-
-| Scale | Question | Terms, best first |
-|---|---|---|
-| Contribution | What does it add, relative to existing work and to its own stated aims? | Substantial, Clear, Useful, Marginal, Not evident |
-| Clarity | Can a reader in the field follow it and apply it? | Exemplary, Clear, Adequate, Hard to follow, Unclear |
-| Ease of trying it (custom) | How easily could you sign in, write and submit a review on this page? | Effortless, Smooth, Bumpy, Blocked |
-
-: The assessment scales on this paper. {#tbl-scales}
+This paper asks three questions, and the review form shows each with the
+definitions of its terms (@fig-form).
 
 ::: {#fig-form}
 
 ```{=html}
-<div class="opr-mock-form" aria-label="Mock-up of the assessment part of the review form"><div class="rv-field rv-scales"><p class="rv-field-label">Assessment</p><p class="rv-field-hint">Optional. Choose a term for each question you can judge.</p><fieldset class="rv-scale" data-scale="clarity" aria-describedby="opr-form-clarity-q opr-form-clarity-means"><legend class="rv-scale-label">Clarity</legend><p class="rv-scale-question" id="opr-form-clarity-q">Can a reader in the field follow it and apply it?</p><div class="rv-scale-options"><label class="rv-scale-option" title="A model of clear writing and presentation." data-means="A model of clear writing and presentation."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Exemplary"><span class="rv-scale-term">Exemplary</span></label><label class="rv-scale-option" title="Easy to follow; figures support the text." data-means="Easy to follow; figures support the text."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Clear" checked><span class="rv-scale-term">Clear</span></label><label class="rv-scale-option" title="Followable with some effort." data-means="Followable with some effort."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Adequate"><span class="rv-scale-term">Adequate</span></label><label class="rv-scale-option" title="Key steps or definitions are missing or confusing." data-means="Key steps or definitions are missing or confusing."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Hard to follow"><span class="rv-scale-term">Hard to follow</span></label><label class="rv-scale-option" title="The main argument cannot be followed." data-means="The main argument cannot be followed."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Unclear"><span class="rv-scale-term">Unclear</span></label><label class="rv-scale-option rv-scale-none"><input type="radio" class="rv-scale-input" name="opr-form-clarity" value=""><span class="rv-scale-term">Not assessed</span></label></div><p class="rv-scale-means" id="opr-form-clarity-means" aria-live="polite">Easy to follow; figures support the text.</p></fieldset><fieldset class="rv-scale" data-scale="try-it" aria-describedby="opr-form-try-it-q opr-form-try-it-means"><legend class="rv-scale-label">Ease of trying it</legend><p class="rv-scale-question" id="opr-form-try-it-q">How easily could you sign in, write and submit a review on this page?</p><div class="rv-scale-options"><label class="rv-scale-option" title="Every step worked first time, without reading any instructions." data-means="Every step worked first time, without reading any instructions."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Effortless"><span class="rv-scale-term">Effortless</span></label><label class="rv-scale-option" title="Worked, with a moment of hesitation or a glance at the guidance." data-means="Worked, with a moment of hesitation or a glance at the guidance."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Smooth" checked><span class="rv-scale-term">Smooth</span></label><label class="rv-scale-option" title="Worked in the end, but something was confusing or broke along the way." data-means="Worked in the end, but something was confusing or broke along the way."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Bumpy"><span class="rv-scale-term">Bumpy</span></label><label class="rv-scale-option" title="I could not post a review; I&#x27;ve described what stopped me." data-means="I could not post a review; I&#x27;ve described what stopped me."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Blocked"><span class="rv-scale-term">Blocked</span></label><label class="rv-scale-option rv-scale-none"><input type="radio" class="rv-scale-input" name="opr-form-try-it" value=""><span class="rv-scale-term">Not assessed</span></label></div><p class="rv-scale-means" id="opr-form-try-it-means" aria-live="polite">Worked, with a moment of hesitation or a glance at the guidance.</p></fieldset></div></div>
+<div class="opr-mock-form" aria-label="Mock-up of the assessment part of the review form"><div class="rv-field rv-scales"><p class="rv-field-label">Assessment</p><p class="rv-field-hint">Optional. Choose a term for each question you can judge.</p><fieldset class="rv-scale" data-scale="contribution" aria-describedby="opr-form-contribution-q opr-form-contribution-means"><legend class="rv-scale-label">Contribution</legend><p class="rv-scale-question" id="opr-form-contribution-q">What does it add, relative to existing work and to its own stated aims?</p><div class="rv-scale-options"><label class="rv-scale-option" title="Changes how others will approach the problem." data-means="Changes how others will approach the problem."><input type="radio" class="rv-scale-input" name="opr-form-contribution" value="Substantial"><span class="rv-scale-term">Substantial</span></label><label class="rv-scale-option" title="A definite advance, replication or negative result others should know about." data-means="A definite advance, replication or negative result others should know about."><input type="radio" class="rv-scale-input" name="opr-form-contribution" value="Clear" checked><span class="rv-scale-term">Clear</span></label><label class="rv-scale-option" title="Adds something of value to a narrower audience." data-means="Adds something of value to a narrower audience."><input type="radio" class="rv-scale-input" name="opr-form-contribution" value="Useful"><span class="rv-scale-term">Useful</span></label><label class="rv-scale-option" title="Little beyond what is already known." data-means="Little beyond what is already known."><input type="radio" class="rv-scale-input" name="opr-form-contribution" value="Marginal"><span class="rv-scale-term">Marginal</span></label><label class="rv-scale-option" title="The paper does not establish what it adds." data-means="The paper does not establish what it adds."><input type="radio" class="rv-scale-input" name="opr-form-contribution" value="Not evident"><span class="rv-scale-term">Not evident</span></label><label class="rv-scale-option rv-scale-none"><input type="radio" class="rv-scale-input" name="opr-form-contribution" value=""><span class="rv-scale-term">Not assessed</span></label></div><p class="rv-scale-means" id="opr-form-contribution-means" aria-live="polite">A definite advance, replication or negative result others should know about.</p></fieldset><fieldset class="rv-scale" data-scale="clarity" aria-describedby="opr-form-clarity-q opr-form-clarity-means"><legend class="rv-scale-label">Clarity</legend><p class="rv-scale-question" id="opr-form-clarity-q">Can a reader in the field follow it and apply it?</p><div class="rv-scale-options"><label class="rv-scale-option" title="A model of clear writing and presentation." data-means="A model of clear writing and presentation."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Exemplary"><span class="rv-scale-term">Exemplary</span></label><label class="rv-scale-option" title="Easy to follow; figures support the text." data-means="Easy to follow; figures support the text."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Clear" checked><span class="rv-scale-term">Clear</span></label><label class="rv-scale-option" title="Followable with some effort." data-means="Followable with some effort."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Adequate"><span class="rv-scale-term">Adequate</span></label><label class="rv-scale-option" title="Key steps or definitions are missing or confusing." data-means="Key steps or definitions are missing or confusing."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Hard to follow"><span class="rv-scale-term">Hard to follow</span></label><label class="rv-scale-option" title="The main argument cannot be followed." data-means="The main argument cannot be followed."><input type="radio" class="rv-scale-input" name="opr-form-clarity" value="Unclear"><span class="rv-scale-term">Unclear</span></label><label class="rv-scale-option rv-scale-none"><input type="radio" class="rv-scale-input" name="opr-form-clarity" value=""><span class="rv-scale-term">Not assessed</span></label></div><p class="rv-scale-means" id="opr-form-clarity-means" aria-live="polite">Easy to follow; figures support the text.</p></fieldset><fieldset class="rv-scale" data-scale="try-it" aria-describedby="opr-form-try-it-q opr-form-try-it-means"><legend class="rv-scale-label">Ease of trying it</legend><p class="rv-scale-question" id="opr-form-try-it-q">How easily could you sign in, write and submit a review on this page?</p><div class="rv-scale-options"><label class="rv-scale-option" title="Every step worked first time, without reading any instructions." data-means="Every step worked first time, without reading any instructions."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Effortless"><span class="rv-scale-term">Effortless</span></label><label class="rv-scale-option" title="Worked, with a moment of hesitation or a glance at the guidance." data-means="Worked, with a moment of hesitation or a glance at the guidance."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Smooth" checked><span class="rv-scale-term">Smooth</span></label><label class="rv-scale-option" title="Worked in the end, but something was confusing or broke along the way." data-means="Worked in the end, but something was confusing or broke along the way."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Bumpy"><span class="rv-scale-term">Bumpy</span></label><label class="rv-scale-option" title="I could not post a review; I&#x27;ve described what stopped me." data-means="I could not post a review; I&#x27;ve described what stopped me."><input type="radio" class="rv-scale-input" name="opr-form-try-it" value="Blocked"><span class="rv-scale-term">Blocked</span></label><label class="rv-scale-option rv-scale-none"><input type="radio" class="rv-scale-input" name="opr-form-try-it" value=""><span class="rv-scale-term">Not assessed</span></label></div><p class="rv-scale-means" id="opr-form-try-it-means" aria-live="polite">Worked, with a moment of hesitation or a glance at the guidance.</p></fieldset></div></div>
 ```
 
-Two of this paper's scales on the review form. The definition of the
-chosen term appears beneath each scale, and "Not assessed" leaves the scale
+This paper's three scales on the review form, each with its question and
+terms, best first. The definition of the chosen term appears beneath each scale, and "Not assessed" leaves the scale
 out of the review.
 
 :::
@@ -551,15 +543,28 @@ Earlier reviews stay on the banner, and its **Write a review** button reads
 "Not taking new reviews".
 
 The repository must be public and have Discussions enabled. Authors also
-install the Open Peer Review GitHub App on it and list their site's address in
-`.github/peer-review.json`, which allows readers of that site to sign in. The
-same file decides whether pseudonymous reviews are allowed (@sec-identity).
+install the Open Peer Review GitHub App on it and add a policy file:
+
+```{.json filename=".github/peer-review.json"}
+{
+  "origins": ["https://owner.github.io"],
+  "protected": { "allow": true, "minAccountAgeDays": 90 },
+  "blocked": []
+}
+```
+
+The `origins` list names the sites whose readers may sign in. The `protected`
+entry decides whether pseudonymous reviews are allowed and how old a
+pseudonymous reviewer's GitHub account must be (@sec-identity). The `blocked`
+list holds the pseudonymous reviewers that the authors have stopped from
+posting (@sec-moderation). The policy lives in the authors' repository
+rather than in the review service, so authors change it with a commit.
 
 ### Choosing the scales
 
-What matters in an assessment differs between papers, so authors choose the
-scales for their own
-[<!-- TODO cite DOI 10.1140/epjst/e2011-01403-6 "How to create an innovation accelerator" -->].
+Earlier proposals let each journal choose its own rating criteria to suit its
+focus [@helbingHowCreateInnovation2011]. What matters in an assessment also
+differs between papers, so here the authors choose the scales for their own.
 Built-in scales mean the same thing on every paper, which helps readers who
 compare papers, so authors should prefer them. This paper describes a design
 rather than an analysis, so it swaps *soundness* for the built-in *clarity*
@@ -615,12 +620,17 @@ Authors need a way to deal with abusive reviews, and readers need to see when
 they use it. Authors can hide a review that breaks their code of conduct by
 labelling its discussion and posting the reason, which is one of *conduct*,
 *spam* or *off-topic*. The banner then reports, for example, "1 review hidden by the
-authors: code of conduct", and readers can still open the review unless it
-was hidden as spam. Disagreeing with a review is not a reason to hide it.
+authors: code of conduct". A hidden review no longer counts towards the
+banner's state or scales, but it is not removed. It stays at the end of the
+list of reviews, collapsed, under the reason and the authors' explanation,
+and readers can expand it to read it in full. A review hidden as spam is
+not shown, only linked to its discussion on GitHub. Disagreeing with a
+review is not a reason to hide it.
 
 Authors can also stop a reviewer from posting again. The author of a signed
 review is blocked through GitHub's own blocking, and a pseudonymous reviewer
-by adding their reviewer id to `.github/peer-review.json`. Authors can edit
+by adding their reviewer id to the `blocked` list of the policy file
+(@sec-setup). Authors can edit
 any discussion in their repository, so a review edited by anyone other than
 its reviewer is marked as such wherever it is shown. Deleting a review leaves
 no trace, which the design does not yet address (@sec-limits).
@@ -638,27 +648,28 @@ stored as GitHub Discussions in the paper's own repository, where they can be
 read and answered without the extension. The extension has three parts
 (@fig-architecture):
 
-- **The render filter** is a Lua filter that prepares the page when the paper
-  is rendered (@sec-filter).
+- **The Lua filter** prepares the page when the paper is rendered
+  (@sec-filter).
 - **The browser script** draws the banner and the review form in the
   reader's browser, and posts reviews to GitHub with the reader's own token
   (@sec-script).
 - **The review service** is small and stateless, and does the few things
   that a static page cannot do alone (@sec-service).
 
-```{mermaid}
-%%| label: fig-architecture
-%%| fig-cap: "The parts of quarto-opr. Only sign-in, the review index and pseudonymous posting go through the service; everything else runs in the reader's browser against GitHub."
-flowchart LR
-  A["Quarto render<br/>(opr.lua filter)"] -->|"HTML with banner,<br/>config and block ids"| B["Paper page<br/>(review.js)"]
-  B -->|"sign in"| S["OPR service<br/>(stateless)"]
-  S -->|"token scoped<br/>to one repo"| B
-  B -->|"post or update review"| G[("GitHub Discussions<br/>in the paper's repo")]
-  S -->|"review index"| B
-  G --> S
+::: {#fig-architecture}
+
+```{=html}
+<div class="opr-arch-scroll"><svg class="opr-arch-svg" viewBox="0 0 840 424" role="img" aria-label="The parts of quarto-opr in four stages, with a column for where each part runs. Authoring: at Quarto render, the Lua filter writes the paper content. Reading: the review service reads the discussions and gives the banner and sidebar the review index. Authentication: the service&#x27;s token exchange verifies the sign-in with GitHub OAuth and gives the token to the reader&#x27;s browser. Reviewing: the review form posts a signed review straight to Discussions with the reader&#x27;s token, or sends a pseudonymous review to the service, which posts it as the app."><defs><marker id="opr-arch-head" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="opr-arch-mk" d="M0 0.5 L7 4 L0 7.5 Z"/></marker><marker id="opr-arch-head-acc" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="opr-arch-mk-acc" d="M0 0.5 L7 4 L0 7.5 Z"/></marker></defs><rect class="opr-arch-zone" x="126.5" y="0.5" width="116" height="423" rx="12"/><rect class="opr-arch-zone" x="288.5" y="0.5" width="156" height="423" rx="12"/><rect class="opr-arch-zone" x="498.5" y="0.5" width="156" height="423" rx="12"/><rect class="opr-arch-zone" x="708.5" y="0.5" width="131" height="423" rx="12"/><path class="opr-arch-stagesep" d="M0 132 H840 M0 212 H840 M0 292 H840"/><text class="opr-arch-stage" x="2" y="98">Authoring</text><text class="opr-arch-stage" x="2" y="178">Reading</text><text class="opr-arch-stage" x="2" y="258">Authentication</text><text class="opr-arch-stage" x="2" y="358">Reviewing</text><g text-anchor="middle"><text class="opr-arch-ct" x="184" y="23">Quarto render</text><text class="opr-arch-s" x="184" y="40">opr.lua</text><text class="opr-arch-ct" x="366" y="23">Reader's browser</text><text class="opr-arch-s" x="366" y="40">review.js</text><text class="opr-arch-ct" x="576" y="23">Review service</text><text class="opr-arch-s" x="576" y="40">ghcr.io/…/opr-service</text><text class="opr-arch-ct" x="773.5" y="23">Paper source</text><text class="opr-arch-s" x="773.5" y="40">GitHub repo</text><rect class="opr-arch-box" x="136" y="70" width="96" height="44" rx="10"/><text class="opr-arch-t" x="184" y="96.5">Lua filter</text><rect class="opr-arch-box" x="296" y="70" width="140" height="44" rx="10"/><text class="opr-arch-t" x="366" y="96.5">Paper content</text><path class="opr-arch-ln" d="M232 92 H292" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="264" y="86">writes</text><rect class="opr-arch-box" x="296" y="150" width="140" height="44" rx="10"/><text class="opr-arch-t" x="366" y="176.5">Banner and sidebar</text><rect class="opr-arch-box" x="506" y="150" width="140" height="44" rx="10"/><text class="opr-arch-t" x="576" y="176.5">Review index</text><rect class="opr-arch-box" x="715" y="150" width="117" height="44" rx="10"/><text class="opr-arch-t" x="773.5" y="176.5">Discussions</text><path class="opr-arch-ln" d="M506 172 H440" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="471" y="166">reviews</text><path class="opr-arch-ln" d="M715 172 H650" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="680.5" y="166">reads</text><rect class="opr-arch-box" x="296" y="230" width="140" height="44" rx="10"/><text class="opr-arch-t" x="366" y="256.5">Sign-in</text><rect class="opr-arch-box" x="506" y="230" width="140" height="44" rx="10"/><text class="opr-arch-t" x="576" y="256.5">Token exchange</text><rect class="opr-arch-box" x="715" y="230" width="117" height="44" rx="10"/><text class="opr-arch-t" x="773.5" y="256.5">GitHub OAuth</text><path class="opr-arch-ln" d="M506 252 H440" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="471" y="246">token</text><path class="opr-arch-ln" d="M650 252 H711" marker-start="url(#opr-arch-head)" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="680.5" y="246">verify</text><rect class="opr-arch-box" x="296" y="306" width="140" height="92" rx="10"/><text class="opr-arch-t" x="366" y="356.5">Review form</text><rect class="opr-arch-box" x="506" y="354" width="140" height="44" rx="10"/><text class="opr-arch-t" x="576" y="380.5">Pseudonymous post</text><rect class="opr-arch-box" x="715" y="306" width="117" height="92" rx="10"/><text class="opr-arch-t" x="773.5" y="356.5">Discussions</text><path class="opr-arch-ln opr-arch-acc" d="M436 326 H711" marker-end="url(#opr-arch-head-acc)"/><text class="opr-arch-la" x="575.5" y="320">signed review, with the reader's token</text><path class="opr-arch-ln" d="M436 376 H502" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="471" y="370">review</text><path class="opr-arch-ln" d="M646 376 H711" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="680.5" y="370">as app</text></g></svg></div>
 ```
 
-## The render filter {#sec-filter}
+The parts of quarto-opr in the four stages of review, with a column for
+where each part runs. A signed review goes straight from the reader's
+browser to GitHub. The service is used only to read the reviews, to sign in
+and to post pseudonymous reviews.
+
+:::
+
+## The Lua filter {#sec-filter}
 
 The filter runs each time the paper is rendered and writes everything the
 browser script needs into the page. It reads the `opr` configuration and
@@ -680,7 +691,7 @@ equation, code block or callout) is given an identifier derived from its text. T
 identifier is the start of a SHA-1 hash of the block's content, so editing
 one paragraph does not change the identifiers of the others, and the
 comments attached to them stay in place. Each block also gets a label such
-as "The render filter · para 3" that identifies it in the review's text on
+as "The Lua filter · para 3" that identifies it in the review's text on
 GitHub. Tables and figures that already have a cross-reference label keep it
 as their identifier. A comment on a paragraph that is later rewritten keeps
 the text it quoted, so readers can still see what the reviewer was
@@ -846,7 +857,7 @@ most.
   people to review, and the banner would show which reviewers were invited.
   Listing papers that need review on discovery services would help reviewers
   find them.
-- **Use outside Quarto**: only the render filter is specific to Quarto, and
+- **Use outside Quarto**: only the Lua filter is specific to Quarto, and
   the browser script and the service are not. Packaging the browser script
   as a standard web component would let any HTML page accept reviews,
   including papers made with other tools or written by hand. The component

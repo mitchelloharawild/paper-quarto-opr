@@ -103,3 +103,22 @@
 .opr-mock img.figure-img { margin-bottom: 0; }
 /* A pseudonymous reviewer's silhouette, coloured as in the live banner */
 .opr-mock .rv-avatar-protected { background: var(--rv-banner-line); color: var(--rv-banner-faint); }
+
+/* The architecture (fig-architecture): a column for where each part runs and a
+   row for each stage of review. Drawn as one SVG that scales down to fit, with
+   a minimum width below which it scrolls sideways, as the decision tree does. */
+.opr-arch-scroll { overflow-x: auto; padding: 0.5rem 0; }
+.opr-arch-svg { display: block; width: 100%; min-width: 600px; max-width: 840px; height: auto; margin: 0 auto; font-family: inherit; }
+.opr-arch-zone { fill: var(--rv-banner-bg); stroke: var(--rv-banner-border); }
+.opr-arch-stagesep { stroke: var(--rv-banner-border); stroke-width: 1.5; }
+.opr-arch-box { fill: var(--rv-banner-line); }
+.opr-arch-stage { fill: var(--rv-banner-text); font-size: 16px; font-weight: 700; }
+.opr-arch-ct { fill: var(--rv-banner-text); font-size: 15px; font-weight: 600; }
+.opr-arch-t { fill: var(--rv-banner-text); font-size: 13px; font-weight: 600; }
+.opr-arch-s { fill: var(--rv-banner-muted); font-size: 12px; font-weight: 400; }
+.opr-arch-l { fill: var(--rv-banner-muted); font-size: 12px; }
+.opr-arch-la { fill: var(--rv-accent); font-size: 12px; font-weight: 600; }
+.opr-arch-ln { fill: none; stroke: var(--rv-banner-faint); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.opr-arch-ln.opr-arch-acc { stroke: var(--rv-accent); stroke-width: 2; }
+.opr-arch-mk { fill: var(--rv-banner-faint); }
+.opr-arch-mk-acc { fill: var(--rv-accent); }
