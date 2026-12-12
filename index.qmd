@@ -38,8 +38,7 @@ form (@sec-try).
 
 We welcome reviews of the argument and of the software. A review can be a
 quick test of the buttons, a comment on one paragraph or a full assessment of
-the argument in Sections [-@sec-intro] to [-@sec-discussion]. Every review
-tells us something about whether the extension works.
+the argument in Sections [-@sec-intro] to [-@sec-discussion].
 
 1. Press **Write a review** in the banner at the top. You don't need an
    account to start: your draft is kept in your browser.
@@ -115,8 +114,8 @@ submissions in 2021 [@teamDistillHiatus2021].
 The core inspiration for this extension was the WOMBAT 2017 keynote by
 @xieOpenaccessFastReproducible2017. It proposed a technical design for
 open, decentralised and reproducible publishing with papers written in R
-Markdown and hosted on GitHub. R Markdown and Quarto have since made such
-papers easy to write and publish. Unlike most journal papers, which are
+Markdown and hosted on GitHub. Such papers have since become easy to write
+and publish with R Markdown and Quarto. Unlike most journal papers, which are
 rarely revised once published, they can be maintained like software as living
 documents. Reviewing these papers still depends on the platforms above.
 
@@ -179,8 +178,7 @@ The design starts from the three goals that
 - **Open**: reviews are written and read on the paper's own page, beside the
   text they discuss. Anyone can read them without an account.
 - **Decentralised**: each paper and its reviews are stored in the paper's own
-  repository rather than on a central platform. No single service holds every
-  paper and its reviews.
+  repository rather than on a central platform.
 - **Reproducible**: the paper is rendered from source in a public repository,
   so reviewers can rerun its code and check that the results follow from it.
 
@@ -238,9 +236,10 @@ submitted to a journal
 Several groups of mathematicians checked it in detail, and
 @kleinerNotesPerelmansPapers2008 posted their notes publicly as their work
 progressed. The proof gained its
-standing from this open checking. In 2010 the Clay Mathematics Institute
-offered Perelman a Millennium Prize for the proof even though it had never
-appeared in a journal. He declined the prize.
+standing from this open checking. The rules of the Clay Mathematics
+Institute's Millennium Prizes required a solution to be published in a
+refereed mathematics journal. In 2010 the institute still offered Perelman
+the prize for the proof, which had never appeared in one.
 
 Without a publication decision to make, there is no need to combine the
 reviews into a single verdict. A reviewer may still choose to combine them
@@ -341,8 +340,7 @@ competing interests, with links to their review.
 
 The banner is also the way into every other review tool. **Read reviews**
 opens the sidebar and **Write a review** opens the review form, so the tools
-stay out of the way until a reader wants them and the paper stays the focus
-of the page.
+stay out of the way until a reader wants them.
 
 ### The review sidebar
 
@@ -406,7 +404,7 @@ can be narrowed to the section being read, as in the reading sidebar.
 ### The overall assessment {#sec-scales}
 
 The form's **Summary** tab holds the reviewer's view of the paper as a whole.
-Its three parts serve different purposes. The written summary, in Markdown,
+The written summary, in Markdown,
 gives that view in the reviewer's own words. A term on each assessment scale
 lets readers compare reviewers in the banner. A request tells the authors
 what the reviewer asks of them.
@@ -484,7 +482,7 @@ reviewers can check how readers will see it. Public feedback on a paper
 should be specific and constructive
 [<!-- TODO cite DOI 10.7554/eLife.78424 "Promoting constructive feedback on preprints with the FAST principles" -->].
 When the authors link a code of conduct, the reviewer confirms that they have
-read it before posting, which sets expectations before anyone writes and
+read it before posting, which sets expectations for every review and
 gives the authors a stated basis for hiding a review (@sec-moderation).
 Submitting asks the reviewer to sign in with GitHub if they
 have not already, and then posts the review as a discussion in the paper's
@@ -644,19 +642,26 @@ the authors cannot delete them.
 
 The extension is designed so that a paper with review remains a static web
 page. It needs no database and no server run by the authors. Reviews are
-stored as GitHub Discussions in the paper's own repository, where they can be
-read and answered without the extension. The extension has three parts
-(@fig-architecture):
+stored as GitHub Discussions in the paper's own repository, and a small
+review service does only what a static page cannot do alone. The service
+stores nothing, so any instance of it can serve any paper, and authors or
+journals can run their own instead of the shared one. The
+[service's documentation](https://github.com/mitchelloharawild/quarto-opr/blob/main/server/README.md)
+explains how to set one up.
 
-- **The Lua filter** prepares the page when the paper is rendered
-  (@sec-filter).
-- **The browser script** draws the banner and the review form in the
-  reader's browser, and posts reviews to GitHub with the reader's own token
-  (@sec-script).
-- **The review service** is small and stateless, and does the few things
-  that a static page cannot do alone (@sec-service).
+The work is split between three parts (@fig-architecture). The Lua filter
+prepares the page when the paper is rendered. The browser script draws the
+banner and the review form, and the review service handles the requests to
+GitHub that the page cannot make itself. Each stage needs more access to
+GitHub than the one before. The filter reads only public records, so
+rendering the paper needs no credentials. The service reads the reviews with
+the app's own access, so readers need no account to see them. Only writing a
+review needs the reader's own access, which they grant by signing in. Asking
+for access only when a task needs it spares readers who never review from
+signing in, and it orders the rest of this section.
 
 ::: {#fig-architecture}
+
 
 ```{=html}
 <div class="opr-arch-scroll"><svg class="opr-arch-svg" viewBox="0 0 840 424" role="img" aria-label="The parts of quarto-opr in four stages, with a column for where each part runs. Authoring: at Quarto render, the Lua filter writes the paper content. Reading: the review service reads the discussions and gives the banner and sidebar the review index. Authentication: the service&#x27;s token exchange verifies the sign-in with GitHub OAuth and gives the token to the reader&#x27;s browser. Reviewing: the review form posts a signed review straight to Discussions with the reader&#x27;s token, or sends a pseudonymous review to the service, which posts it as the app."><defs><marker id="opr-arch-head" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="opr-arch-mk" d="M0 0.5 L7 4 L0 7.5 Z"/></marker><marker id="opr-arch-head-acc" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="opr-arch-mk-acc" d="M0 0.5 L7 4 L0 7.5 Z"/></marker></defs><rect class="opr-arch-zone" x="126.5" y="0.5" width="116" height="423" rx="12"/><rect class="opr-arch-zone" x="288.5" y="0.5" width="156" height="423" rx="12"/><rect class="opr-arch-zone" x="498.5" y="0.5" width="156" height="423" rx="12"/><rect class="opr-arch-zone" x="708.5" y="0.5" width="131" height="423" rx="12"/><path class="opr-arch-stagesep" d="M0 132 H840 M0 212 H840 M0 292 H840"/><text class="opr-arch-stage" x="2" y="98">Authoring</text><text class="opr-arch-stage" x="2" y="178">Reading</text><text class="opr-arch-stage" x="2" y="258">Authentication</text><text class="opr-arch-stage" x="2" y="358">Reviewing</text><g text-anchor="middle"><text class="opr-arch-ct" x="184" y="23">Quarto render</text><text class="opr-arch-s" x="184" y="40">opr.lua</text><text class="opr-arch-ct" x="366" y="23">Reader's browser</text><text class="opr-arch-s" x="366" y="40">review.js</text><text class="opr-arch-ct" x="576" y="23">Review service</text><text class="opr-arch-s" x="576" y="40">ghcr.io/…/opr-service</text><text class="opr-arch-ct" x="773.5" y="23">Paper source</text><text class="opr-arch-s" x="773.5" y="40">GitHub repo</text><rect class="opr-arch-box" x="136" y="70" width="96" height="44" rx="10"/><text class="opr-arch-t" x="184" y="96.5">Lua filter</text><rect class="opr-arch-box" x="296" y="70" width="140" height="44" rx="10"/><text class="opr-arch-t" x="366" y="96.5">Paper content</text><path class="opr-arch-ln" d="M232 92 H292" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="264" y="86">writes</text><rect class="opr-arch-box" x="296" y="150" width="140" height="44" rx="10"/><text class="opr-arch-t" x="366" y="176.5">Banner and sidebar</text><rect class="opr-arch-box" x="506" y="150" width="140" height="44" rx="10"/><text class="opr-arch-t" x="576" y="176.5">Review index</text><rect class="opr-arch-box" x="715" y="150" width="117" height="44" rx="10"/><text class="opr-arch-t" x="773.5" y="176.5">Discussions</text><path class="opr-arch-ln" d="M506 172 H440" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="471" y="166">reviews</text><path class="opr-arch-ln" d="M715 172 H650" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="680.5" y="166">reads</text><rect class="opr-arch-box" x="296" y="230" width="140" height="44" rx="10"/><text class="opr-arch-t" x="366" y="256.5">Sign-in</text><rect class="opr-arch-box" x="506" y="230" width="140" height="44" rx="10"/><text class="opr-arch-t" x="576" y="256.5">Token exchange</text><rect class="opr-arch-box" x="715" y="230" width="117" height="44" rx="10"/><text class="opr-arch-t" x="773.5" y="256.5">GitHub OAuth</text><path class="opr-arch-ln" d="M506 252 H440" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="471" y="246">token</text><path class="opr-arch-ln" d="M650 252 H711" marker-start="url(#opr-arch-head)" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="680.5" y="246">verify</text><rect class="opr-arch-box" x="296" y="306" width="140" height="92" rx="10"/><text class="opr-arch-t" x="366" y="356.5">Review form</text><rect class="opr-arch-box" x="506" y="354" width="140" height="44" rx="10"/><text class="opr-arch-t" x="576" y="380.5">Pseudonymous post</text><rect class="opr-arch-box" x="715" y="306" width="117" height="92" rx="10"/><text class="opr-arch-t" x="773.5" y="356.5">Discussions</text><path class="opr-arch-ln opr-arch-acc" d="M436 326 H711" marker-end="url(#opr-arch-head-acc)"/><text class="opr-arch-la" x="575.5" y="320">signed review, with the reader's token</text><path class="opr-arch-ln" d="M436 376 H502" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="471" y="370">review</text><path class="opr-arch-ln" d="M646 376 H711" marker-end="url(#opr-arch-head)"/><text class="opr-arch-l" x="680.5" y="370">as app</text></g></svg></div>
@@ -669,45 +674,87 @@ and to post pseudonymous reviews.
 
 :::
 
-## The Lua filter {#sec-filter}
+## Reviews as discussions {#sec-storage}
 
-The filter runs each time the paper is rendered and writes everything the
-browser script needs into the page. It reads the `opr` configuration and
-checks each assessment scale, leaving out any scale that breaks the rules
+Reading and writing reviews both depend on how a review is stored, so it is
+described first. Each review is
+one discussion in the paper's repository. A discussion has threaded replies
+and is filed in a category of its own, so the reviews stay apart from the
+issues in which authors track their work. The
+[giscus](https://giscus.app) comment system stores the comments on static web
+pages in Discussions in a similar way.
+
+The body of each discussion begins with a hidden block of JSON that records the paper's version and commit
+together with the reviewer's terms and request to the authors. A readable
+table of the same details follows, and then the summary and the passage
+comments. Each passage comment carries the identifier of its passage and a
+quote of the passage's text. The block of JSON also records the version of
+its own format, so tools can tell older reviews from newer ones. Revising a
+review edits the discussion and adds a comment that records the change, so
+the discussion keeps the review's history.
+
+A review stored this way remains readable on GitHub without the extension,
+which never has to parse prose to read it. A future index of
+reviews across papers could collect the same blocks of JSON (@sec-future).
+
+## Preparing the page {#sec-authoring}
+
+The extension is built for Quarto, which already supports open and
+reproducible authoring. A paper made with it is rendered from plain-text
+source that can be kept in a public repository under version control.
+The code in the source produces the paper's results whenever it is rendered,
+and the same source can be rendered to several formats. Version control
+gives each version of the paper a commit that a review can refer to. An
+extension can change the document while it is rendered, so review is added
+without changing how authors write.
+
+Anything that can be known when the paper is rendered is looked up then, so
+that readers' browsers do not repeat the work on every visit. The Lua filter
+reads the `opr` configuration and leaves out any scale that breaks the rules
 with a warning. It takes the paper's version from the document's metadata
-and the current commit from git. It also looks up the repository's numeric
-id from the GitHub API, which sign-in later uses to limit the reader's token
-to that repository. For a paper with a published version, the filter looks
-up the DOI on Crossref, so the banner shows the journal's name and year from
-the DOI's record rather than as typed by the authors. All of this is written
-into the page as JSON.
+and the current commit from git. It looks up the repository's numeric id,
+which sign-in later uses to limit the reader's token to that repository. For
+a paper with a published version, it looks up the DOI on Crossref, so the
+banner shows the journal's name and year from the DOI's record rather than
+as typed by the authors. All of this is written into the page as JSON.
 
-The filter also writes a neutral banner into the page. It makes no claim
-about the reviews until the browser script has loaded them, and its links
-still work without JavaScript.
+The filter sees the structure of the document, so it can give each passage
+an identifier for comments to attach to. Every referenceable block
+(paragraph, heading, list, table, figure, equation, code block or callout)
+is given an identifier derived from its text. The identifier is the start of
+a SHA-1 hash of the block's content, so editing one paragraph does not change
+the identifiers of the others. Tables and figures that already have a
+cross-reference label keep it as their identifier. Each block also gets a
+label such as "Preparing the page · para 3" that names it in the review's
+text on GitHub.
 
-Every referenceable block (paragraph, heading, list, table, figure,
-equation, code block or callout) is given an identifier derived from its text. The
-identifier is the start of a SHA-1 hash of the block's content, so editing
-one paragraph does not change the identifiers of the others, and the
-comments attached to them stay in place. Each block also gets a label such
-as "The Lua filter · para 3" that identifies it in the review's text on
-GitHub. Tables and figures that already have a cross-reference label keep it
-as their identifier. A comment on a paragraph that is later rewritten keeps
-the text it quoted, so readers can still see what the reviewer was
-responding to.
+The filter also writes a neutral banner that makes no claim about the reviews
+until the browser script has loaded them. Its links work without JavaScript,
+so the page still reads correctly when the script or the service fails.
 
-## The browser script {#sec-script}
+## Reading without an account {#sec-reading}
 
-The browser script reads the page's configuration and requests the paper's
-review index from the service. It sets the banner's state (@fig-states) from
-the reviews, the versions they assessed and what they ask of the authors. Let $R$
-be the set of visible reviews of a paper, $v(r)$ the version review $r$ was
-written against, and $a(r)$ what it asks of the authors. The requests that
-call for revision are $C = \{\text{changes requested}, \text{fundamental concerns}\}$.
-For a page showing version
-$v^\ast$, let $R^\ast = \{r \in R : v(r) = v^\ast\}$ be the reviews of that
-version. The banner's state is
+The discussions can be read only through GitHub's GraphQL API, which
+refuses requests without a token, so the page cannot read them for a reader
+who has not signed in. The review service reads them instead,
+for the Open Peer Review GitHub App, which needs permission only to read and
+write discussions in the repositories it is installed on. From the
+discussions it builds a review index that it caches in memory for five
+minutes. The index keeps one review per account, the most recently edited,
+and leaves out reviews by the paper's authors. Hidden reviews are listed
+separately with the reason the authors gave (@sec-moderation). Each
+discussion also records who last edited it, and the index marks a review as
+edited by someone else when that person is not the reviewer.
+
+The banner should claim no more than the reviews support, so the browser
+script computes its state (@fig-states) from the index rather than taking it
+from the authors. Let $R$ be the set of visible reviews of a paper, $v(r)$
+the version review $r$ was written against, and $a(r)$ what it asks of the
+authors. The requests that call for revision are
+$C = \{\text{changes requested}, \text{fundamental concerns}\}$. For a page
+showing version $v^\ast$, let $R^\ast = \{r \in R : v(r) = v^\ast\}$ be the
+reviews of that version, and let $v_J$ be the version that a journal
+accepted, if any. The banner's state is
 
 $$
 \text{state}(v^\ast) =
@@ -715,69 +762,62 @@ $$
 \text{revisions} & \text{if } \exists\, r \in R^\ast : a(r) \in C, \\
 \text{reviewed} & \text{if } R^\ast \neq \varnothing, \\
 \text{stale} & \text{if } R \neq \varnothing, \\
+\text{published} & \text{if } v^\ast = v_J, \\
 \text{unreviewed} & \text{otherwise}.
 \end{cases}
 $$ {#eq-state}
 
-The cases are checked in order. Closing a paper to new reviews does not
-change its state, only its write button. Each case matches a state in
-@fig-states. The unreviewed case reads "No open reviews yet" when a journal
-has published a version of the paper: in indigo when it is the version
-being read, and in amber, as for stale reviews, when it is not. Below the state,
-the banner counts the requests in $R^\ast$, most serious first. Versions are compared without a
-leading `v`, so `v1.0` and `1.0` match.
+The cases are checked in order, and each matches a state in @fig-states.
+Closing a paper to new reviews does not change its state, only its write
+button. Below the state, the banner counts the requests in $R^\ast$, most
+serious first.
 
-Signing in uses GitHub's OAuth flow with PKCE, which the service completes
-(@sec-service). The resulting token can reach only the paper's repository and
-expires after eight hours. It is kept in the reader's browser together with
-any draft review, and the service keeps no copy of it.
+Comments on earlier versions must also find their passages in the current
+text. Any edit to a block gives it a new identifier, so a comment on an
+edited block no longer finds its passage by identifier. The browser script
+then compares the words of the comment's quote with the words of each block
+in the current version. A block that shares at least 60% of its words with
+the quote takes the comment, which is marked "edited since". Otherwise the
+comment is marked "not in this version", and its quote still shows readers
+what the reviewer was responding to. Whole-block hashes are simple, and they
+work because the filter controls the structure of the page. Their cost is
+that a heavily rewritten passage loses its comments even when its meaning has
+not changed. The [W3C Web Annotation](https://www.w3.org/TR/annotation-model/)
+model instead anchors a comment to the exact text it quotes together with the
+text around it, which the [Hypothesis](https://web.hypothes.is/) annotation
+tool finds again by approximate matching. That approach suits pages whose
+authors do not take part, but it needs more work in the browser.
 
-The script posts a signed review through the GitHub GraphQL API, as a
-discussion under the reviewer's own account. The discussion's body begins
-with a hidden block of JSON that records the paper's version and commit
-together with the reviewer's terms and request to the authors. A readable table of
-the same details follows, and then the summary and the passage comments.
-Each passage comment carries its block's identifier and a quote of the
-block's text. Revising a review edits the discussion and adds a comment that
-records the change.
+## Writing with the reader's own token {#sec-reviewing}
 
-## The review service {#sec-service}
-
-The service acts for the Open Peer Review GitHub App, which needs permission
-only to read and write discussions in the repositories it is installed on. It
-handles the three tasks that a static page cannot do alone.
-
-**Sign-in** needs a client secret, which cannot be kept in a public web page.
+Sign-in needs a client secret, which cannot be kept in a public web page,
+so the review service completes it with GitHub's OAuth flow and PKCE.
 After the reader authorises the app, GitHub returns them to the service. The
-service checks the page's address against the origins listed in the
-repository's `.github/peer-review.json` and then exchanges the code for a
-token limited to that one repository. A signed ticket ties the code to the
-repository and origin that were checked, so the exchange cannot be used for
-any other repository.
+service checks the page's address against the origins in the paper's policy
+file (@sec-setup), so that no other site can collect a reader's token. It
+sends the reader back to the page with a signed ticket that ties the sign-in
+to the repository and origin it checked. The page then exchanges the ticket
+and its PKCE verifier for a token that can reach only the paper's repository
+and expires after eight hours. The token is kept in the reader's browser
+together with any draft review, and the service keeps no copy of it. A reader
+who signs in therefore grants at most eight hours of access to one
+repository's discussions.
 
-The **review index** lets readers see the reviews without signing in or using up
-GitHub's rate limits. The service builds it from the repository's discussions
-and caches it for five minutes. It keeps one review per account, the most
-recently edited, and leaves out reviews by the paper's authors. Hidden
-reviews are listed separately with the reason the authors gave.
+The browser script posts a signed review through the GitHub GraphQL API, as a
+discussion under the reviewer's own account. Signed reviews never pass
+through the service.
 
-**Pseudonymous reviews** are posted by the app rather than by the reviewer, so
-GitHub does not show who wrote them. The service derives a reviewer id from
-the repository and the reviewer's account with a keyed hash (HMAC-SHA256).
-The id is the same for one account in one repository and differs between
-repositories. This is how each account keeps one review per paper while its
-pseudonymous reviews cannot be linked across projects. The service also
-applies the repository's policy, such as the minimum account age set by the
-authors.
-
-The service stores nothing. Its only configuration for each paper is
-`.github/peer-review.json`, which lives in the authors' own repository. The
-service is open source, and authors or journals can run their own instead of
-the shared one. It is published as a Docker image,
-`ghcr.io/mitchelloharawild/opr-service`, which needs only its public address
-and the credentials of its own GitHub App to run. The
-[service's documentation](https://github.com/mitchelloharawild/quarto-opr/blob/main/server/README.md)
-explains how to create the App and configure the service.
+A pseudonymous review must be posted by an account other than its
+reviewer's, so the service posts it as the app. It derives a reviewer id from
+the repository and the reviewer's account with a keyed hash (HMAC-SHA256),
+and stores the id in the review's JSON. The id is the same for one account in
+one repository and differs between repositories. With it the service can find
+a reviewer's review to update it, keep to one review per account and refuse
+blocked reviewers, all without keeping a record of who wrote what. Whoever
+holds the key can compute the id of any account and compare it with the
+review. This is why such a review is pseudonymous rather than anonymous
+(@sec-identity). The service also checks the reviewer's account age against
+the paper's policy.
 
 # Discussion {#sec-discussion}
 
@@ -799,8 +839,7 @@ accept them. We would like reviewers to probe all of them.
   until reviews are recorded outside their repository (@sec-future), unless a
   journal keeps the reviews in a repository of its own (@sec-moderation).
 - **Open participation needs participants.** PubMed Commons closed in 2018 for
-  lack of comments. A review button on a page nobody reviews is no better
-  than none. Invitations and listing on discovery services are planned but
+  lack of comments. Invitations and listing on discovery services are planned but
   not built (@sec-future).
 - **Reviewers need a GitHub account.** Authors of papers made with Quarto
   typically keep their source under version control with git, and many
@@ -819,9 +858,8 @@ accept them. We would like reviewers to probe all of them.
 
 ## Future work {#sec-future}
 
-The extension's design notes describe several features that are planned
-but not yet built. We would welcome reviewers' views on which of them matter
-most.
+Several features are planned but not yet built, and we would welcome
+reviewers' views on which of them matter most.
 
 - **Responses to reviews**: authors would answer each review comment point
   by point and say whether and how they revised the paper. Only the reviewer
