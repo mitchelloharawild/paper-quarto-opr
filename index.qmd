@@ -184,31 +184,9 @@ The design starts from the three goals that
   so reviewers can rerun its code and check that the results follow from it.
 
 The Recommendation on Open Science by @unescoUNESCORecommendationOpen2021
-sets out six broader principles. They include Xie's goals and add who can
-take part in review and how reviewers are held to account. The list below
-says how the extension applies each, and where it still falls short is
-discussed in @sec-limits.
-
-- **Transparency, scrutiny, critique and reproducibility**: reviews are public
-  discussions that state the reviewer's competing interests. Each review
-  records the version and commit of the paper it refers to, so its comments
-  can be checked against the source of that version.
-- **Equality of opportunities**: reviewing a paper and having one reviewed
-  both cost nothing. Anyone with a GitHub account can review a paper from its
-  own web page without an invitation or a journal account.
-- **Responsibility, respect and accountability**: reviews are signed by
-  default and reviewers confirm a code of conduct. Authors who hide a review
-  must post the reason, and the review stays readable unless it is spam
-  (@sec-moderation).
-- **Collaboration, participation and inclusion**: authors, reviewers, and readers can
-  reply in each review's discussion thread. Reviewers who would rather not be
-  identified can post a pseudonymous review.
-- **Flexibility**: authors choose the assessment scales and whether
-  pseudonymous reviews are allowed. Any HTML paper made with Quarto can use
-  the extension.
-- **Sustainability**: the extension and its service are open source, and
-  anyone can run their own service. Reviews are kept as GitHub Discussions, so
-  they remain readable even if the extension stops being maintained.
+sets out six broader principles for open science. They overlap with Xie's goals and add who can take part in
+review and how reviewers are held to account. The discussion assesses the
+design against each of them (@sec-limits).
 
 ## Post-publication peer review {#sec-ppr}
 
@@ -239,12 +217,22 @@ Several groups of mathematicians checked it in detail, and
 progressed. The proof gained its
 standing from this open checking. The rules of the Clay Mathematics
 Institute's Millennium Prizes required a solution to be published in a
-refereed mathematics journal. In 2010 the institute still [offered
-Perelman the prize](https://www.claymath.org/wp-content/uploads/2022/06/Poincare-press-release.pdf) for the proof, which had never appeared in one.
+refereed mathematics journal. In 2010 the institute still
+[offered Perelman the prize](https://www.claymath.org/wp-content/uploads/2022/06/Poincare-press-release.pdf)
+for the proof, which had never appeared in one.
+
+Some publishers already review papers after publishing them.
+[F1000Research](https://f1000research.com/about) publishes an article before
+it is reviewed and then invites reviewers, whose signed reports appear beside
+the version they read. Each reviewer gives that version a status of
+"approved", "approved with reservations" or "not approved". The extension
+keeps this order of publishing and review without a publisher. Anyone can
+review without an invitation, and the reviews are kept in the paper's own
+repository.
 
 Without a publication decision to make, there is no need to combine the
-reviews into a single verdict. A reviewer may still choose to combine them
-into a summary review, because every review is open for them to read. The
+reviews into a single verdict. Any reviewer can still read the other reviews
+and summarise them in their own. The
 banner shows what each reviewer asks of the authors and their assessment separately rather
 than averaging them, because reviewers of the same paper often disagree
 [@bornmannReliabilityGeneralizationStudyJournal2010]. Readers can then weigh
@@ -309,7 +297,8 @@ a table that compares them. The reviews are fictional.
 The state is computed from the reviews and is never typed by the authors, so
 it cannot claim more than the reviews support (@fig-states). A version that
 nobody has reviewed says so in red, so that silence is never read as
-approval.
+approval. How many reviews each state should need is still open
+(@sec-thresholds).
 
 ::: {#fig-states}
 
@@ -478,9 +467,11 @@ instead, under a name such as "Pseudonymous reviewer · a3f9c2". It shows
 nothing that identifies the reviewer.
 
 Reviews are signed by default. A signed review carries the reviewer's
-reputation, which is the strongest signal a reader has. Signing also deters
-reviewers: in one five-journal pilot, only 8.1% of reviewers agreed to reveal
-their identity [@bravoEffectPublishingPeer2019]. Authors can therefore allow
+reputation, which is the strongest signal a reader has. Many reviewers are
+still reluctant to sign: in one five-journal pilot, only 8.1% of reviewers
+agreed to reveal their identity, and those who did had mostly recommended
+acceptance or minor revisions
+[@bravoEffectPublishingPeer2019]. Authors can therefore allow
 pseudonymous reviews, which reviewers post by choosing "Protect my identity"
 on the review form. The reviewer still signs in with GitHub, and accounts must
 be old enough to make throwaway reviewers costly. Pseudonyms differ between
@@ -730,7 +721,11 @@ respond. Authors can file the reviews in a category of their own
 (@sec-setup), so they stay apart from the repository's other discussions. This design follows
 the [giscus](https://giscus.app) comment system, which adds comments to
 static pages by signing readers in with GitHub and storing their comments as
-discussions.
+discussions. Reviewing on GitHub is already familiar to authors of research
+software. The Journal of Open Source Software
+[<!-- TODO cite DOI 10.7717/peerj-cs.147 "Journal of Open Source Software (JOSS): design and first-year review" -->]
+and [rOpenSci](https://ropensci.org/software-review/) review submissions in
+public GitHub issues.
 
 The body of each discussion begins with a hidden block of JSON that records
 the paper's source file, version and commit together with the reviewer's
@@ -743,8 +738,8 @@ quote of the passage's text, which together let it find its passage in later
 versions (@sec-anchoring). The block of JSON also records the version of
 its own format, so tools can tell older reviews from newer ones. Revising a
 review edits the discussion and adds a comment recording the version the
-review now assesses and any change in its request. GitHub keeps the earlier
-text in the discussion's edit history. Keeping these details in JSON means
+review now assesses and any change in its request. The earlier text stays in
+the discussion's edit history on GitHub. Keeping these details in JSON means
 the extension never parses prose, while the review stays readable on GitHub
 without it. A future index of reviews across papers could collect the same
 blocks (@sec-future).
@@ -898,35 +893,92 @@ to a paper made with Quarto without a journal and without a database or
 server run by its authors. The reviews are kept as GitHub Discussions in the
 paper's own repository, and the banner reports them for the version being
 read without reducing them to a verdict. The design still makes choices that
-limit who can take part and how far readers can trust the record.
+limit who can take part and how far readers can trust the record. This paper
+is also the design's first test with reviewers, and its third scale asks how
+easily they could take part. Version 1.1 will report what their reviews found.
 
-## Limitations {#sec-limits}
+## Principles and limitations {#sec-limits}
 
-Some of these limitations are deliberate trade-offs, and we explain why we
-accept them. We would like reviewers to probe all of them.
+UNESCO's six principles (@sec-principles) show both what the design achieves
+and where it falls short. Some of the shortfalls are deliberate trade-offs,
+and we explain why we accept them. We would like reviewers to probe all of
+them.
 
-- **Self-published papers leave moderation to their authors.** Nothing
-  technical stops authors deleting a discussion in their own repository, and
-  a deleted review leaves no trace. The design trusts authors not to do so
-  until reviews are recorded outside their repository (@sec-future), unless a
-  journal keeps the reviews in a repository of its own (@sec-moderation).
-- **Open participation needs participants.** PubMed Commons closed in 2018 for
-  lack of comments. Invitations and listing on discovery services are planned but
-  not built (@sec-future).
-- **Reviewers need a GitHub account.** Authors of papers made with Quarto
+- **Transparency, scrutiny, critique and reproducibility.** Reviews are
+  public, and each records the version and commit of the paper it assessed
+  (@sec-storage). Readers still learn little about a reviewer's expertise
+  from a GitHub account, and competing interests are declared by reviewers
+  themselves. Reviewers can rerun a paper's code only when its authors share
+  the data and code it needs.
+- **Equality of opportunities.** Reviewing a paper and having one reviewed
+  both cost nothing, and neither needs an invitation or a journal account.
+  Reviewers do need a GitHub account. Authors of papers made with Quarto
   typically keep their source under version control with git, and many
   already host it on GitHub. Their readers in computational fields are likely
   to have an account too. Readers in other fields may not, and creating one
   is a step that some will not take. Reading the reviews needs no account.
-- **Reviews are written on the HTML version of a paper.** A paper made with
-  Quarto can be rendered from one source to several formats, so a PDF of the
-  paper has the same content as its HTML version and the reviews apply to
-  both. The PDF itself carries no banner, so its readers see the reviews only
-  if it links to the HTML version. Slides and dashboards have not been
-  tested.
-- **The service is a dependency.** Sign-in, the review index and
-  pseudonymous reviews rely on a hosted service. It is small, stateless and open source, and authors can run
-  their own, but most will use the shared one.
+- **Responsibility, respect and accountability.** Reviews are signed by
+  default and reviewers confirm a code of conduct. Authors must give a reason
+  for hiding a review (@sec-moderation). For a self-published paper the
+  authors who moderate the reviews are also the people being reviewed.
+  Nothing technical stops them deleting a discussion in their own repository,
+  and a deleted review leaves no trace. The design trusts authors not to do
+  so until reviews are recorded outside their repository (@sec-future),
+  unless a journal keeps the reviews in a repository of its own.
+- **Collaboration, participation and inclusion.** Anyone can reply in a
+  review's discussion, and reviewers who would rather not be identified can
+  post a pseudonymous review (@sec-identity). Open participation still needs
+  participants. PubMed Commons let published researchers comment on any paper
+  in PubMed, and closed in 2018 because too few of them did
+  [<!-- TODO cite DOI 10.1038/d41586-018-01591-4 "PubMed Commons closes its doors to comments" -->].
+  A review also earns its reviewer little credit until it is recorded
+  somewhere that counts, such as with a DOI (@sec-future).
+- **Flexibility.** Authors choose the assessment scales and whether
+  pseudonymous reviews are allowed (@sec-setup), and any HTML paper made with
+  Quarto can use the extension. A paper made with Quarto can be rendered from
+  one source to several formats, so the reviews of its HTML version apply to
+  its PDF too. The PDF itself carries no banner, so its readers see the
+  reviews only if it links to the HTML version. Slides and dashboards have
+  not been tested.
+- **Sustainability.** The extension and its service are open source, and the
+  reviews remain readable as discussions even if the extension stops being
+  maintained. Sign-in, the review index and pseudonymous reviews still rely
+  on a hosted service. It is small and stateless, and authors can run their
+  own (@sec-service), but most will use the shared one.
+
+## Thresholds for the banner's states {#sec-thresholds}
+
+The banner's state turns on single reviews (@eq-state). One review of a
+version that asks for no changes makes it "Peer reviewed", and one request
+for changes makes it "Changes requested" whatever the other reviews say. The
+first rule lets a single reviewer mark a paper as reviewed. That reviewer
+could be a colleague of the authors, and the banner cannot tell an
+independent review from a friendly one when competing interests are
+self-declared.
+
+A threshold would ask for more agreement before the banner makes a claim.
+[F1000Research](https://f1000research.com/about) treats an article as having
+passed review once two reviewers approve it, or once one approves and two
+approve with reservations. The banner could likewise report "Peer reviewed"
+only once two or three reviewers of a version ask for no more than optional
+suggestions. Before then it would report how many reviewers the version has,
+which says less but claims nothing the reviews do not support.
+
+"Changes requested" is a different case, because it warns readers rather
+than reassures them. A single request for changes is worth seeing even when
+other reviewers are satisfied, so one may rightly be enough. That one review
+then holds the version in the state until the authors publish another, and
+the authors have no way to show that they disagree. Responses to reviews
+(@sec-future) would let the state reflect whether the authors have answered
+the request. Requiring a majority instead would weigh reviewers against each
+other, which the banner otherwise avoids (@sec-ppr).
+
+A threshold could be fixed or chosen by the authors. A fixed threshold gives
+the state the same meaning on every paper, as the built-in scales do for
+their terms (@sec-setup). Other questions follow from either choice, such as
+whether pseudonymous reviews and reviews that declare competing interests
+should count towards it. We would welcome reviewers' views on these
+thresholds.
 
 ## Future work {#sec-future}
 
@@ -944,17 +996,15 @@ reviewers' views on which of them matter most.
 - **Federation and a shared index**: each service would publish a signed
   feed of the reviews it handles, and a separate index would collect these
   feeds. Readers could then find every review of a paper, or every review by
-  one reviewer, across all papers that use the extension. The index would
-  check each review's signature, so it would not need to trust the authors'
-  repositories or any single service. Existing protocols such as COAR
-  Notify, DocMaps or ActivityPub could carry the feeds, so that reviews also
-  appear in aggregators such as Sciety.
-- **Persistent pseudonyms**: a pseudonymous reviewer could choose to keep one
-  pseudonym across papers, and the shared index would list all of its
-  reviews. Reviewers
-  could then build a reputation without revealing who they are, as they can
-  on PREreview. Linked reviews make a reviewer easier to identify from their
-  writing, so linking would always be optional.
+  one reviewer, across all papers that use the extension. Existing protocols
+  such as COAR Notify or DocMaps could carry the feeds to aggregators such as
+  Sciety.
+- **Reviewer reputation**: signed reviewers could link their ORCID record, so
+  readers can see their publications beside their review. A pseudonymous
+  reviewer could choose to keep one pseudonym across papers and build a
+  reputation without revealing who they are, as they can on PREreview. Linked
+  reviews make a reviewer easier to identify from their writing, so linking
+  would always be optional.
 - **Reproducing results in the browser**: review mode could run the paper's
   code in the reader's browser with
   [webR](https://docs.r-wasm.org/webr/latest/) or
