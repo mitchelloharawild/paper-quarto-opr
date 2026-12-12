@@ -382,8 +382,9 @@ opens the form in the sidebar. Writing needs no account, and reviewers sign
 in with GitHub only to submit. Each
 reviewer has one review of each paper. The banner counts reviewers, so each
 reviewer is one voice, and revising the review keeps that voice current as
-the paper changes instead of leaving a trail of outdated reviews. Authors
-cannot review their own paper.
+the paper changes instead of leaving a trail of outdated reviews. A review by
+one of the paper's authors is left out of the banner and the sidebar
+(@sec-service).
 
 The form keeps comments on particular passages apart from the assessment of
 the paper as a whole, each in its own tab. Passage comments point the authors
@@ -415,7 +416,7 @@ sense and readers know what it means. "Not assessed" lets
 reviewers judge only what they can. Every scale adds work for reviewers and
 noise for readers, so there are few of them. The defaults, *soundness* and
 *contribution*, cover whether the paper is right and whether it matters.
-eLife's assessments [<!-- TODO cite DOI 10.7554/eLife.83889 "Peer review without gatekeeping" -->]
+eLife's assessments [@eisenPeerReviewGatekeeping2022]
 and the NIH's simplified review framework both settled on a similar pair. An
 eLife assessment is one statement agreed by the editor and reviewers, whereas
 quarto-opr shows each reviewer's terms separately (@sec-ppr).
@@ -452,7 +453,7 @@ Readers weigh a review partly by who wrote it, so the form also asks for two
 statements about the reviewer. The first declares any competing interests,
 such as a financial, professional or personal relationship relevant to the
 paper. Competition between peers can bias their reviews
-[<!-- TODO cite DOI 10.1073/pnas.1603723113 "Peer review and competition in the Art Exhibition Game" -->],
+[@baliettiPeerReviewCompetition2016],
 and a declared relationship lets readers allow for it. Declared interests are shown with the review and under **Who
 reviewed** in the banner. The second chooses whether the review is signed or
 pseudonymous.
@@ -480,7 +481,7 @@ find out who wrote it.
 The form's **Preview** tab shows the review as it will be posted, so
 reviewers can check how readers will see it. Public feedback on a paper
 should be specific and constructive
-[<!-- TODO cite DOI 10.7554/eLife.78424 "Promoting constructive feedback on preprints with the FAST principles" -->].
+[@francoiborraPromotingConstructiveFeedback2022].
 When the authors link a code of conduct, the reviewer confirms that they have
 read it before posting, which sets expectations for every review and
 gives the authors a stated basis for hiding a review (@sec-moderation).
@@ -527,18 +528,20 @@ filters:
 
 opr:
   repo: owner/name           # where reviews are posted
+  category: Reviews          # the discussion category that holds them
   scales: [soundness, contribution, openness]
   conduct: https://…/CODE_OF_CONDUCT.md
 ```
 
 Only `repo` is required. It names the repository that will hold the paper's
 reviews, which is usually the repository that already holds its source. The
-`scales` key chooses the questions that reviewers answer (@sec-scales), and
-`conduct` links the code of conduct that reviewers confirm before posting
-(@sec-moderation). Setting `open: false` stops new reviews, for example once
-the paper has enough reviews or the authors are no longer revising it.
-Earlier reviews stay on the banner, and its **Write a review** button reads
-"Not taking new reviews".
+`category` key names the discussion category that holds the reviews, which the
+authors create for them (@sec-storage). The `scales` key chooses the questions
+that reviewers answer (@sec-scales), and `conduct` links the code of conduct
+that reviewers confirm before posting (@sec-moderation). Setting `open: false`
+stops new reviews, for example once the paper has enough reviews or the
+authors are no longer revising it. Earlier reviews stay on the banner, and its
+**Write a review** button reads "Not taking new reviews".
 
 The repository must be public and have Discussions enabled. Authors also
 install the Open Peer Review GitHub App on it and add a policy file:
@@ -555,8 +558,8 @@ The `origins` list names the sites whose readers may sign in. The `protected`
 entry decides whether pseudonymous reviews are allowed and how old a
 pseudonymous reviewer's GitHub account must be (@sec-identity). The `blocked`
 list holds the pseudonymous reviewers that the authors have stopped from
-posting (@sec-moderation). The policy lives in the authors' repository
-rather than in the review service, so authors change it with a commit.
+posting (@sec-moderation). The policy lives in the repository rather than in
+`_quarto.yml`, because the review service enforces it (@sec-service).
 
 ### Choosing the scales
 
@@ -579,14 +582,14 @@ never rewrites old reviews.
 
 Most research papers become abandonware once they are published. They are
 rarely revised, even when errors are found or later work overtakes them, and
-their review ends with the decision to publish. A paper maintained as a
-living document is instead revised like software, and has no single version
-of record. Version control records each change, so review can continue with
-the paper and every version can be reviewed in turn. Each review records the
-version of the paper it assesses, along with the commit and render date of
-the page that the reviewer read. When the paper changes, its reviews stay
-attached to the version they assessed, and the banner reports them as reviews
-of an earlier version (@sec-banner).
+their review ends with the decision to publish. A paper maintained as a living
+document is instead revised like software, and has no single version of
+record. Version control records each change, so review can continue with the
+paper and every version can be reviewed in turn. Each review records the
+version of the paper it assesses, along with the commit and date of the page
+that the reviewer read. When the paper changes, its reviews stay attached to
+the version they assessed, and the banner reports them as reviews of an
+earlier version (@sec-banner).
 
 This paper is version 1.0. When we publish version 1.1, the banner will
 switch to the amber "Previous version reviewed" state (@fig-states) until
@@ -657,7 +660,7 @@ prepares the page when the paper is rendered. The browser script shows the
 reviews and the review form. The review service makes the requests that need a
 secret. Each part needs more access than the one before. The filter needs no
 credentials, the browser script uses only the reader's own token, and only the
-service holds secrets. Readers sign in only to write a review. The rest of
+service holds secrets. Readers sign in only to submit a review. The rest of
 this section follows a paper from rendering to storing, serving and showing
 its reviews, then explains how comments stay on their passages.
 
@@ -689,12 +692,14 @@ Anything that can be known when the paper is rendered is looked up then, so
 that readers' browsers do not repeat the work on every visit. The Lua filter
 reads the `opr` configuration that authors wrote when setting up review
 (@sec-setup), warning about and leaving out any scale that breaks the rules.
-It takes the paper's version from the document's metadata and the current
-commit from git. It looks up the repository's numeric id, which sign-in later
-uses to limit the reader's token to that repository. For a paper with a
-published version, it looks up the DOI on Crossref, so the banner in
+It takes the paper's version and date from the document's metadata and the
+current commit from git. It looks up the repository's numeric id, which
+sign-in later uses to limit the reader's token to that repository. For a paper
+with a published version, it looks up the DOI on Crossref, so the banner in
 @fig-journal shows the journal's name and year from the DOI's record rather
-than as typed by the authors. All of this is written into the page as JSON.
+than as typed by the authors. When the record lists the journal's published
+reviews, the banner links to them. All of this is written into the page as
+JSON.
 
 The filter also writes a neutral banner that makes no claim about the reviews
 until the browser script has loaded them (@sec-browser). Its links work
@@ -706,15 +711,17 @@ service fails.
 Each review is one discussion in the paper's repository, so the reviews are
 kept with the paper rather than on a central platform (@sec-principles). A
 discussion has threaded replies in which authors, reviewers and readers can
-respond. It is filed in a category of its own, so the reviews stay
-apart from the issues in which authors track their work. This design follows
+respond. It is filed in a category of its own (@sec-setup), so the reviews
+stay apart from the repository's other discussions. This design follows
 the [giscus](https://giscus.app) comment system, which adds comments to
 static pages by signing readers in with GitHub and storing their comments as
 discussions.
 
 The body of each discussion begins with a hidden block of JSON that records
-the paper's version and commit together with the reviewer's terms and request
-to the authors (@sec-scales). A readable
+the paper's source file, version and commit together with the reviewer's
+terms and request to the authors (@sec-scales). The source file keeps apart
+the reviews of different papers, so one repository can hold the reviews of
+several, as when a journal keeps them (@sec-moderation). A readable
 table of the same details follows, and then the summary and the passage
 comments. Each passage comment carries the identifier of its passage and a
 quote of the passage's text, which together let it find its passage in later
@@ -751,12 +758,17 @@ explains.
 The discussions can be read only through GitHub's GraphQL API, which refuses
 requests without a token, so the page cannot read them for a reader who has
 not signed in. The service reads them with the app's access and builds a
-review index that it caches in memory for five minutes. The index leaves out
-reviews by the paper's authors, meaning anyone who can write to its
-repository. Hidden reviews are listed separately with the reason the authors
-gave (@sec-moderation). The index also marks a review that someone other than
-its reviewer last edited, so an edit by the authors is visible. The browser
+review index that it caches in memory for five minutes. The browser
 script draws the banner and the sidebar from this index (@sec-browser).
+
+A discussion counts as a review only if it begins with the block of JSON for
+this paper (@sec-storage), so a discussion opened by hand on GitHub is left
+out. A review counts as pseudonymous only if the app posted it, so a review
+posted from a reader's own account is always shown as theirs. The index also
+leaves out reviews by the paper's authors, meaning anyone who can write to the
+repository. Hidden reviews are listed separately with the reason the authors
+gave (@sec-moderation). A review that someone other than its reviewer last
+edited is marked, so an edit by the authors is visible.
 
 A signed review is posted from the reader's browser with their token, as a
 discussion under their own account, and never passes through the service. A
@@ -778,6 +790,14 @@ review from an account that has already posted a signed one, so a reviewer
 cannot be counted twice by switching modes. Signed reviews go straight to
 GitHub without passing the service, so the review index also counts only the
 most recently edited review from each account.
+
+The service takes these rules from the policy file on the repository's
+default branch (@sec-setup) rather than from the page. Anyone can copy a
+static page and change the settings written into it, but only the paper's
+maintainers can change its repository. The settings in the page therefore
+decide only what the page shows. The policy decides which sites may sign
+readers in, whether pseudonymous reviews are allowed and which reviewers are
+blocked.
 
 Running a service means holding three secrets: the app's private key for
 reading and posting reviews, the client secret for sign-in, and the key that

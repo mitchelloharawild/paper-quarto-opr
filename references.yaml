@@ -341,6 +341,99 @@ references:
   type: article-journal
   URL: http://www.msp.org/gt/2008/12-5/p03.xhtml
   volume: '12'
+- id: eisenPeerReviewGatekeeping2022
+  accessed:
+    - year: 2026
+      month: 12
+      day: 12
+  author:
+    - family: Eisen
+      given: Michael B
+    - family: Akhmanova
+      given: Anna
+    - family: Behrens
+      given: Timothy E
+    - family: Diedrichsen
+      given: Jörn
+    - family: Harper
+      given: Diane M
+    - family: Iordanova
+      given: Mihaela D
+    - family: Weigel
+      given: Detlef
+    - family: Zaidi
+      given: Mone
+  citation-key: eisenPeerReviewGatekeeping2022
+  container-title: eLife
+  DOI: 10.7554/eLife.83889
+  ISSN: 2050-084X
+  issued:
+    - year: 2022
+      month: 10
+      day: 20
+  language: en
+  page: e83889
+  source: DOI.org (Crossref)
+  title: Peer review without gatekeeping
+  type: article-journal
+  URL: https://elifesciences.org/articles/83889
+  volume: '11'
+- id: baliettiPeerReviewCompetition2016
+  accessed:
+    - year: 2026
+      month: 12
+      day: 12
+  author:
+    - family: Balietti
+      given: Stefano
+    - family: Goldstone
+      given: Robert L.
+    - family: Helbing
+      given: Dirk
+  citation-key: baliettiPeerReviewCompetition2016
+  container-title: Proceedings of the National Academy of Sciences
+  container-title-short: Proc. Natl. Acad. Sci.
+  DOI: 10.1073/pnas.1603723113
+  ISSN: 0027-8424, 1091-6490
+  issue: '30'
+  issued:
+    - year: 2016
+      month: 7
+      day: 26
+  language: en
+  page: 8414–8419
+  source: DOI.org (Crossref)
+  title: Peer review and competition in the Art Exhibition Game
+  type: article-journal
+  URL: https://pnas.org/doi/full/10.1073/pnas.1603723113
+  volume: '113'
+- id: francoiborraPromotingConstructiveFeedback2022
+  accessed:
+    - year: 2026
+      month: 12
+      day: 12
+  author:
+    - family: Franco Iborra
+      given: Sandra
+    - family: Polka
+      given: Jessica
+    - family: Puebla
+      given: Iratxe
+  citation-key: francoiborraPromotingConstructiveFeedback2022
+  container-title: eLife
+  DOI: 10.7554/eLife.78424
+  ISSN: 2050-084X
+  issued:
+    - year: 2022
+      month: 4
+      day: 27
+  language: en
+  page: e78424
+  source: DOI.org (Crossref)
+  title: Promoting constructive feedback on preprints with the FAST principles
+  type: article-journal
+  URL: https://elifesciences.org/articles/78424
+  volume: '11'
 - id: helbingHowCreateInnovation2011
   accessed:
     - year: 2026
