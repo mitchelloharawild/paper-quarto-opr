@@ -893,12 +893,14 @@ its comments even when its meaning has not changed.
 
 # Discussion {#sec-discussion}
 
-This paper has shown that open, post-publication review can be added
-to a paper made with Quarto without a journal and without a database or
-server run by its authors. Of the goals set out by
-@xieOpenaccessFastReproducible2017, the design meets the first two directly
-(@sec-principles). Reviews are read beside the text they discuss, and they
-are kept in the paper's own repository rather than on a central platform.
+This paper has described how open, post-publication review can be added to
+a paper made with Quarto without a journal and without a database or server
+run by its authors. The design meets the open and decentralised goals taken
+from @xieOpenaccessFastReproducible2017 (@sec-principles). Reviews are read
+beside the text they discuss, and they are kept in the paper's own repository
+rather than on a review platform. It meets the reproducible goal only in part.
+Reviewers can record on the *openness* scale whether they reran the analysis,
+but nothing makes rerunning it easy (@sec-limits).
 
 Unlike the platforms that review preprints (@sec-intro), the extension keeps
 reviews attached to the paper across its versions. Each review is shown for
@@ -927,10 +929,12 @@ the journal or funder and the year, and the
 [Web of Science Reviewer Recognition Service](https://clarivate.com/academia-government/scientific-and-academic-research/publisher-solutions/web-of-science-reviewer-recognition-service/),
 formerly Publons, records verified reviews in the same way. Such credit shows
 that someone reviewed but not what they wrote. Open review can offer more,
-because a published review can be read and cited. A signed review becomes part of its
-reviewer's record, much as a paper does. That incentive favours signed
+because a published review can be read. A signed review becomes part of its
+reviewer's public record, much as a paper does. That incentive favours signed
 reviews, yet critical reviewers often prefer not to sign (@sec-identity). Credit for open review therefore needs a way
 to recognise a pseudonymous reviewer's work without revealing who they are.
+It also needs a way to cite a review, because a GitHub discussion has no
+persistent identifier such as a DOI.
 
 Community review platforms have restored the invitation in other forms. Peer
 Community In has a recommender take charge of each preprint and invite
@@ -940,11 +944,7 @@ Both depend on knowing which papers need review, and on reviews being found
 after they are written. Reviews are now spread across many platforms and
 repositories, with no single place to see what has been reviewed. This
 extension adds to the spread, because it keeps each review in the repository
-of the paper it assesses. A federated
-listing of papers and their reviews, owned by no single platform, would let
-communities find papers to review and let reviewers gather their reviews
-into one record. Neither need depends on how a paper is written or where its
-reviews are kept.
+of the paper it assesses.
 
 ## Limitations {#sec-limits}
 
@@ -967,8 +967,10 @@ reviewers approve it. "Changes requested" is a warning, so one review may
 rightly be enough to set it. That review then holds the version in this state
 until the next version, because the authors cannot answer it on the page.
 
-Reviewing depends on two services beyond the paper itself. Reviewers need a
-GitHub account, which narrows who can review. Authors of papers made with
+Reviewing depends on two services beyond the paper itself. Every review is
+stored on GitHub, so although each paper keeps its own reviews, all of them
+depend on one commercial platform. Reviewers also need a GitHub account,
+which narrows who can review. Authors of papers made with
 Quarto often host their source on GitHub, and their readers in computational
 fields are likely to have an account too. Readers in other fields may not,
 and creating one is a step that some will not take. Those readers are often
@@ -980,7 +982,8 @@ reviews themselves stay in each paper's repository.
 Readers weigh a review by who wrote it, but a GitHub account tells them
 little about a reviewer's expertise, and a pseudonymous review tells them
 nothing about it. A careful review by a specialist can then look no more
-credible than a hasty one by a newcomer.
+credible than a hasty one by a newcomer. Reviewers also declare their own
+competing interests, so readers cannot tell an undeclared interest from none.
 
 Reviews are written on the HTML version of a paper. A PDF rendered from the
 same source has the same content, but it carries no banner, so its readers
@@ -999,17 +1002,19 @@ take the results on trust.
 ## Future work {#sec-future}
 
 Connecting reviews across papers would address the problems of discovery and
-credit described in @sec-incentives, along with some of the limitations above.
+credit (@sec-incentives), along with some of the limitations above.
 Federating the review services is therefore the main direction for future
 work.
 
-The extension could contribute to the federated listing proposed in
-@sec-incentives. Each review service would publish a feed of the reviews it
-handles for a shared index to collect. The COAR Notify protocol and the
+A federated listing of papers and their reviews, owned by no single
+platform, would let communities find papers to review and let reviewers
+gather their reviews into one record. Each review service would publish a
+feed of the reviews it handles for a shared index to collect. The COAR Notify protocol and the
 DocMaps format could carry the same feeds to aggregators such as Sciety, where
 reviews of preprints are already collected. The index would keep a record of
 each review it collected, so that deleting a review from a paper's repository
-would no longer remove all trace of it.
+would no longer remove all trace of it, and could give each review a
+persistent identifier by which to cite it.
 
 Readers could weigh a review more easily if its reviewer could show their
 expertise. Signed reviewers could link their ORCID record, so that readers can
@@ -1055,9 +1060,8 @@ the authors.
 
 Readers see each comment alongside the text and each reviewer's assessment
 separately, so they can judge the work with its reviews in view rather than
-trust a verdict reached in private. Reviews stay readable and citable as part
-of the published record, so reviewers write for every reader instead of a
-single editor. Authors gain a paper that can keep improving,
+trust a verdict reached in private. Reviews stay public beside the paper, so
+reviewers write for every reader instead of a single editor. Authors gain a paper that can keep improving,
 because each new version is reviewed in the open while the reviews of earlier
 versions remain. Any reader can add to these reviews by following the steps in
 @sec-try.

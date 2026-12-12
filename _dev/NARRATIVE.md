@@ -88,7 +88,8 @@ and what this paper contributes.
 - Opening paragraphs (no heading) on the contribution, then three subsections
   of short paragraphs, no lists, so that general commentary, limitations and
   planned work can be told apart.
-- Opening paragraphs: what the design achieves against Xie's goals, how it
+- Opening paragraphs: what the design achieves against Xie's goals (open and
+  decentralised met; reproducible only in part, via the *openness* scale), how it
   differs from preprint review platforms (reviews follow versions). No claims
   about uptake; reproducibility
   caveat lives in @sec-limits.
@@ -96,8 +97,9 @@ and what this paper contributes.
   incentives (duty and reciprocity, the lost editor's invitation, PubMed
   Commons), credit (ORCID and Web of Science records for closed review;
   open review offers readable, citable reviews) versus pseudonymity, and how
-  community platforms restore the invitation. Notes the extension adds to the
-  spread of reviews, then motivates a federated listing owned by no platform.
+  community platforms restore the invitation. Ends on the problem: the
+  extension adds to the spread of reviews. The federated listing itself is
+  proposed only in @sec-future.
 - @sec-limits: problems and open questions only, each idea in one place:
   deletion (moderation itself is in @sec-moderation); thresholds (the only
   place thresholds are discussed); dependence on GitHub accounts and the
