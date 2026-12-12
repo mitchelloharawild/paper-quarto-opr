@@ -14,9 +14,8 @@ abstract: |
   repository. A banner reports who has reviewed the current and previous
   versions of the paper and how they assessed them, without averaging or
   issuing a verdict. This
-  paper describes the extension's design and is itself configured for
-  review, so it also serves as a demonstration of the extension. We ask you
-  to test every feature described here by reviewing it.
+  paper describes the extension's design and is itself open for review, so
+  we ask you to test the features it describes by reviewing it.
 format:
   html:
     toc: true
@@ -30,20 +29,17 @@ format:
 ::: {.callout-tip}
 ## This paper is also a demonstration
 
-Everything described below is running on this page. Reviewing the paper is
-the quickest way to understand quarto-opr and to test its features. The
-banner above lets you start a review or read reviews from others, and the
-next section explains how (@sec-try).
+Everything described below runs on this page, and reviewing the paper is the
+quickest way to try it. The banner above opens the reviews and the review
+form (@sec-try).
 :::
 
 # Reviewing this paper {#sec-try}
 
-This paper presents the design of quarto-opr, and it also serves as a demo
-for testing the review features it describes. We welcome reviews of the
-argument and reviews of the software. A review can be as short or as casual as you like. It might be a quick test
-of the buttons, a comment on one paragraph or a full assessment of the
-argument in Sections [-@sec-intro] to [-@sec-discussion]. Every review tells
-us something about whether the extension works.
+We welcome reviews of the argument and of the software. A review can be a
+quick test of the buttons, a comment on one paragraph or a full assessment of
+the argument in Sections [-@sec-intro] to [-@sec-discussion]. Every review
+tells us something about whether the extension works.
 
 1. Press **Write a review** in the banner at the top. You don't need an
    account to start: your draft is kept in your browser.
@@ -66,13 +62,11 @@ You can leave halfway and come back to your draft, or revise your review
 after submitting it: sign in and press **Edit your review** in the banner. If something breaks, mention it in your review or open
 an issue on [quarto-opr](https://github.com/mitchelloharawild/quarto-opr/issues).
 
-Quick and informal reviews are welcome, but we will periodically hide them so
-that the banner stays useful to future readers. Thoughtful reviews of the
-paper or the software will stay on the banner, and will remain there as
-reviews of version 1.0 once we publish version 1.1. You are welcome to come
-back and review the new version too. Hiding uses the extension's own
-moderation tools (@sec-moderation), so hidden reviews can still be read in the
-repository's discussions.
+We will periodically hide quick and informal reviews so that the banner
+stays useful to future readers, though they can still be read in the
+repository's discussions (@sec-moderation). Thoughtful reviews will stay on
+the banner as reviews of version 1.0 once we publish version 1.1, and you are
+welcome to review the new version too.
 
 ::: {.callout-important}
 ## Reviews here are public
@@ -88,8 +82,7 @@ describes.
 # Introduction {#sec-intro}
 
 A growing share of research reaches readers without passing through a
-journal. There are many plausible reasons for this shift that we will not
-speculate on here. Preprints, technical reports, package vignettes and
+journal. Preprints, technical reports, package vignettes and
 research blogs are widely read and often cited. Publishing this way bypasses
 the peer review that journals use to establish trust in research. Without it,
 readers have little basis for trusting these works beyond the reputation of
@@ -123,10 +116,9 @@ The core inspiration for this extension was the WOMBAT 2017 keynote by
 @xieOpenaccessFastReproducible2017. It proposed a technical design for
 open, decentralised and reproducible publishing with papers written in R
 Markdown and hosted on GitHub. R Markdown and Quarto have since made such
-papers easy to write and publish. Papers published this way can be maintained
-like software as living documents with a version history. In contrast, most
-journal papers become abandonware once published and are rarely revised.
-Reviewing these papers still depends on the platforms above.
+papers easy to write and publish. Unlike most journal papers, which are
+rarely revised once published, they can be maintained like software as living
+documents. Reviewing these papers still depends on the platforms above.
 
 This paper presents
 [quarto-opr](https://github.com/mitchelloharawild/quarto-opr), an extension
@@ -193,11 +185,10 @@ The design starts from the three goals that
   so reviewers can rerun its code and check that the results follow from it.
 
 The Recommendation on Open Science by @unescoUNESCORecommendationOpen2021
-sets out a more complete set of six guiding principles that the extension
-strives to achieve. They include Xie's goals and add
-principles on who can take part in review and how reviewers are held to
-account. The list below says how the extension applies each one, and the
-limitations note where it still falls short (@sec-limits).
+sets out six broader principles. They include Xie's goals and add who can
+take part in review and how reviewers are held to account. The list below
+says how the extension applies each, and where it still falls short is
+discussed in @sec-limits.
 
 - **Transparency, scrutiny, critique and reproducibility**: reviews are public
   discussions that state the reviewer's competing interests. Each review
@@ -266,37 +257,39 @@ gives each group its own tools:
 
 - **Readers** see who reviewed the paper and what they said, so they can
   decide for themselves how far to trust it.
-- **Reviewers** comment beside the passages they discuss, so each point is
-  tied to the text it is about.
+- **Reviewers** comment on passages beside the text and assess the paper as
+  a whole.
 - **Authors** receive public feedback on each version, which they can act
   on in the next revision.
 
-The paper's own page is where the three groups meet. Readers and reviewers
-work on it directly, and authors see their reviews there as their readers
-see them.
+All three groups meet on the paper's own page, because that is the version
+people actually read (@sec-ppr). Readers and reviewers work on it directly,
+and authors see their reviews there as their readers see them.
 
 ## Reading the reviews {#sec-banner}
 
-Readers need no account to see a paper's reviews, and they never leave the
-paper to find them. The page presents the reviews in two layers. A summary at
-the top shows who reviewed the paper and how they assessed it, and the reviews
-in full sit beside the text for readers who want the detail. Both layers
-separate reviews of the version being read from reviews of earlier versions.
-Earlier reviews stay in view, greyed and labelled with the version they
-assessed. Readers can then follow how the paper was judged as it changed,
-without mistaking an old review for a verdict on the current text.
+Most readers want to know quickly whether a paper has been checked, and only
+some go on to read the reviews in full. The page serves both with two layers.
+A banner at the top summarises who reviewed the paper and how they assessed
+it, and the full reviews open beside the text. Readers need no account for
+either, and never leave the paper. Both layers separate reviews of the version
+being read from reviews of earlier versions. Earlier reviews are greyed and
+labelled with the version they assessed rather than removed, because they are
+still evidence about the paper. Readers can then follow how the paper was
+judged as it changed, without mistaking an old review for a verdict on the
+current text.
 
 ### The banner
 
-The banner at the top of the paper gives readers an overview of its reviews
-before they read any of them (@fig-banner). It runs from the broadest
-judgement to the finest. A coloured state comes first and tells readers how
-far to trust the version they are reading. A sentence below names the
-reviewers of this version and of earlier ones, and counts what this version's
-reviewers ask of the authors. The assessment scales follow, and **Who
-reviewed** sets out each reviewer's assessment side by side. The banner shows
-each reviewer's terms as they gave them and never averages them into a score,
-so readers see where reviewers agree and where they differ.
+The banner lets readers judge at a glance how well the version they are
+reading has been reviewed, before they open a single review (@fig-banner). It
+has to be readable on its own without pushing the paper down the page, so it
+runs from the broadest judgement to the finest and folds the detail away. A
+coloured state comes first and is the one thing to read at a glance. A
+sentence below names the reviewers of this version and of earlier ones, and
+counts what this version's reviewers ask of the authors, most serious first.
+The assessment scales follow, and **Who reviewed** sets out each reviewer's
+assessment side by side.
 
 ::: {#fig-banner}
 
@@ -314,10 +307,12 @@ fictional.
 
 :::
 
-The state depends on whether the version being read has open reviews and
-whether any of them ask for changes (@fig-states). Reviews of an earlier
-version and a journal's acceptance also count, as described for authors in
-@sec-versions.
+The state is computed from the reviews and is never typed by the authors, so
+it cannot claim more than the reviews support. It depends on whether the
+version being read has open reviews and whether any of them ask for changes
+(@fig-states). Reviews of an earlier version and a journal's acceptance also
+count, as described for authors in @sec-versions. A version that nobody has
+reviewed says so in red, so that silence is never read as approval.
 
 ::: {#fig-states}
 
@@ -335,67 +330,78 @@ been reviewed.
 
 :::
 
-Each assessment scale is a row of its terms from worst to best. A term shows
-how many reviewers chose it and their faces, with reviewers of an earlier
-version greyed. The button beside each question explains what its terms mean.
-**Who reviewed** opens a table for this version's reviewers and another for
-earlier versions. Each row gives a reviewer's request to the authors, their
-term on each scale and their competing interests, with links to their review.
-Two buttons lead into the sidebar: **Read reviews**, tinted in the colour of
-the banner's state, and **Write a review**, in a plain outline, so that the
-banner informs rather than demands.
+Each assessment scale is a row of its terms from worst to best, and each term
+shows the faces of the reviewers who chose it. Readers see where reviewers
+agree and where they differ, which an average would hide (@sec-ppr).
+Reviewers of an earlier version are greyed, and the button beside each
+question explains what its terms mean. **Who reviewed** opens a table for
+this version's reviewers and another for earlier versions. Each row gives a
+reviewer's request to the authors, their term on each scale and their
+competing interests, with links to their review.
+
+The banner is also the way into every other review tool. **Read reviews**
+opens the sidebar and **Write a review** opens the review form, so the tools
+stay out of the way until a reader wants them and the paper stays the focus
+of the page.
 
 ### The review sidebar
 
-Readers open the review sidebar by pressing **Read reviews** in the banner.
-The sidebar sits beside the paper, so a review and the text it discusses are
-read together, and readers can resize or hide it. It offers two views of the
-same reviews.
+The sidebar holds the reviews in full beside the text they discuss, so a
+comment and its passage are read together. The paper reflows beside it rather
+than being covered, and readers can resize or hide the sidebar to give the
+paper more room. Readers come to the reviews with two questions: what does one
+reviewer think of the paper, and what did reviewers say about the passage in
+front of them? The sidebar has a view for each.
 
-**All reviews** shows each review whole, as its reviewer wrote it. A card
+**All reviews** answers the first by showing each review whole, as its
+reviewer wrote it. A card
 gives the version the review assessed and its date, the reviewer's request to
 the authors, their terms and any competing interests. The summary follows,
 then the comments on passages. Each comment quotes its passage and links to
 it in the paper. A row of reviewers above the cards narrows the sidebar to one
-reviewer's review and comments. Reviews hidden by the authors are listed at
-the end (@sec-moderation).
+reviewer's review and comments.
 
-**By passage** groups every reviewer's comments by the passage they discuss,
-in the order of the paper. It shows the comments for the section being read
+**By passage** answers the second. It groups every reviewer's comments by the
+passage they discuss, in the order of the paper. It shows the comments for the section being read
 and follows the reader as they scroll, with counts of the comments in earlier
 and later sections. A pin marks each passage that has comments, so readers
-can open them from the text itself. A passage that a review of an earlier
+can find them from the text itself. A passage that a review of an earlier
 version commented on may since have changed. Its comments are then placed at
 the closest match in the current text and marked "edited since", or marked
-"not in this version" beside the text the reviewer quoted.
+"not in this version". Either way the comment keeps the text the reviewer
+quoted, so readers can see what they were responding to.
 
-Each review is a GitHub Discussion, and its card gives the number of replies
-with a link to the discussion. Authors, reviewers and other readers answer one
-another there. The parts of a review, and how reviewers choose their terms,
-are described in @sec-writing.
+Each review is a GitHub Discussion, so authors, reviewers and other readers
+can answer it in public and the exchange stays with the review. Its card gives
+the number of replies and links to the discussion. The parts of a review are
+described in @sec-writing.
 
 ## Writing a review {#sec-writing}
 
-A review is written on the paper's own page, with the form beside the text it
-discusses. Reviewers need no account to write and sign in with GitHub only to
-submit. Each reviewer has one review of each paper, which they keep up to
-date as their view or the paper changes. The paper's authors cannot review
-their own paper.
+Reviewers write while they read, so the review form sits beside the paper.
+Pressing **Write a review** in the banner switches the page to review mode and
+opens the form in the sidebar. Writing needs no account, and reviewers sign
+in with GitHub only to submit. Each
+reviewer has one review of each paper. The banner counts reviewers, so each
+reviewer is one voice, and revising the review keeps that voice current as
+the paper changes instead of leaving a trail of outdated reviews. Authors
+cannot review their own paper.
 
-Pressing **Write a review** in the banner switches the page to review mode
-and opens the review form in the sidebar. The form separates comments on
-particular passages from the reviewer's assessment of the paper as a whole,
-and keeps each in its own tab. It also asks for a few statements about the
+The form keeps comments on particular passages apart from the assessment of
+the paper as a whole, each in its own tab. Passage comments point the authors
+to specific text, while the assessment judges the whole paper and is what the
+banner summarises. The form also asks for a few statements about the
 reviewer, which tell readers how to weigh the review.
 
 ### Comments on passages
 
-Clicking any passage of the paper in review mode opens a comment card for it
-in the form's **Comments** tab. Headings, lists, tables, figures, equations,
-code blocks and callouts all take comments as well as paragraphs. This
-replaces the "page 7, line 23" convention of journal reviewing with a link to
-the text itself. Passages with a comment are marked in the text, and the
-cards can be narrowed to the section being read, as in the reading sidebar.
+A comment is tied to the passage it discusses, so readers and authors can
+move between the comment and the text. This replaces the "page 7, line 23"
+convention of journal reviewing, which has no meaning for a web page.
+Clicking any passage in review mode opens a comment card for it in the form's
+**Comments** tab. Headings, lists, tables, figures, equations, code blocks
+and callouts all take comments as well as paragraphs. Passages with a comment are marked in the text, and the cards
+can be narrowed to the section being read, as in the reading sidebar.
 
 ### The overall assessment {#sec-scales}
 
@@ -405,14 +411,16 @@ gives that view in the reviewer's own words. A term on each assessment scale
 lets readers compare reviewers in the banner. A request tells the authors
 what the reviewer asks of them.
 
-Reviewers assess the paper on a few independent scales. Each scale asks
-one question, answered with one of a few defined terms, best first, or "Not
-assessed". The defaults, *soundness* and *contribution*, cover whether the
-paper is right and whether it matters. This pattern follows eLife's
-assessments and the scoring in the NIH's simplified review framework, both of
-which settled on a similar pair. An eLife assessment is one statement agreed
-by the editor and reviewers, whereas quarto-opr shows each reviewer's terms
-separately (@sec-ppr).
+Each scale asks one question, answered with one of a few terms, best first.
+Each term has a one-line definition, so that reviewers use it in the same
+sense and readers know what it means. "Not assessed" lets
+reviewers judge only what they can. Every scale adds work for reviewers and
+noise for readers, so there are few of them. The defaults, *soundness* and
+*contribution*, cover whether the paper is right and whether it matters.
+eLife's assessments [<!-- TODO cite DOI 10.7554/eLife.83889 "Peer review without gatekeeping" -->]
+and the NIH's simplified review framework both settled on a similar pair. An
+eLife assessment is one statement agreed by the editor and reviewers, whereas
+quarto-opr shows each reviewer's terms separately (@sec-ppr).
 
 This paper asks three questions (@tbl-scales). The review form shows each
 question with the definitions of its terms (@fig-form).
@@ -439,9 +447,11 @@ out of the review.
 
 Reviewers also say what they ask of the authors: *no changes needed*,
 *optional suggestions*, *changes requested* or *fundamental concerns*. A
-journal's *accept* and *reject* have no meaning for a paper that is already
-published, and a *minor revision* left the authors to guess whether a change
-was expected. Here a reviewer either asks for changes or does not, and only
+journal's *accept* and *reject* advise an editor on whether to publish the
+paper, a decision that has no place in review after publication. These terms
+are addressed to the authors instead. A *minor revision* also left the
+authors to guess whether a change was expected, whereas here a reviewer
+either asks for changes or does not, and only
 requested changes and fundamental concerns put the banner in its "Changes
 requested" state. The request is shown under **Who reviewed** in the banner
 (@sec-banner) as advice to the authors, not as a verdict on the paper.
@@ -451,14 +461,15 @@ requested" state. The request is shown under **Who reviewed** in the banner
 Readers weigh a review partly by who wrote it, so the form also asks for two
 statements about the reviewer. The first declares any competing interests,
 such as a financial, professional or personal relationship relevant to the
-paper. Declared interests are shown with the review and under **Who
+paper. Competition between peers can bias their reviews
+[<!-- TODO cite DOI 10.1073/pnas.1603723113 "Peer review and competition in the Art Exhibition Game" -->],
+and a declared relationship lets readers allow for it. Declared interests are shown with the review and under **Who
 reviewed** in the banner. The second chooses whether the review is signed or
 pseudonymous.
 
 A signed review is posted from the
 reviewer's own GitHub account, so the discussion and the banner show the
-reviewer's username and avatar and link to their GitHub profile. Anyone can
-see who wrote it. A pseudonymous review is posted by the Open Peer Review app
+reviewer's username and avatar and link to their GitHub profile. A pseudonymous review is posted by the Open Peer Review app
 instead, under a name such as "Pseudonymous reviewer · a3f9c2". It shows
 nothing that identifies the reviewer.
 
@@ -472,15 +483,18 @@ GitHub, each account still gets one review per paper, and accounts must be
 old enough to make throwaway reviewers costly. Pseudonyms differ between
 repositories, so reviews cannot be linked across projects. Such a review is
 pseudonymous rather than anonymous, because whoever runs the service could
-find out who wrote it. This paper allows pseudonymous reviews, so you
-can post one.
+find out who wrote it.
 
 ### Submitting and revising
 
-The form's **Preview** tab shows the review as it will be posted. A review
-needs at least 100 characters across its summary and comments. When the
-authors link a code of conduct, the reviewer confirms that they have read it
-before posting. Submitting asks the reviewer to sign in with GitHub if they
+The form's **Preview** tab shows the review as it will be posted, so
+reviewers can check how readers will see it. Public feedback on a paper
+should be specific and constructive
+[<!-- TODO cite DOI 10.7554/eLife.78424 "Promoting constructive feedback on preprints with the FAST principles" -->].
+When the authors link a code of conduct, the reviewer confirms that they have
+read it before posting, which sets expectations before anyone writes and
+gives the authors a stated basis for hiding a review (@sec-moderation).
+Submitting asks the reviewer to sign in with GitHub if they
 have not already, and then posts the review as a discussion in the paper's
 repository.
 
@@ -503,11 +517,10 @@ it breaks the code of conduct (@sec-receiving).
 
 Authors usually run the review of their own paper, with no editor in between.
 They decide whether the paper takes reviews and which questions reviewers
-answer. The reviews are kept on GitHub, usually beside the paper's source, so
-the authors hold the record of what was said about their work. Each review
-records the version it assessed, which lets authors revise the paper in
-response and have the new version reviewed in turn. Authors also moderate the
-reviews, a duty that a journal's editor would otherwise hold.
+answer, and the reviews are kept in their repository. Because each review
+records the version it assessed, authors can revise the paper and have the
+new version reviewed in turn. Authors also moderate the reviews, a duty that
+a journal's editor would otherwise hold.
 
 ### Setting up review {#sec-setup}
 
@@ -532,9 +545,10 @@ Only `repo` is required. It names the repository that will hold the paper's
 reviews, which is usually the repository that already holds its source. The
 `scales` key chooses the questions that reviewers answer (@sec-scales), and
 `conduct` links the code of conduct that reviewers confirm before posting
-(@sec-moderation). Setting `open: false` stops new reviews while keeping the
-earlier ones on the banner: its state is unchanged, and its **Write a review**
-button reads "Not taking new reviews".
+(@sec-moderation). Setting `open: false` stops new reviews, for example once
+the paper has enough reviews or the authors are no longer revising it.
+Earlier reviews stay on the banner, and its **Write a review** button reads
+"Not taking new reviews".
 
 The repository must be public and have Discussions enabled. Authors also
 install the Open Peer Review GitHub App on it and list their site's address in
@@ -543,33 +557,37 @@ same file decides whether pseudonymous reviews are allowed (@sec-identity).
 
 ### Choosing the scales
 
-Authors choose the scales that suit their paper with the `scales` key. This
-paper describes a design rather than an analysis, so it swaps *soundness* for
-the built-in *clarity* scale. Its third scale, *ease of trying it*, is a
-custom scale defined in its `_quarto.yml`, to show how authors can ask about
-what matters for their own work. Fewer scales mean less work for reviewers
-and less noise for readers.
+What matters in an assessment differs between papers, so authors choose the
+scales for their own
+[<!-- TODO cite DOI 10.1140/epjst/e2011-01403-6 "How to create an innovation accelerator" -->].
+Built-in scales mean the same thing on every paper, which helps readers who
+compare papers, so authors should prefer them. This paper describes a design
+rather than an analysis, so it swaps *soundness* for the built-in *clarity*
+scale. Its third scale, *ease of trying it*, is a custom scale defined in its
+`_quarto.yml`, and asks about what matters for this paper in particular.
 
-A custom scale needs an `id`, a single question, and three to six terms with
-a real negative end, each with a one-line definition shown on the review form
-(@fig-form).
-Every review stores its term's label and rank, so changing the scales later
+A custom scale needs an `id`, a single question, and three to six terms, each
+with a one-line definition shown on the review form (@fig-form). The terms
+must reach a real negative end, because a scale without one cannot record a
+weak result. Every review stores its term's label and rank, so changing the scales later
 never rewrites old reviews.
 
 ### Reviewing a living document {#sec-versions}
 
-Papers maintained as living documents continue to be refined and improved
-after they are published. Version control records each of these changes, so
-every version of the paper can be reviewed in turn. Each review records the
+Most research papers become abandonware once they are published. They are
+rarely revised, even when errors are found or later work overtakes them, and
+their review ends with the decision to publish. A paper maintained as a
+living document is instead revised like software, and has no single version
+of record. Version control records each change, so review can continue with
+the paper and every version can be reviewed in turn. Each review records the
 version of the paper it assesses, along with the commit and render date of
 the page that the reviewer read. When the paper changes, its reviews stay
 attached to the version they assessed, and the banner reports them as reviews
 of an earlier version (@sec-banner).
 
 This paper is version 1.0. When we publish version 1.1, the banner will
-switch to the "Previous version reviewed" state (@fig-states), shown in amber, until someone
-reviews the new text. Reviewers who revise their review after
-that point will be assessing version 1.1.
+switch to the amber "Previous version reviewed" state (@fig-states) until
+someone reviews the new text.
 
 A paper can also be published by a journal while its living version continues
 to change. Authors give the DOI of the journal article and the version of the
@@ -593,10 +611,10 @@ the review are fictional.
 
 ### Conduct and moderation {#sec-moderation}
 
-Reviewers confirm a code of conduct before posting, when the authors
-link one. Authors can hide a review that breaks it by labelling its
-discussion and posting the reason, which is one of *conduct*, *spam* or
-*off-topic*. The banner then reports, for example, "1 review hidden by the
+Authors need a way to deal with abusive reviews, and readers need to see when
+they use it. Authors can hide a review that breaks their code of conduct by
+labelling its discussion and posting the reason, which is one of *conduct*,
+*spam* or *off-topic*. The banner then reports, for example, "1 review hidden by the
 authors: code of conduct", and readers can still open the review unless it
 was hidden as spam. Disagreeing with a review is not a reason to hide it.
 
@@ -693,8 +711,8 @@ $$ {#eq-state}
 The cases are checked in order. Closing a paper to new reviews does not
 change its state, only its write button. Each case matches a state in
 @fig-states. The unreviewed case reads "No open reviews yet" when a journal
-has published a version of the paper: in indigo when it is the version on
-screen, and in amber, as for stale reviews, when it is not. Below the state,
+has published a version of the paper: in indigo when it is the version
+being read, and in amber, as for stale reviews, when it is not. Below the state,
 the banner counts the requests in $R^\ast$, most serious first. Versions are compared without a
 leading `v`, so `v1.0` and `1.0` match.
 
@@ -755,25 +773,20 @@ explains how to create the App and configure the service.
 This paper has shown that open, post-publication review can be added
 to a paper made with Quarto without a journal and without a database or
 server run by its authors. The reviews are kept as GitHub Discussions in the
-paper's own repository, and the banner reports them for the version on
-screen without reducing them to a verdict. The design still makes choices
-that limit who can take part and how far readers can trust the record. This
-section sets out those limitations and the work planned to address them.
+paper's own repository, and the banner reports them for the version being
+read without reducing them to a verdict. The design still makes choices that
+limit who can take part and how far readers can trust the record.
 
 ## Limitations {#sec-limits}
 
-Some of the limitations below are deliberate trade-offs, and we explain why
-we accept them.
-We would like reviewers to probe all of them.
+Some of these limitations are deliberate trade-offs, and we explain why we
+accept them. We would like reviewers to probe all of them.
 
-- **Self-published papers leave moderation to their authors.** Reviews are
-  stored in whichever repository the paper's configuration names. For a
-  self-published paper this is the authors' own repository, where nothing
-  technical stops them deleting a discussion and a deleted review leaves no
-  trace. The design trusts authors not to do so until reviews are recorded
-  outside their repository (@sec-future). A journal or other venue can
-  instead keep the reviews in a repository that it controls. The venue then
-  moderates the reviews, and the authors cannot delete them.
+- **Self-published papers leave moderation to their authors.** Nothing
+  technical stops authors deleting a discussion in their own repository, and
+  a deleted review leaves no trace. The design trusts authors not to do so
+  until reviews are recorded outside their repository (@sec-future), unless a
+  journal keeps the reviews in a repository of its own (@sec-moderation).
 - **Open participation needs participants.** PubMed Commons closed in 2018 for
   lack of comments. A review button on a page nobody reviews is no better
   than none. Invitations and listing on discovery services are planned but
