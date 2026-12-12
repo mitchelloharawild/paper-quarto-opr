@@ -1,5 +1,5 @@
 <script>
-/* The figures' Who reviewed buttons, the form's term definitions, and initials for
+/* The figures' Who reviewed and scale info buttons, the form's term definitions, and initials for
    an avatar that fails to load, as review.js does for the real banner. */
 (function () {
   document.querySelectorAll(".opr-mock-more").forEach(function (b) {
@@ -8,6 +8,18 @@
       b.setAttribute("aria-expanded", open ? "true" : "false");
       var d = document.getElementById(b.getAttribute("aria-controls"));
       if (d) d.hidden = !open;
+    });
+  });
+  var infos = document.querySelectorAll(".opr-mock .rv-scale-info");
+  infos.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") !== "true";
+      infos.forEach(function (o) {
+        var on = open && o === b;
+        o.setAttribute("aria-expanded", on ? "true" : "false");
+        var pop = document.getElementById(o.getAttribute("aria-controls"));
+        if (pop) pop.hidden = !on;
+      });
     });
   });
   document.querySelectorAll(".opr-mock-form .rv-scale").forEach(function (f) {

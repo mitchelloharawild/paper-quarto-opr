@@ -99,5 +99,7 @@
   font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--rv-p-fg);
 }
 
+/* Quarto gives every image in a figure .figure-img, whose bottom margin lifts the avatars */
+.opr-mock img.figure-img { margin-bottom: 0; }
 /* A pseudonymous reviewer's silhouette, coloured as in the live banner */
 .opr-mock .rv-avatar-protected { background: var(--rv-banner-line); color: var(--rv-banner-faint); }
