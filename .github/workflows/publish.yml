@@ -24,9 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # the filter records the commit each review was written against
-      - uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          tinytex: true   # for the PDF
+      - uses: quarto-dev/quarto-actions/setup@v2   # bundles Typst, for the PDF
       - run: quarto render
       - uses: actions/upload-pages-artifact@v3
         with:

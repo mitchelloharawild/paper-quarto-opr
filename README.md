@@ -15,7 +15,10 @@ Reviews are posted to this repository's
 quarto preview --port 8080   # http://localhost:8080 is listed in .github/peer-review.json
 ```
 
-`quarto render` makes both the HTML and the PDF. The PDF can't draw the
+`quarto render` makes both the HTML and the PDF, which is typeset with the
+Typst that Quarto bundles. Both take their fonts and colours from
+`_brand.yml`. The HTML adds `src/theme.scss`, and the PDF uses the title
+block and page style in `src/typst/`. The PDF can't draw the
 HTML mock-up figures, so it includes vector PDFs of them from `figures/`.
 After changing a mock-up, update them (needs Node and Chrome):
 

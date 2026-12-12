@@ -1,0 +1,37 @@
+# Shared design for the HTML and the Typst PDF.
+color:
+  palette:
+    ink: "#1b2733"
+    navy: "#1f4e79"
+    teal: "#0f766e"
+    paper: "#ffffff"
+    mist: "#f4f6f8"
+  foreground: ink
+  background: paper
+  primary: navy
+  secondary: "#5b6672"
+  light: mist
+typography:
+  fonts:
+    - family: Source Serif 4
+      source: google
+      weight: [400, 600, 700]
+      style: [normal, italic]
+    - family: Source Sans 3
+      source: google
+      weight: [400, 600, 700]
+      style: [normal, italic]
+    - family: Source Code Pro
+      source: google
+      weight: [400, 600]
+  base:
+    family: Source Serif 4
+    line-height: 1.55
+  headings:
+    family: Source Sans 3
+    weight: 600
+    color: ink
+  monospace:
+    family: Source Code Pro
+  link:
+    color: navy

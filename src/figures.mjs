@@ -1,6 +1,6 @@
 // Print the HTML mock-up figures to PDF, for the PDF of the paper.
 //
-// The figures in index.qmd are raw HTML, which LaTeX cannot draw, so the PDF
+// The figures in index.qmd are raw HTML, which Typst cannot draw, so the PDF
 // includes Chrome's print of each one instead. Printing keeps the text and SVG
 // as vectors, so the figures stay sharp and their text can be selected.
 // Render the HTML first, then run

@@ -1,0 +1,127 @@
+/*-- scss:defaults --*/
+// Fonts and colours come from _brand.yml; this adds the academic layout.
+$sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+// Quarto writes brand font names unquoted, and a name ending in a digit
+// ("Source Serif 4") is then invalid CSS, so name them again here, quoted.
+$font-family-base: "Source Serif 4", Charter, Georgia, serif;
+$font-family-sans-serif: $font-family-base;
+$headings-font-family: $sans;
+$font-family-monospace: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+$toc-font-family: $sans;
+$tint: #f4f6f8;
+$rule: #d5dbe1;
+$muted: #5b6672;
+$accent: #1f4e79;
+$eyebrow: #0f766e;
+
+/*-- scss:rules --*/
+
+// Text set in the serif; the reading furniture around it in the sans.
+#TOC, .sidebar, #quarto-margin-sidebar, .quarto-title-meta-heading,
+.quarto-title-meta-contents, figcaption, .figure-caption, table,
+.callout-title-container, .quarto-appendix-heading, .quarto-appendix-contents,
+.abstract .block-title, .keywords,
+// the review interface (quarto-opr) and its mock-ups, but not the passages
+// it wraps for commenting (.rv-block)
+[class^="rv-"]:not(.rv-block), [class^="opr-"] {
+  font-family: $sans;
+}
+
+// Title block: a left-aligned title, the byline as quiet metadata, and the
+// abstract set apart as in the PDF.
+#title-block-header {
+  margin-bottom: 2rem;
+  .title {
+    font-weight: 600;
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.6rem);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .title::before {
+    content: "Preprint";
+    display: block;
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $eyebrow;
+  }
+  .quarto-title-meta-heading {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: $muted;
+  }
+  .quarto-title-meta-contents { font-size: 0.95rem; }
+  .author { font-weight: 600; }
+  &.quarto-title-block.default .abstract {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem 1.1rem;
+    background: $tint;
+    border-left: 3px solid $accent;
+    border-radius: 0 6px 6px 0;
+    .block-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 1;
+      color: $accent;
+      margin: 0 0 0.4rem;
+    }
+    p { margin-bottom: 0; }
+  }
+  &.quarto-title-block.default .keywords {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: $muted;
+    .block-title {
+      display: inline;
+      font-size: inherit;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      opacity: 1;
+      margin: 0;
+      color: inherit;
+      &::after { content: ": "; }
+    }
+    p { display: inline; font-size: inherit; }
+  }
+}
+
+// Headings: numbers in a muted tone, a hairline above each top-level
+// section rather than under every subsection.
+h1, h2, h3, h4 { letter-spacing: -0.005em; }
+main section.level1 > h1 {
+  padding-top: 1.5rem;
+  border-top: 1px solid $rule;
+  border-bottom: 0;
+}
+main h2, main .h2 { border-bottom: 0; padding-bottom: 0; }
+.header-section-number { color: $muted; font-weight: 500; margin-right: 0.15em; }
+
+// Links underlined lightly, so they read as links without shouting.
+main a:not(.btn):not([class*="rv-"]) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba($accent, 0.35);
+  &:hover { text-decoration-color: currentColor; }
+}
+
+// Captions and tables in the sans, smaller than the text.
+figcaption, .figure-caption {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: $muted;
+  text-align: left;
+}
+table { font-size: 0.9rem; }
+
+// Callouts: the same tinted panel as the PDF.
+.callout.callout-style-default {
+  border-radius: 0 6px 6px 0;
+  .callout-title-container { font-weight: 600; }
+}
+
