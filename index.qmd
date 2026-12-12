@@ -42,9 +42,9 @@ the argument in Sections [-@sec-intro] to [-@sec-discussion].
 
 1. Press "Write a review" in the banner at the top. You don't need an
    account to start: your draft is kept in your browser.
-2. Click any passage to attach a comment to it. Tables, the figure and the
-   equation take comments too. This paper contains all three partly so that
-   you have something to try. The rule in @eq-state would have been just as
+2. Click any passage to attach a comment to it. The table, the figures and
+   the equation take comments too. This paper contains all three partly so
+   that you have something to try. The rule in @eq-state would have been just as
    clear as a sentence, and we won't be offended if your review comment
    says so.
 3. Write an overall summary in the "Summary" tab. On whichever of
@@ -89,9 +89,10 @@ their authors.
 
 Trust in journal peer review is also declining as the process struggles with
 modern pressures. Editors report increasing difficulty in finding reviewers
-as submissions continue to grow [@hansonStrainScientificPublishing2024].
-AI tools are now used to both write and review papers
-[@liangMonitoringAIModifiedContent2024]. A journal's acceptance
+as the number of published articles continues to grow
+[@hansonStrainScientificPublishing2024]. AI tools are now used to write papers
+[<!-- TODO cite DOI 10.48550/arXiv.2404.01268 "Mapping the Increasing Use of LLMs in Scientific Papers" -->]
+and to review them [@liangMonitoringAIModifiedContent2024]. A journal's acceptance
 may therefore say less about how closely experts have reviewed the work. Closed
 review offers little transparency, so readers must trust a process they
 cannot independently verify. They see the journal's decision but not who
@@ -238,8 +239,8 @@ Several groups of mathematicians checked it in detail, and
 progressed. The proof gained its
 standing from this open checking. The rules of the Clay Mathematics
 Institute's Millennium Prizes required a solution to be published in a
-refereed mathematics journal. In 2010 the institute still offered Perelman
-the prize for the proof, which had never appeared in one.
+refereed mathematics journal. In 2010 the institute still [offered
+Perelman the prize](https://www.claymath.org/wp-content/uploads/2022/06/Poincare-press-release.pdf) for the proof, which had never appeared in one.
 
 Without a publication decision to make, there is no need to combine the
 reviews into a single verdict. A reviewer may still choose to combine them
@@ -288,8 +289,7 @@ runs from the broadest judgement to the finest and folds the detail away. A
 coloured state comes first and is the one thing to read at a glance. A
 sentence below names the reviewers of this version and of earlier ones, and
 counts what this version's reviewers ask of the authors, most serious first.
-The assessment scales follow, and "Who reviewed" sets out each reviewer's
-assessment side by side.
+The assessment scales follow, with the detail folded under "Who reviewed".
 
 ::: {#fig-banner}
 
@@ -330,8 +330,7 @@ been reviewed.
 Each assessment scale is a row of its terms from worst to best, and each term
 shows the faces of the reviewers who chose it. Readers see where reviewers
 agree and where they differ, which an average would hide (@sec-ppr).
-Reviewers of an earlier version are greyed, and the button beside each
-question explains what its terms mean. "Who reviewed" opens a table for
+"Who reviewed" opens a table for
 this version's reviewers and another for earlier versions. Each row gives a
 reviewer's request to the authors, their term on each scale and their
 competing interests, with links to their review.
@@ -396,9 +395,7 @@ opens the form in the sidebar. Writing needs no account, and reviewers sign
 in with GitHub only to submit. Each
 reviewer has one review of each paper. The banner counts reviewers, so each
 reviewer is one voice, and revising the review keeps that voice current as
-the paper changes instead of leaving a trail of outdated reviews. A review by
-one of the paper's authors is left out of the banner and the sidebar
-(@sec-service).
+the paper changes instead of leaving a trail of outdated reviews.
 
 The form keeps comments on particular passages apart from the assessment of
 the paper as a whole, each in its own tab. Passage comments point the authors
@@ -430,8 +427,10 @@ sense and readers know what it means. "Not assessed" lets
 reviewers judge only what they can. Every scale adds work for reviewers and
 noise for readers, so there are few of them. The defaults, *soundness* and
 *contribution*, cover whether the paper is right and whether it matters.
-eLife's assessments [@eisenPeerReviewGatekeeping2022]
-and the NIH's simplified review framework both settled on a similar pair. An
+eLife's assessments of papers [@eisenPeerReviewGatekeeping2022]
+and the NIH's
+[simplified framework](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-24-010.html)
+for reviewing grant applications centre on a similar pair. An
 eLife assessment is one statement agreed by the editor and reviewers, whereas
 quarto-opr shows each reviewer's terms separately (@sec-ppr).
 
@@ -505,8 +504,8 @@ repository.
 Drafts are kept in the reviewer's browser until they submit, so a review can
 be written over several sittings. An unposted review never leaves the
 reviewer's computer. A posted review can be revised at any time.
-A revision updates the review in place and records what changed, so the
-review's history is never lost. A returning reviewer who signs in finds their
+A revision updates the review in place, and its earlier text stays in the
+discussion's history (@sec-storage). A returning reviewer who signs in finds their
 posted review in the form, and the banner's write button reads **Edit your
 review**. The banner also says which version the posted review assessed, and a
 revision made after the paper has changed assesses the new version
@@ -542,15 +541,15 @@ filters:
 
 opr:
   repo: owner/name           # where reviews are posted
-  category: Reviews          # the discussion category that holds them
+  category: Reviews          # optional; reviews go to General otherwise
   scales: [soundness, contribution, openness]
   conduct: https://…/CODE_OF_CONDUCT.md
 ```
 
 Only `repo` is required. It names the repository that will hold the paper's
 reviews, which is usually the repository that already holds its source. The
-`category` key names the discussion category that holds the reviews, which the
-authors create for them (@sec-storage). The `scales` key chooses the questions
+optional `category` key names an existing discussion category to hold the
+reviews in place of the default General category (@sec-storage). The `scales` key chooses the questions
 that reviewers answer (@sec-scales), and `conduct` links the code of conduct
 that reviewers confirm before posting (@sec-moderation). Setting `open: false`
 stops new reviews, for example once the paper has enough reviews or the
@@ -569,8 +568,8 @@ install the Open Peer Review GitHub App on it and add a policy file:
 ```
 
 The `origins` list names the sites whose readers may sign in. The `protected`
-entry decides whether pseudonymous reviews are allowed and how old a
-pseudonymous reviewer's GitHub account must be (@sec-identity). The `blocked`
+entry allows pseudonymous reviews, which are off by default, and sets how old
+a pseudonymous reviewer's GitHub account must be (@sec-identity). The `blocked`
 list holds the pseudonymous reviewers that the authors have stopped from
 posting (@sec-moderation). The policy lives in the repository rather than in
 `_quarto.yml`, because the review service enforces it (@sec-service).
@@ -586,9 +585,10 @@ rather than an analysis, so it swaps *soundness* for the built-in *clarity*
 scale. Its third scale, *ease of trying it*, is a custom scale defined in its
 `_quarto.yml`, and asks about what matters for this paper in particular.
 
-A custom scale needs an `id`, a single question, and three to six terms, each
-with a one-line definition shown on the review form (@fig-form). The terms
-must reach a real negative end, because a scale without one cannot record a
+A custom scale needs an `id` and three to six terms, and the filter leaves out
+any scale without them. It should also ask a single question and give each
+term a one-line definition for the review form to show (@fig-form). The terms
+should reach a real negative end, because a scale without one cannot record a
 weak result. Every review stores its term's label and rank, so changing the scales later
 never rewrites old reviews.
 
@@ -613,7 +613,8 @@ A paper can also be published by a journal while its living version continues
 to change. Authors give the DOI of the journal article and the version of the
 paper that the journal accepted. The banner then shows the journal beside the
 open reviews and says whether the paper has changed since it was accepted
-(@fig-journal).
+(@fig-journal). When the accepted version has a git tag, the banner also links
+to the changes made since.
 
 ::: {#fig-journal}
 
@@ -646,8 +647,8 @@ Authors can also stop a reviewer from posting again. The author of a signed
 review is blocked through GitHub's own blocking, and a pseudonymous reviewer
 by adding their reviewer id to the `blocked` list of the policy file
 (@sec-setup). Authors can edit
-any discussion in their repository, so a review edited by anyone other than
-its reviewer is marked as such wherever it is shown. Deleting a review leaves
+any discussion in their repository, so a review last edited by anyone other
+than its reviewer is marked as such wherever it is shown. Deleting a review leaves
 no trace, which the design does not yet address (@sec-limits).
 
 Moderation falls to whoever maintains the repository that holds the reviews.
@@ -674,7 +675,7 @@ prepares the page when the paper is rendered. The browser script shows the
 reviews and the review form. The review service makes the requests that need a
 secret. Each part needs more access than the one before. The filter needs no
 credentials, the browser script uses only the reader's own token, and only the
-service holds secrets. Readers sign in only to submit a review. The rest of
+service holds secrets. The rest of
 this section follows a paper from rendering to storing, serving and showing
 its reviews, then explains how comments stay on their passages.
 
@@ -705,7 +706,7 @@ write.
 Anything that can be known when the paper is rendered is looked up then, so
 that readers' browsers do not repeat the work on every visit. The Lua filter
 reads the `opr` configuration that authors wrote when setting up review
-(@sec-setup), warning about and leaving out any scale that breaks the rules.
+(@sec-setup).
 It takes the paper's version and date from the document's metadata and the
 current commit from git. It looks up the repository's numeric id, which
 sign-in later uses to limit the reader's token to that repository. For a paper
@@ -725,8 +726,8 @@ service fails.
 Each review is one discussion in the paper's repository, so the reviews are
 kept with the paper rather than on a central platform (@sec-principles). A
 discussion has threaded replies in which authors, reviewers and readers can
-respond. It is filed in a category of its own (@sec-setup), so the reviews
-stay apart from the repository's other discussions. This design follows
+respond. Authors can file the reviews in a category of their own
+(@sec-setup), so they stay apart from the repository's other discussions. This design follows
 the [giscus](https://giscus.app) comment system, which adds comments to
 static pages by signing readers in with GitHub and storing their comments as
 discussions.
@@ -741,8 +742,9 @@ comments. Each passage comment carries the identifier of its passage and a
 quote of the passage's text, which together let it find its passage in later
 versions (@sec-anchoring). The block of JSON also records the version of
 its own format, so tools can tell older reviews from newer ones. Revising a
-review edits the discussion and adds a comment that records the change, so
-the discussion keeps the review's history. Keeping these details in JSON means
+review edits the discussion and adds a comment recording the version the
+review now assesses and any change in its request. GitHub keeps the earlier
+text in the discussion's edit history. Keeping these details in JSON means
 the extension never parses prose, while the review stays readable on GitHub
 without it. A future index of reviews across papers could collect the same
 blocks (@sec-future).
@@ -760,8 +762,7 @@ kept in the reader's browser, and the service keeps no copy of it.
 
 ## The review service {#sec-service}
 
-The review service exists because the paper is a static page. It makes the
-three kinds of request that need a secret: it reads the reviews for readers
+The review service makes the three kinds of request that need a secret: it reads the reviews for readers
 without an account, completes sign-in and posts pseudonymous reviews. It is a
 small program published as a container image, and it stores nothing, so any
 instance can serve any paper. Papers use a shared instance by default, and
@@ -778,49 +779,42 @@ script draws the banner and the sidebar from this index (@sec-browser).
 A discussion counts as a review only if it begins with the block of JSON for
 this paper (@sec-storage), so a discussion opened by hand on GitHub is left
 out. A review counts as pseudonymous only if the app posted it, so a review
-posted from a reader's own account is always shown as theirs. The index also
-leaves out reviews by the paper's authors, meaning anyone who can write to the
-repository. Hidden reviews are listed separately with the reason the authors
-gave (@sec-moderation). A review that someone other than its reviewer last
-edited is marked, so an edit by the authors is visible.
+posted from a reader's own account is always shown as theirs. Anyone who can
+write to the repository counts as an author and cannot review the paper. The
+form refuses their review, and the index leaves out any they post on GitHub.
+Hidden reviews are listed separately with the reason the authors gave, and
+reviews last edited by someone else are marked (@sec-moderation).
 
 A signed review is posted from the reader's browser with their token, as a
 discussion under their own account, and never passes through the service. A
 pseudonymous review (@sec-identity) must be posted by an account other than
 its reviewer's, so the service posts it as the app. In place of the account,
 the review records a reviewer id, which is a keyed hash of the repository and
-the reviewer's account. The id is the same for one account in one repository
-and differs between repositories (@sec-identity). The id also lets the service
+the reviewer's account. The id also lets the service
 refuse reviewers whom the authors have blocked (@sec-moderation) and accounts
 younger than the paper's policy allows, without keeping a record of who wrote
 what.
 
-Each account may have one review of a paper, whether it is signed or
-pseudonymous. A reviewer who returns revises their review instead of adding
-another, so no one can outweigh the other reviewers by posting more often.
-The service looks for a pseudonymous review with the same reviewer id and
-updates it rather than posting a second one. It also refuses a pseudonymous
-review from an account that has already posted a signed one, so a reviewer
-cannot be counted twice by switching modes. Signed reviews go straight to
-GitHub without passing the service, so the review index also counts only the
-most recently edited review from each account.
+The service also keeps each account to one review of a paper, whether signed
+or pseudonymous (@sec-writing). It updates a pseudonymous review with the same
+reviewer id rather than posting a second one. It refuses a pseudonymous review
+from an account that has already posted a signed one, so a reviewer cannot be
+counted twice by switching modes. Signed reviews bypass the service, so the
+review index counts only the most recently updated review from each account.
 
 The service takes these rules from the policy file on the repository's
 default branch (@sec-setup) rather than from the page. Anyone can copy a
 static page and change the settings written into it, but only the paper's
 maintainers can change its repository. The settings in the page therefore
-decide only what the page shows. The policy decides which sites may sign
-readers in, whether pseudonymous reviews are allowed and which reviewers are
-blocked.
+decide only what the page shows.
 
 Running a service means holding three secrets: the app's private key for
 reading and posting reviews, the client secret for sign-in, and the key that
 derives reviewer ids. With the last key, whoever runs the service can compute
-the id of any account and compare it with a review. This is why a
-pseudonymous review is pseudonymous rather than anonymous (@sec-identity).
+the id of any account and compare it with a review (@sec-identity).
 Authors or journals who run their own instance hold that key themselves
 instead of trusting the shared instance with it. The service sees a reader's
-token only to sign them in and to post a pseudonymous review.
+token only to sign them in and to find or post their pseudonymous review.
 
 ## Showing reviews in the browser {#sec-browser}
 
@@ -861,12 +855,8 @@ $$
 $$ {#eq-state}
 
 The cases are checked in order, and each matches a state in @fig-states.
-Because a review counts only for the version it assessed, a revised paper
-with earlier reviews is stale until its new version is reviewed
-(@sec-versions).
 Closing a paper to new reviews does not change its state, only its write
-button. Below the state, the banner counts the requests in $R^\ast$, most
-serious first.
+button.
 
 ## Keeping comments on their passages {#sec-anchoring}
 
@@ -876,23 +866,22 @@ comment (@sec-comments) beside its passage. A living document is revised often
 written for. Two parts share this work. When the paper is rendered, the filter
 gives every block that can take a comment an identifier derived from its text.
 The identifier is the start of a hash of the block's content, so editing one
-paragraph does not change the identifiers of the others. Tables and figures
-that already have a cross-reference label keep it as their identifier. Each
-block also gets a label such as "Rendering the paper · para 2" that names it
-in the review's readable text on GitHub (@sec-storage).
+paragraph does not change the identifiers of the others. Each block also gets
+a label such as "Rendering the paper · para 2", or the figure's or table's own
+number, that names it in the review's readable text on GitHub (@sec-storage).
 
 Any edit to a block gives it a new identifier, so a comment on an earlier
 version cannot find an edited passage by its identifier. For such a comment,
-the browser script uses the quote stored with it instead. The block in the
-current version that shares most of the quote's words takes the comment, which
-is marked "edited since" (@fig-sidebar). When no block is a close match, the
-comment is marked "not in this version", and its quote still shows readers
-what the reviewer was responding to.
+the browser script uses the quote stored with it instead, which holds up to
+the first 200 characters of the passage. The block in the current version
+that shares most of the quote's words takes the comment if they share at least
+60% of their words. Otherwise the comment is marked "not in this version"
+(@sec-banner).
 
 Each comment is therefore anchored twice, by its block's identifier and by
 its quote. The [W3C Web
 Annotation](https://www.w3.org/TR/annotation-model/) model anchors a comment
-by its quote alone, recording the exact text together with the text around
+chiefly by its quote, recording the exact text together with the text around
 it, and the [Hypothesis](https://web.hypothes.is/) annotation tool finds that
 text again by approximate matching. Anchoring by quote alone suits pages whose
 authors do not take part, because nothing in such a page marks where a comment
