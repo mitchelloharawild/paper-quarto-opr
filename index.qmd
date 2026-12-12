@@ -264,31 +264,39 @@ the reviews for themselves (@sec-banner).
 Open review of a paper involves three groups of people, and the extension
 gives each group its own tools:
 
-- **Readers** see a summary of the reviews in a banner at the top of the
-  paper and can read each review in full alongside the paper.
-- **Reviewers** write their reviews on the paper's own page while they read
-  it.
-- **Authors** add review to their paper and moderate the reviews it receives.
+- **Readers** see who reviewed the paper and what they said, so they can
+  decide for themselves how far to trust it.
+- **Reviewers** comment beside the passages they discuss, so each point is
+  tied to the text it is about.
+- **Authors** receive public feedback on each version, which they can act
+  on in the next revision.
 
-The subsections below take each group in turn. Readers come first, because
-reviewers and authors work from the same banner.
+The paper's own page is where the three groups meet. Readers and reviewers
+work on it directly, and authors see their reviews there as their readers
+see them.
 
 ## Reading the reviews {#sec-banner}
 
+Readers need no account to see a paper's reviews, and they never leave the
+paper to find them. The page presents the reviews in two layers. A summary at
+the top shows who reviewed the paper and how they assessed it, and the reviews
+in full sit beside the text for readers who want the detail. Both layers
+separate reviews of the version being read from reviews of earlier versions.
+Earlier reviews stay in view, greyed and labelled with the version they
+assessed. Readers can then follow how the paper was judged as it changed,
+without mistaking an old review for a verdict on the current text.
+
 ### The banner
 
-The banner at the top of the paper summarises its reviews for readers
-(@fig-banner). Below its state, it names the
-reviewers and whether they reviewed this version. Each assessment scale
-follows as a row of its terms from worst to best. A term shows how many
-reviewers chose it and their faces, and the button beside each question
-explains what the terms mean. Reviewers of an earlier version appear
-desaturated. **Who reviewed** opens a table for this version's reviewers and
-another for earlier versions. Each row gives a reviewer's request to the
-authors, their term on each scale and their competing interests, with links to
-their review. Two buttons lead into the sidebar: **Read
-reviews**, tinted in the colour of the banner's state, and **Write a review**,
-in a plain outline, so that the banner informs rather than demands.
+The banner at the top of the paper gives readers an overview of its reviews
+before they read any of them (@fig-banner). It runs from the broadest
+judgement to the finest. A coloured state comes first and tells readers how
+far to trust the version they are reading. A sentence below names the
+reviewers of this version and of earlier ones, and counts what this version's
+reviewers ask of the authors. The assessment scales follow, and **Who
+reviewed** sets out each reviewer's assessment side by side. The banner shows
+each reviewer's terms as they gave them and never averages them into a score,
+so readers see where reviewers agree and where they differ.
 
 ::: {#fig-banner}
 
@@ -306,11 +314,8 @@ fictional.
 
 :::
 
-### What the banner's state means
-
-The state at the top of the banner tells readers how far to trust the
-version on screen (@fig-states). It depends on whether that version has open
-reviews and whether any of them ask for changes. Reviews of an earlier
+The state depends on whether the version being read has open reviews and
+whether any of them ask for changes (@fig-states). Reviews of an earlier
 version and a journal's acceptance also count, as described for authors in
 @sec-versions.
 
@@ -324,55 +329,81 @@ How the banner chooses its state. It asks each question in turn, and the
 first answer that settles it sets the state; the states run from most to
 least trusted. Teal means open reviews of this version ask for no changes,
 and sky blue that at least one does. Amber means only an earlier version has
-open reviews, and indigo that a journal accepted the version on screen (if it
-accepted another version, the pill is amber). Red means the version on screen
-has not been reviewed.
+open reviews, and indigo that a journal accepted this version (if it
+accepted another version, the pill is amber). Red means this version has not
+been reviewed.
 
 :::
 
+Each assessment scale is a row of its terms from worst to best. A term shows
+how many reviewers chose it and their faces, with reviewers of an earlier
+version greyed. The button beside each question explains what its terms mean.
+**Who reviewed** opens a table for this version's reviewers and another for
+earlier versions. Each row gives a reviewer's request to the authors, their
+term on each scale and their competing interests, with links to their review.
+Two buttons lead into the sidebar: **Read reviews**, tinted in the colour of
+the banner's state, and **Write a review**, in a plain outline, so that the
+banner informs rather than demands.
+
 ### The review sidebar
 
-Readers who want more than the summary press **Read reviews** in the
-banner to open the review sidebar. Its first view lists every review in full, with the reviewer's terms
-and competing interests and the number of replies in its discussion. Its
-second view groups the passage comments by the passage they discuss and
-follows the section being read. A pin marks each passage that has comments,
-so readers can open them without leaving the text. Replies to a review are
-written in its GitHub Discussion, where authors, reviewers and other readers
-can answer one another.
+Readers open the review sidebar by pressing **Read reviews** in the banner.
+The sidebar sits beside the paper, so a review and the text it discusses are
+read together, and readers can resize or hide it. It offers two views of the
+same reviews.
+
+**All reviews** shows each review whole, as its reviewer wrote it. A card
+gives the version the review assessed and its date, the reviewer's request to
+the authors, their terms and any competing interests. The summary follows,
+then the comments on passages. Each comment quotes its passage and links to
+it in the paper. A row of reviewers above the cards narrows the sidebar to one
+reviewer's review and comments. Reviews hidden by the authors are listed at
+the end (@sec-moderation).
+
+**By passage** groups every reviewer's comments by the passage they discuss,
+in the order of the paper. It shows the comments for the section being read
+and follows the reader as they scroll, with counts of the comments in earlier
+and later sections. A pin marks each passage that has comments, so readers
+can open them from the text itself. A passage that a review of an earlier
+version commented on may since have changed. Its comments are then placed at
+the closest match in the current text and marked "edited since", or marked
+"not in this version" beside the text the reviewer quoted.
+
+Each review is a GitHub Discussion, and its card gives the number of replies
+with a link to the discussion. Authors, reviewers and other readers answer one
+another there. The parts of a review, and how reviewers choose their terms,
+are described in @sec-writing.
 
 ## Writing a review {#sec-writing}
 
-A reviewer starts by pressing **Write a review** in the banner. The page
-switches to review mode, with the review form in a sidebar beside the text.
-No account is needed to write: the reviewer signs in with GitHub only to
-submit. A review has five parts:
+A review is written on the paper's own page, with the form beside the text it
+discusses. Reviewers need no account to write and sign in with GitHub only to
+submit. Each reviewer has one review of each paper, which they keep up to
+date as their view or the paper changes. The paper's authors cannot review
+their own paper.
 
-- a **summary** of the reviewer's overall view of the paper;
-- **comments** on individual passages;
-- a **term** on each assessment scale the reviewer chooses to answer
-  (@sec-scales);
-- a **request** to the authors;
-- a statement of **competing interests**.
-
-Each reviewer has one review per paper, which they can revise at any time.
-A revision updates the review in place and records what changed, so the
-review's history is never lost. Drafts are kept in the reviewer's browser
-until they submit, so a review can be written over several sittings. A
-returning reviewer who signs in finds their posted review in the form, and the
-banner's write button reads **Edit your review**. If they started a new draft
-before signing in, the banner asks whether to continue the posted review or
-replace it with the draft, so a review is never overwritten by accident. The
-paper's authors cannot review their own paper.
+Pressing **Write a review** in the banner switches the page to review mode
+and opens the review form in the sidebar. The form separates comments on
+particular passages from the reviewer's assessment of the paper as a whole,
+and keeps each in its own tab. It also asks for a few statements about the
+reviewer, which tell readers how to weigh the review.
 
 ### Comments on passages
 
 Clicking any passage of the paper in review mode opens a comment card for it
-in the sidebar. Headings, lists, tables, figures, equations, code blocks and
-callouts all take comments as well as paragraphs. This replaces the "page 7, line 23" convention of journal
-reviewing with a link to the text itself.
+in the form's **Comments** tab. Headings, lists, tables, figures, equations,
+code blocks and callouts all take comments as well as paragraphs. This
+replaces the "page 7, line 23" convention of journal reviewing with a link to
+the text itself. Passages with a comment are marked in the text, and the
+cards can be narrowed to the section being read, as in the reading sidebar.
 
-### Assessment and requests {#sec-scales}
+### The overall assessment {#sec-scales}
+
+The form's **Summary** tab holds the reviewer's view of the paper as a whole.
+Its three parts serve different purposes. The written summary, in Markdown,
+gives that view in the reviewer's own words. A term on each assessment scale
+lets readers compare reviewers in the banner. A request tells the authors
+what the reviewer asks of them.
 
 Reviewers assess the paper on a few independent scales. Each scale asks
 one question, answered with one of a few defined terms, best first, or "Not
@@ -415,9 +446,16 @@ requested changes and fundamental concerns put the banner in its "Changes
 requested" state. The request is shown under **Who reviewed** in the banner
 (@sec-banner) as advice to the authors, not as a verdict on the paper.
 
-### Signed and pseudonymous reviews {#sec-identity}
+### About the reviewer {#sec-identity}
 
-A review is either signed or pseudonymous. A signed review is posted from the
+Readers weigh a review partly by who wrote it, so the form also asks for two
+statements about the reviewer. The first declares any competing interests,
+such as a financial, professional or personal relationship relevant to the
+paper. Declared interests are shown with the review and under **Who
+reviewed** in the banner. The second chooses whether the review is signed or
+pseudonymous.
+
+A signed review is posted from the
 reviewer's own GitHub account, so the discussion and the banner show the
 reviewer's username and avatar and link to their GitHub profile. Anyone can
 see who wrote it. A pseudonymous review is posted by the Open Peer Review app
@@ -437,7 +475,39 @@ pseudonymous rather than anonymous, because whoever runs the service could
 find out who wrote it. This paper allows pseudonymous reviews, so you
 can post one.
 
+### Submitting and revising
+
+The form's **Preview** tab shows the review as it will be posted. A review
+needs at least 100 characters across its summary and comments. When the
+authors link a code of conduct, the reviewer confirms that they have read it
+before posting. Submitting asks the reviewer to sign in with GitHub if they
+have not already, and then posts the review as a discussion in the paper's
+repository.
+
+Drafts are kept in the reviewer's browser until they submit, so a review can
+be written over several sittings. A posted review can be revised at any time.
+A revision updates the review in place and records what changed, so the
+review's history is never lost. A returning reviewer who signs in finds their
+posted review in the form, and the banner's write button reads **Edit your
+review**. The banner also says which version the posted review assessed, and a
+revision made after the paper has changed assesses the new version
+(@sec-versions). If the reviewer started a new draft before signing in, the
+banner asks whether to continue the posted review or replace it with the draft,
+so a review is never overwritten by accident.
+
+The posted review now passes to the paper's authors. They can act on it in
+their next revision and reply to it in its discussion, and they can hide it if
+it breaks the code of conduct (@sec-receiving).
+
 ## Receiving reviews {#sec-receiving}
+
+Authors usually run the review of their own paper, with no editor in between.
+They decide whether the paper takes reviews and which questions reviewers
+answer. The reviews are kept on GitHub, usually beside the paper's source, so
+the authors hold the record of what was said about their work. Each review
+records the version it assessed, which lets authors revise the paper in
+response and have the new version reviewed in turn. Authors also moderate the
+reviews, a duty that a journal's editor would otherwise hold.
 
 ### Setting up review {#sec-setup}
 
@@ -514,8 +584,8 @@ open reviews and says whether the paper has changed since it was accepted
 ```
 
 The banner of a hypothetical version 1.1 of this paper after a journal
-published version 1.0. The journal's box is grey because the text on screen
-has changed since the journal accepted it, and it links to those changes.
+published version 1.0. The journal's box is grey because the journal accepted
+an earlier version, and it links to the changes made since.
 **Who reviewed** lists the journal's review beside the open reviews. The journal and
 the review are fictional.
 
