@@ -23,7 +23,7 @@ source-url: https://github.com/mitchelloharawild/paper-quarto-opr
 citation:
   type: article
   id: oharawild2026quarto-opr
-  url: https://research.mitchelloharawild.com/quarto-opr
+  url: https://papers.mitchelloharawild.com/quarto-opr
 google-scholar: true
 license: "CC BY"
 abstract: |
@@ -78,7 +78,7 @@ format:
 ::: {.content-visible when-format="typst"}
 This PDF is a static copy of the paper. Everything described below runs in
 the interactive version at
-<https://research.mitchelloharawild.com/quarto-opr>, where you can review
+<https://papers.mitchelloharawild.com/quarto-opr>, where you can review
 the paper (@sec-try) and try the banner, sidebar and review form that the
 figures show as pictures.
 :::
@@ -362,7 +362,7 @@ assessed version 1.1. The pseudonymous reviewer is shown as a silhouette and
 is missing from the ease of trying it scale because they did not assess it. The
 third reviewer assessed version 1.0, so their avatar is grey. The button
 beside each question explains its terms, and the list of reviewers opens into
-a table that compares them. The reviews are fictional. [Try it in the [interactive version](https://research.mitchelloharawild.com/quarto-opr/#fig-banner).]{.content-visible when-format="typst"}
+a table that compares them. The reviews are fictional. [Try it in the [interactive version](https://papers.mitchelloharawild.com/quarto-opr/#fig-banner).]{.content-visible when-format="typst"}
 
 :::
 
@@ -427,7 +427,7 @@ passage in the order of the paper. Two reviewers commented on the first
 paragraph. A review of version 1.0 commented on the second paragraph, which has
 been edited since, so its card shows the text that reviewer read. The view
 tabs, the row of reviewers and the highlighted passages respond as they do in
-the extension. The reviews are fictional. [Try it in the [interactive version](https://research.mitchelloharawild.com/quarto-opr/#fig-sidebar).]{.content-visible when-format="typst"}
+the extension. The reviews are fictional. [Try it in the [interactive version](https://papers.mitchelloharawild.com/quarto-opr/#fig-sidebar).]{.content-visible when-format="typst"}
 
 :::
 
@@ -516,7 +516,7 @@ definitions of its terms (@fig-form).
 
 This paper's three scales on the review form, each with its question and
 terms, best first. The definition of the chosen term appears beneath each scale, and "Not assessed" leaves the scale
-out of the review. [Try it in the [interactive version](https://research.mitchelloharawild.com/quarto-opr/#fig-form).]{.content-visible when-format="typst"}
+out of the review. [Try it in the [interactive version](https://papers.mitchelloharawild.com/quarto-opr/#fig-form).]{.content-visible when-format="typst"}
 
 :::
 
@@ -698,7 +698,7 @@ The banner of a hypothetical version 1.1 of this paper after a journal
 published version 1.0. The journal's box is grey because the journal accepted
 an earlier version, and it links to the changes made since. The list of
 reviewers places the journal's review beside the open reviews. The journal and
-the review are fictional. [Try it in the [interactive version](https://research.mitchelloharawild.com/quarto-opr/#fig-journal).]{.content-visible when-format="typst"}
+the review are fictional. [Try it in the [interactive version](https://papers.mitchelloharawild.com/quarto-opr/#fig-journal).]{.content-visible when-format="typst"}
 
 :::
 
