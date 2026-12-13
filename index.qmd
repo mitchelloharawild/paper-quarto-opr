@@ -1153,16 +1153,19 @@ versions remain. Any reader can add to these reviews by following the steps in
 
 # Acknowledgements {.unnumbered}
 
-This extension began with the author's experience as technical editor of the
+This extension began with my experience as technical editor of the
 R Journal, a role funded by the R Foundation. The role included migrating the
 journal from LaTeX papers to reproducible R Markdown submissions that are
 published as accessible HTML.
 
 Development of the extension began at the 2026
 [NUMBAT Hackathon](https://github.com/numbats/numbathackathon), run by the
-[NUMBAT research group](https://numbat.space/) at Monash University. The author thanks its organisers
+[NUMBAT research group](https://numbat.space/) at Monash University. I thank its organisers
 and participants, and especially Floyd Everest and Bohan Zhang, who
 co-developed the extension.
+
+I am also grateful to the many people who have discussed these ideas
+and given early feedback, in particular Rob Hyndman and Mark Padgham.
 
 # References {.unnumbered}
 
