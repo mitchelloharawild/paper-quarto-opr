@@ -1,5 +1,6 @@
 {
   "origins": [
+    "https://papers.mitchelloharawild.com",
     "https://mitchelloharawild.github.io",
     "http://localhost:8080"
   ],
