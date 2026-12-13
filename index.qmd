@@ -26,6 +26,10 @@ citation:
   url: https://papers.mitchelloharawild.com/quarto-opr
 google-scholar: true
 license: "CC BY"
+image: og-image.png
+image-alt: "The opr logo above the title, Open peer review for Quarto papers"
+resources:
+  - og-image.png
 abstract: |
   Peer review is central to trust in research, but readers rarely see
   it. The quarto-opr extension adds free, open, post-publication peer
@@ -44,6 +48,7 @@ format:
   html:
     theme: [brand, src/theme.scss]
     format-links: false
+    include-in-header: src/opengraph.html
     other-links:
       - text: PDF version
         href: index.pdf
