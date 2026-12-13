@@ -1,7 +1,10 @@
 /.quarto/
 /_site/
-*_files/
-index.html
+/*_files/
+/*.html
+!/mockups.html
+/*.pdf
+/*.docx
 
 **/*.quarto_ipynb
 

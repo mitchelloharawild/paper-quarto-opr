@@ -4,6 +4,9 @@ project:
   render:
     - index.qmd
 
+execute:
+  freeze: auto
+
 filters:
   - opr
 
