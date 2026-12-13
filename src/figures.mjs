@@ -73,9 +73,8 @@ const evaluate = async (expression) =>
   (await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result.value;
 
 await send("Page.enable");
-// Print the figures as they look on screen in light mode, not with the
-// page's print styles or the dark theme.
-await send("Emulation.setEmulatedMedia", { media: "screen", features: [{ name: "prefers-color-scheme", value: "light" }] });
+// Print the figures as they look on screen, not with the page's print styles.
+await send("Emulation.setEmulatedMedia", { media: "screen" });
 await send("Emulation.setDeviceMetricsOverride", {
   width: WIDTH, height: 900, deviceScaleFactor: SCALE, mobile: false,
 });

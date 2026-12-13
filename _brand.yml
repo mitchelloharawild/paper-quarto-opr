@@ -1,5 +1,4 @@
-# Shared design for the HTML and the Typst PDF. Colours have light and dark
-# values: the PDF and the HTML's light mode use the light ones.
+# Shared design for the HTML and the Typst PDF.
 color:
   palette:
     ink: "#1b2733"
@@ -7,21 +6,10 @@ color:
     teal: "#0f766e"
     paper: "#ffffff"
     mist: "#f4f6f8"
-    night: "#11161d"
-    frost: "#dde3ea"
-    sky: "#8ab8e6"
-  foreground:
-    light: ink
-    dark: frost
-  background:
-    light: paper
-    dark: night
-  primary:
-    light: navy
-    dark: sky
-  secondary:
-    light: "#5b6672"
-    dark: "#9aa6b2"
+  foreground: ink
+  background: paper
+  primary: navy
+  secondary: "#5b6672"
   light: mist
 typography:
   fonts:

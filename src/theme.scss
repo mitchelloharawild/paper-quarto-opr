@@ -3,19 +3,18 @@
 // The web page is set in the sans, which reads better on screen; the PDF
 // keeps the brand's serif body. Quarto writes brand font names unquoted, and
 // a name ending in a digit ("Source Sans 3") is then invalid CSS, so they are
-// named again here, quoted. Used by both the light and the dark theme;
-// theme-dark.scss sets the colours below for dark mode.
+// named again here, quoted.
 $sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 $font-family-base: $sans;
 $font-family-sans-serif: $sans;
 $headings-font-family: $sans;
 $font-family-monospace: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
 $toc-font-family: $sans;
-$tint: #f4f6f8 !default;
-$rule: #d5dbe1 !default;
-$muted: #5b6672 !default;
-$accent: #1f4e79 !default;
-$eyebrow: #0f766e !default;
+$tint: #f4f6f8;
+$rule: #d5dbe1;
+$muted: #5b6672;
+$accent: #1f4e79;
+$eyebrow: #0f766e;
 
 /*-- scss:rules --*/
 
