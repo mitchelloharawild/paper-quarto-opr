@@ -28,4 +28,4 @@ opr:
         - term: Blocked
           means: I could not post a review; I've described what stopped me.
   conduct: https://github.com/mitchelloharawild/paper-quarto-opr/blob/main/CODE_OF_CONDUCT.md
-  guide: https://mitchelloharawild.github.io/paper-quarto-opr/#sec-try
+  guide: https://papers.mitchelloharawild.com/quarto-opr/#sec-try
