@@ -609,3 +609,28 @@ references:
   title: PubMed Commons closes its doors to comments
   type: article-journal
   URL: https://www.nature.com/articles/d41586-018-01591-4
+- id: knuthLiterateProgramming1984
+  accessed:
+    - year: 2026
+      month: 3
+      day: 3
+  author:
+    - family: Knuth
+      given: D. E.
+  citation-key: knuthLiterateProgramming1984
+  container-title: The Computer Journal
+  container-title-short: Comput. J.
+  DOI: 10.1093/comjnl/27.2.97
+  ISSN: 0010-4620, 1460-2067
+  issue: '2'
+  issued:
+    - year: 1984
+      month: 2
+      day: 1
+  language: en
+  page: 97–111
+  source: DOI.org (Crossref)
+  title: Literate Programming
+  type: article-journal
+  URL: https://academic.oup.com/comjnl/article-lookup/doi/10.1093/comjnl/27.2.97
+  volume: '27'

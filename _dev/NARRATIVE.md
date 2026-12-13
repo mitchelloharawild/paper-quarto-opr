@@ -61,7 +61,7 @@ and what this paper contributes.
 - *Prior work:* BMJ open identities (1999), post-publication review
   proposals, PREreview and Peer Community In (reviews kept apart from the
   paper), Distill (reviews as GitHub issues; closed 2021).
-- *Inspiration:* Xie's WOMBAT 2017 keynote; papers as living documents.
+- *Inspiration:* Xie's WOMBAT 2017 keynote; reviews alongside papers as code is alongside writing; own struggles as reviewer and editor; giscus.
 - *Contribution:* quarto-opr, with attribution to the hackathon team.
 - *Roadmap:* one clause per section.
 - **Status (2026-12-11):** several citations are still TODO DOI comments.

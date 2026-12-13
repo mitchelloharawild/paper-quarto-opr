@@ -172,13 +172,17 @@ issues after publication and authors could revise the article in response.
 This model depended on a volunteer-run journal, which went on hiatus in 2021
 [@teamDistillHiatus2021].
 
-The core inspiration for this extension was the WOMBAT 2017 keynote by
-@xieOpenaccessFastReproducible2017. It proposed a technical design for
-open, decentralised and reproducible publishing with papers written in R
-Markdown and hosted on GitHub. Such papers have since become easy to write
-and publish with R Markdown and Quarto. Unlike most journal papers, which are
-rarely revised once published, they can be maintained like software as living
-documents. Reviewing these papers still depends on the platforms above.
+The idea for this extension came from the WOMBAT 2017 keynote by
+@xieOpenaccessFastReproducible2017. It proposed a technical design for open,
+decentralised and reproducible publishing with papers written in R Markdown
+and hosted on GitHub. Authors can now also write such papers with Quarto, the
+successor to R Markdown, whose extension system lets anyone add new
+capabilities to a paper. Our own struggles with review systems as both
+reviewer and editor motivated us to keep reviews alongside papers, just as
+literate programming keeps code alongside writing
+[@knuthLiterateProgramming1984]. We saw how this could be
+done in [giscus](https://giscus.app/), which adds comments to a web page and
+stores them as GitHub Discussions.
 
 This paper presents
 [quarto-opr](https://github.com/mitchelloharawild/quarto-opr), an extension
@@ -808,7 +812,7 @@ kept with the paper rather than on a central platform (@sec-principles). A
 discussion has threaded replies in which authors, reviewers and readers can
 respond. Authors can file the reviews in a category of their own
 (@sec-setup), so they stay apart from the repository's other discussions. This design follows
-the [giscus](https://giscus.app) comment system, which adds comments to
+the giscus comment system, which adds comments to
 static pages by signing readers in with GitHub and storing their comments as
 discussions. Quarto can already add giscus or
 [Hypothesis](https://web.hypothes.is/) comments to a page, but a comment
